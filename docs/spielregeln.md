@@ -81,6 +81,15 @@ Alles zusammen kostet 468 Sterne, das sind mindestens 156 Levels.
 ## Sammelalbum
 
 - Jeder Raum hat 6 Fundstücke in fester Reihenfolge. Es erscheint immer das erste, das noch fehlt. Übersehenes kommt dadurch von selbst wieder.
-- Bis 39 Stücke liegt in jedem ungeraden Level ab Level 3 eines, danach in zwei von drei Levels. Beim Wiederholen eines Levels ist es Zufall (35 %).
+- Bis 39 Stücke liegt in jedem ungeraden Level ab Level 3 eines, danach in zwei von drei Levels.
 - `versteck` legt es ganz nach unten, an eine Stelle, die beim normalen Aufräumen etwa zur Halbzeit frei wird. Es verdeckt nichts und macht das Level nicht schwerer.
-- Am Levelende kann man es noch mitnehmen.
+- Am Levelende verschwindet ein übersehenes Fundstück wieder, ein kurzer Satz weist darauf hin.
+- **Nachholen:** Ein altes Level ab Level 3 birgt sicher ein Fundstück, solange in seinem Raum etwas fehlt und in diesem Level noch keines gefunden wurde (`kannFund`). Die Übersicht markiert solche Levels.
+- **Geheimes Extra:** Jonis Controller zählt nicht zu den 42. Sobald 24 Levels geschafft sind, liegt er in Wohnzimmer-Levels mit 12 % Wahrscheinlichkeit anstelle des normalen Fundstücks, auch beim Wiederholen.
+
+## Alte Levels wiederholen
+
+- `decoVon` errechnet, wie viele Stücke es beim ersten Spielen gab. Daraus folgen Raum und Aufbau von damals. Die Kulisse ist trotzdem fertig eingerichtet.
+- Nach einem Handywechsel mit abweichendem Stand ist das eine Näherung.
+- Wiederholen bringt keine neuen Stücke, kann aber die Sterne verbessern.
+- Ein angefangenes neues Level wird solange in `park` aufgehoben.

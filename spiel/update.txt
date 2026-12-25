@@ -1,7 +1,7 @@
-v 18
+v 19
 min 10
-name 6.3
-note Neu: Marli und Fina haben neue Ideen! Schaut ihnen auf der Startseite einmal eine Weile zu.
+name 6.4
+note Neu: Die Levels zeigen jetzt auf einen Blick ihren Raum, und verpasste Fundstücke könnt ihr in alten Levels nachholen.
 f f156cf1e21ab0f7a373f225067527325ed78e0ae10dc95b8685de566b86ce74b 209754 bad.webp
 f 8ad985cb7815a2bbfef3c390c47dffbc6d90e8adb6e85743fecc17c7cd5d467c 230992 balkon.webp
 f 1799e03e087a18b9fc873735806aca513bcec87651be902797739b0eee16c230 23292 basket.webp
@@ -11,8 +11,9 @@ f 5aba243da354e6beb9fae7145d836244bd25ff87f90c8b2b21b963e9abe750e7 38256 fina_po
 f 2538bb2ccd25fd0fb4090abc6d3f25dd0cf95ccf15fde8335912fe42a0df8c70 206870 fina_posen.webp
 f 48c6514ba8c17387e4149dc5ca8860ef9d952623e759f67eef7595326e8ab976 328824 fund.webp
 f 7f05d370b6e29fba21f578ba1734cb66878c223832802e510fcbd30e6250524e 244186 fund2.webp
+f 070ae6a500a60987f78ad4ae04c43116759dca15d8e6a5d58ac7567b1af0a656 15976 fundx.webp
 f 4bf5f27bf9e0c695f8832010d807018251cef24a55f985586e01fd7fa653018f 177962 garten.webp
-f a0ee23a9067603f33a8da9b4edbd66b0fbcc9c6ebb9d6e6fd08250a082e91dac 197173 index.html
+f 71e57b85a03451c75749707399a03ee5867d8a2673e2d2f9007003453d41dc83 203773 index.html
 f 28e0b5d6f9d1688d9b874c8ddc826490221f0449545b929aadf38897cc85bf41 13780 karton.webp
 f 3fd5a35aca37ddadd5df1e3acc29e31f5bd316877f323156fe3a2dade2945875 164352 kueche.webp
 f b3003de5c19b6f040e586d9697007d74e8528d07351e5f63438c6fbda7bfb7bd 25116 marli_nap.webp

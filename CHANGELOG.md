@@ -2,6 +2,16 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 6.4 (19) – 26. Dezember 2026
+
+- Level-Übersicht zeigt jeden Raum mit Farbe und Zeichen, dazu Filter je Raum. Unbekannte Räume bleiben geheim
+- Alte Levels spielen wieder in ihrem ursprünglichen Raum, fertig eingerichtet
+- Fehlende Fundstücke lassen sich in alten Levels nachholen. Ein Funkeln zeigt, wo noch etwas möglich ist
+- Der Knopf zum Mitnehmen am Levelende entfällt, Übersehenes taucht später wieder auf
+- Ein angefangenes neues Level bleibt erhalten, wenn man zwischendurch ein altes spielt
+- Sprüche auf der Startseite bleiben länger stehen
+- Zwei neue Easter Eggs: Joni ruft zum Essen, und irgendwo liegt sein verlorener Controller
+
 ## 6.3 (18) – 26. Dezember 2026
 
 - Neue Szenen mit den Katzen: Marli bettelt und miaut, Fina rennt durchs Zimmer, beide klettern auf den Kratzbaum und schlafen dort, und ab und zu gibt es einen Klaps mit Vögelchen
