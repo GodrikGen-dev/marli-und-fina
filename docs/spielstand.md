@@ -1,0 +1,54 @@
+# Spielstand und Codes
+
+Der Spielstand liegt nur auf dem Gerät. Es gibt kein Konto und keine Übertragung an einen Server.
+
+## Wo gespeichert wird
+
+| Ort | Schlüssel | Wann |
+| --- | --- | --- |
+| `localStorage` | `sockes-stuebchen-1` | nach jedem Zug |
+| App-Einstellungen über `window.Speicher` | `stand` | gleichzeitig, nur in der App |
+
+Beim Start gewinnt die Kopie mit dem neueren Zeitstempel `at`.
+
+> Der Name des Schlüssels stammt vom ersten Arbeitstitel. Er darf **nicht** geändert werden, sonst sind alle Spielstände weg.
+
+## Felder
+
+| Feld | Bedeutung |
+| --- | --- |
+| `stars` | Levelnummer → 1 bis 3 Sterne. Das nächste Level ist die erste Lücke |
+| `deco` | Zahl der Einrichtungsstücke, 0 bis 70 |
+| `cur` | angefangenes Level oder `null` |
+| `own`, `look` | gekaufte und gewählte Farben je Möbelstück |
+| `slots`, `gift` | zusätzliche Ablageplätze, davon geschenkte |
+| `alb`, `fn` | Fundstücke je Raum und Level des Funds |
+| `seen`, `big`, `albneu` | schon gezeigte Hinweise |
+| `sound`, `voice`, `vib`, `calm`, `light` | Einstellungen |
+| `at` | Zeitstempel der letzten Speicherung |
+
+**Regel für Änderungen:** Felder dürfen dazukommen, müssen aber einen Vorgabewert haben. Bestehende Felder behalten Namen und Bedeutung. Fehlende Werte werden beim Laden ergänzt.
+
+## Codes für den Handywechsel
+
+Der Code besteht aus Vierergruppen. Verwendet werden 32 Zeichen: `23456789ABCDEFGHJKLMNPQRSTUVWXYZ`, also ohne 0, 1, I und O, die man leicht verwechselt.
+
+| Zeichen | Inhalt | Vorhanden |
+| --- | --- | --- |
+| 1–8 | geschaffte Levels, Summe der Sterne, Stücke bis 30 | immer |
+| 9–12 | Farben im Wohnzimmer | immer |
+| 13–16 | Ablageplätze, Stücke über 30 | immer |
+| 17–20 | Farben in Küche und Garten | wenn dort etwas gekauft ist oder ein Album-Teil folgt |
+| 21–24 | Album: Wohnzimmer, Kaminecke, Küche, Garten | wenn das Album nicht leer ist |
+| 25–28 | Album: Balkon, Schlafzimmer, Badezimmer | wenn dort etwas gefunden ist |
+
+Jeder Teil enthält 8 Prüfbits, ab dem zweiten auch über alles davor. Ältere Codes mit 8, 12, 16, 20 oder 24 Zeichen bleiben gültig.
+
+Beim Laden gilt:
+
+- Ein Code mit weniger geschafften Levels als auf dem Gerät wird abgelehnt.
+- Die Einkäufe dürfen nicht mehr kosten, als Sterne vorhanden sind.
+- Fundstücke werden zusammengeführt, der höhere Stand je Raum gewinnt.
+- Ein angefangenes Level wird verworfen. Die Sterne werden gleichmäßig auf die Levels verteilt.
+
+Die Prüfbits schützen vor Tippfehlern, nicht vor Schummeln. Das ist Absicht, denn es gibt nichts zu gewinnen.

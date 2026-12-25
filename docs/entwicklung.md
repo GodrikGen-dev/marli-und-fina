@@ -1,0 +1,76 @@
+# Entwicklung
+
+Dieses Dokument beschreibt, wie am Spiel gearbeitet wird. Die genannten Quelldateien und Skripte sind nicht öffentlich, die Abläufe und Regeln gelten für alle, die daran mitarbeiten.
+
+## Werkstatt im Überblick
+
+| Datei | Aufgabe |
+| --- | --- |
+| `logic.js` | Spielregeln, ohne Browser lauffähig |
+| `page.html` | Oberfläche, Texte, Klänge |
+| `build.py` | fügt beides samt Schrift und Bildern zu einer Fassung zusammen |
+| `render.py` und Modelle | erzeugen die Bilder |
+| `sim.js` | prüft 150 Levels auf Lösbarkeit und Schwierigkeit |
+| `t*.py` | spielen das Spiel im Browser durch |
+| `version.txt`, `neu.txt` | Versionsnummern und Text für die Nachfrage |
+| `pack.py` | schreibt und signiert die Dateiliste |
+
+Gebraucht werden Python 3 mit Playwright, Pillow, NumPy und OpenCV, dazu Node.js und OpenSSL.
+
+## Versionen
+
+- **Laufende Nummer** (`v`): steigt mit jeder Veröffentlichung um eins und wird nie wiederverwendet.
+- **Name**: erste Zahl für große Erweiterungen, zweite für kleinere, zum Beispiel 5.4 → 6.0.
+- **`min`**: steigt nur, wenn ein Update eine neue App-Datei voraussetzt.
+
+## Tests
+
+| Ebene | Was geprüft wird |
+| --- | --- |
+| Regeln | Jedes Level ist mit 6 Plätzen lösbar, die Belegung bleibt höchstens 4 |
+| Vergleich | Unveränderte Levels sind Zeichen für Zeichen gleich geblieben |
+| Codes | Tausende zufällige Spielstände werden geschrieben und wieder gelesen, alte Codes bleiben gültig |
+| Oberfläche | Ganze Levels in allen Räumen werden durchgespielt, Skriptfehler und fehlende Bilder brechen den Test |
+| Alte Spielstände | Ein mit der Vorversion begonnenes Level lässt sich zu Ende spielen |
+| Updater | Fälschung, beschädigte Datei, Abbruch, zu alte App, offline, Fehlstart und Rückfall |
+
+Für Tests stellt die Seite `window.testing` bereit, unter anderem mit dem aktuellen Spielobjekt `g` und der Funktion `hint`.
+
+## Checkliste vor dem Veröffentlichen
+
+- [ ] `version.txt` erhöht, `neu.txt` geschrieben, auch mit den Neuerungen übersprungener Versionen
+- [ ] `sim.js` meldet „schlecht 0“
+- [ ] Browser-Tests ohne Fehler, neue Bildschirme auch angesehen
+- [ ] Alter Spielstand und alter Code geprüft
+- [ ] Von einem Menschen auf einem echten Gerät angespielt
+- [ ] Liste signiert, Signatur mit dem öffentlichen Schlüssel geprüft
+- [ ] Kein Schlüssel, kein Foto, keine privaten Daten im Commit
+- [ ] `CHANGELOG.md` und betroffene Seiten in `docs` angepasst
+- [ ] Freigabe durch den Eigentümer
+- [ ] Nach dem Hochladen: jede Datei auf GitHub mit dem Original verglichen
+- [ ] Private Sicherung erneuert
+
+## Das Spiel erweitern
+
+### Ein neues Ding
+
+1. Modell anlegen und in drei Haltungen in ein neues Bild rendern.
+2. Kürzel in die passende Liste in `logic.js` aufnehmen, bei neuen Listen auch in `POOL` und `ATLAS`.
+3. Namen in `NAME` ergänzen, sonst fehlt er für Vorleseprogramme.
+4. Fressbares in `FOOD`, Spielzeug in `TOYS` eintragen, dann reagieren die Katzen darauf.
+
+### Ein neuer Raum
+
+1. Raum mit Grundausstattung, 10 Stücken und zwei Verstecken modellieren und in 11 Stufen rendern.
+2. In `logic.js` ergänzen: `AB`, `ENDE`, `NP`, `SPOTS`, `HOME`, `DRAWER`, `TREFF`, `POOL` und die Raumfolge in `plan`.
+3. In `page.html` ergänzen: `ROOM`, `PIECE`, Begrüßung und die Texte auf der Startseite.
+4. Fundstücke in `FUND` und `FT`, bei Bedarf einen weiteren Teil im Spielstand-Code.
+5. Prüfen, dass jeder Raum später auch Fundstücke bekommt. Ihre Taktung darf nicht mit der Raumfolge zusammenfallen.
+
+## Vereinbarungen
+
+- Bestehende Spielstände, Codes und der Speicherschlüssel bleiben gültig.
+- Kein Level darf gekaufte Ablageplätze voraussetzen.
+- Bewegung ist abschaltbar: „Ruhiger Modus“ und die Systemeinstellung für weniger Bewegung werden beachtet.
+- Texte sind deutsch, kurz und freundlich. Niemand wird gedrängt oder bestraft.
+- Keine Werbung, keine Käufe mit echtem Geld, kein Tracking.

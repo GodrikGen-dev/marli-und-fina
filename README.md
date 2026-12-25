@@ -1,7 +1,52 @@
 # Marli & Fina räumen auf
 
-Ein eigenes, privates Aufräumspiel ohne Werbung und ohne Käufe.
+Ein gemütliches Aufräumspiel fürs Handy, auf Deutsch, ohne Werbung, ohne Käufe und ohne Tracking. Zwei Katzen helfen dabei, mehr oder weniger.
 
-Im Ordner `spiel` liegen die Inhalte, die sich die Android-App als Update holt.
-Die App nimmt sie nur an, wenn die Signatur in `update.sig` stimmt.
-Bitte dort nichts von Hand ändern, sonst wird das Update abgelehnt.
+Aktuelle Version: **6.0** (interne Nummer 15), siehe [CHANGELOG](CHANGELOG.md)
+
+![Der Balkon, einer von sieben Räumen](spiel/B10.webp)
+
+## Worum es geht
+
+Im Zimmer liegt ein Haufen Dinge. Drei Körbe zeigen, was sie haben möchten. Man tippt die passenden Dinge an, weckt schlafende Katzen, öffnet Kisten und Schubladen und parkt Unpassendes auf der Ablage. Jedes neue Level bringt ein weiteres Einrichtungsstück.
+
+- Endlos viele Levels, jedes automatisch auf Lösbarkeit geprüft
+- 7 Räume mit zusammen 70 Einrichtungsstücken
+- 82 Dinge und ein Sammelalbum mit 42 Fundstücken
+- 7 Möbel und Flächen in je zwei weiteren Farben, bezahlt mit erspielten Sternen
+- Läuft vollständig ohne Internet
+
+## Selbst ausprobieren
+
+1. Auf GitHub **Code > Download ZIP** wählen und entpacken.
+2. `spiel/index.html` in einem aktuellen Browser öffnen.
+
+Eine Installation, ein Server oder ein Bauschritt ist nicht nötig. Der Spielstand liegt nur im eigenen Browser.
+
+## Was in diesem Repository liegt
+
+| Pfad | Inhalt |
+| --- | --- |
+| `spiel/index.html` | das komplette Spiel: Oberfläche, Regeln, Klänge und Schrift in einer Datei |
+| `spiel/*.webp` | vorgerenderte Räume, Katzen, Dinge und Fundstücke |
+| `spiel/update.txt`, `spiel/update.sig` | signierte Dateiliste für die Updates der Android-App |
+| `docs/` | technische Dokumentation |
+
+> **Bitte im Ordner `spiel` nichts von Hand ändern.** Die App vergleicht jede Datei mit der signierten Liste und lehnt das Update sonst ab.
+
+Die Quelltexte der 3D-Modelle, der Android-App und der Bau-Skripte sind nicht öffentlich. Die Dokumentation beschreibt trotzdem, wie alles zusammenhängt.
+
+## Dokumentation
+
+| Dokument | Beantwortet |
+| --- | --- |
+| [Architektur](docs/architektur.md) | Aus welchen Teilen besteht das Spiel, und warum so? |
+| [Spielregeln und Levels](docs/spielregeln.md) | Wie entstehen Levels, und wie wird die Schwierigkeit gesteuert? |
+| [Spielstand und Codes](docs/spielstand.md) | Was wird gespeichert, und wie funktioniert der Handywechsel? |
+| [Updates und Sicherheit](docs/updates.md) | Wie kommen neue Versionen in die App, und was schützt davor, dass falsche ankommen? |
+| [Grafik](docs/grafik.md) | Wie entstehen Räume, Katzen und Dinge? |
+| [Entwicklung](docs/entwicklung.md) | Wie wird getestet, veröffentlicht und erweitert? |
+
+## Lizenz
+
+Alle Rechte vorbehalten. Anschauen und privates Spielen sind erlaubt, Weiterverwenden und Weitergeben nicht. Einzelheiten stehen in [LICENSE](LICENSE), Fremdbestandteile in [docs/fremdbestandteile.md](docs/fremdbestandteile.md).

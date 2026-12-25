@@ -1,0 +1,79 @@
+# Spielregeln und Levels
+
+Levels werden berechnet, nicht von Hand gebaut. Jedes wird vor dem Spielen von einem Testspieler gelöst, der nur die 6 Ablageplätze vom Anfang benutzt.
+
+## Ablauf
+
+1. Drei Körbe zeigen je eine Sorte. Ein Korb braucht 3 Dinge, ab Level 15 manche 4, ab Level 30 manche 5.
+2. Ein Tipp auf ein freies Ding legt es in den passenden Korb oder, wenn keiner passt, auf die Ablage.
+3. Ist ein Korb voll, kommt der nächste. Passendes von der Ablage rückt von selbst nach.
+4. Das Level ist geschafft, wenn alle Körbe gefüllt sind.
+
+Ein Ding ist frei, wenn nichts darüber liegt und weder eine schlafende Katze noch eine Kiste darauf steht. Man kann nicht verlieren: Von der Ablage lässt sich alles kostenlos zurücklegen, „Tipp“ und „Mischen“ kosten nichts.
+
+| Zurückgelegt | Sterne |
+| --- | --- |
+| nie | 3 |
+| 1- bis 3-mal | 2 |
+| öfter | 1 |
+
+## Räume
+
+Jedes zum ersten Mal geschaffte Level bringt ein Einrichtungsstück. Der Raum richtet sich nach deren Zahl, nicht nach der Levelnummer.
+
+| Stücke | Raum | Kürzel | Stimmung | Zum Öffnen |
+| --- | --- | --- | --- | --- |
+| 0–9 | Wohnzimmer | `L` | Abend | – |
+| 10–19 | Kaminecke | `R` | Abend | – |
+| 20–29 | Küche | `K` | Morgen | zwei Schubladen |
+| 30–39 | Garten | `G` | Sonnenuntergang | Häuschen, Truhe |
+| 40–49 | Balkon | `B` | Sommertag | Schrank, Sitztruhe |
+| 50–59 | Schlafzimmer | `S` | Mondnacht | Kommode, Bettkasten |
+| 60–69 | Badezimmer | `D` | heller Vormittag | Waschtisch, Wäschetruhe |
+| 70 | alle im Wechsel | auch `W` | | |
+
+`W` ist das breite Wohnzimmer mit beiden Hälften. Ab 41 Stücken führt jedes durch 4 teilbare Level in einen früheren Raum zurück, außer im jeweils ersten Level eines neuen Raums.
+
+## Schwierigkeit
+
+Die Kurve steigt flach und wird in `plan(n, deco)` festgelegt. Jedes fünfte Level ab Level 10 ist bewusst ruhiger und hat etwa 20 % weniger Körbe. Das breite Wohnzimmer fällt derzeit immer auf solche ruhigen Levels.
+
+| Größe | Regel |
+| --- | --- |
+| Aufträge | Level 1: 4, Level 2: 7, danach 10 und alle 6 Levels einer mehr, höchstens 17. Breites Wohnzimmer: 19 bis 24 |
+| Große Körbe | ab Level 15 etwa jeder vierte mit 4, ab Level 30 etwa jeder sechste mit 5. Dafür gibt es insgesamt weniger Körbe |
+| Sorten | ab Level 3 neun, alle 5 Levels eine mehr, nie mehr als Körbe. Praktisch sind das höchstens 14, im breiten Wohnzimmer 15 |
+| Schlafende Katzen | ab Level 2 eine, in jedem vierten Level zwei, im breiten Wohnzimmer eine mehr |
+| Kartons | ab Level 4 einer. In jedem dritten Level wird ein zweiter versucht, aber weggelassen, wenn er dem ersten zu nahe käme. Räume mit Schubladen und Truhen haben immer nur einen |
+
+### Der Testspieler
+
+`makeLevel` erzeugt ein Level und lässt `tryBot` mit den Zügen aus `hint` spielen. Gemessen wird, wie viele Ablageplätze gleichzeitig belegt waren. Passt der Wert nicht in den Zielbereich, folgt der nächste Startwert, höchstens 160-mal. Findet sich keiner, gewinnt der beste Versuch, notfalls mit weniger Körben.
+
+| Level | Zielbereich belegter Plätze |
+| --- | --- |
+| 1–2 | 0–2 |
+| 3–24 | 2–3 |
+| ab 25 | 3–4 |
+| ruhige Levels | 1–3 |
+
+Die Startwerte hängen nur von Levelnummer und Zahl der Stücke ab. Dasselbe Level sieht daher bei gleichem Fortschritt immer gleich aus.
+
+## Ablageplätze und Farben
+
+Sterne sind die einzige Währung und nur erspielbar. Gekauftes bleibt, das Wechseln zwischen gekauften Farben ist kostenlos.
+
+| Kauf | Bedingung | Sterne |
+| --- | --- | --- |
+| 7. / 8. / 9. / 10. Ablageplatz | ab Level 10 / 20 / 30 / 40 | 15 / 20 / 25 / 30 |
+| Teppich, Sofa, Tapete | Stück vorhanden | 10, 12, 15 je Farbe |
+| Picknickdecke, Kühlschrank mit Hocker, Gartenhäuschen, Küchenfronten | Stück vorhanden | 12, 14, 16, 18 je Farbe |
+
+Alles zusammen kostet 284 Sterne, das sind mindestens 95 Levels.
+
+## Sammelalbum
+
+- Jeder Raum hat 6 Fundstücke in fester Reihenfolge. Es erscheint immer das erste, das noch fehlt. Übersehenes kommt dadurch von selbst wieder.
+- Bis 39 Stücke liegt in jedem ungeraden Level ab Level 3 eines, danach in zwei von drei Levels. Beim Wiederholen eines Levels ist es Zufall (35 %).
+- `versteck` legt es ganz nach unten, an eine Stelle, die beim normalen Aufräumen etwa zur Halbzeit frei wird. Es verdeckt nichts und macht das Level nicht schwerer.
+- Am Levelende kann man es noch mitnehmen.
