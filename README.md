@@ -2,7 +2,7 @@
 
 Ein gemütliches Aufräumspiel fürs Handy, auf Deutsch, ohne Werbung, ohne Käufe und ohne Tracking. Zwei Katzen helfen dabei, mehr oder weniger.
 
-Aktuelle Version: **6.2** (interne Nummer 17), siehe [CHANGELOG](CHANGELOG.md)
+Aktuelle Version: **6.3** (interne Nummer 18), siehe [CHANGELOG](CHANGELOG.md)
 
 ![Der Balkon, einer von sieben Räumen](docs/bilder/balkon.webp)
 

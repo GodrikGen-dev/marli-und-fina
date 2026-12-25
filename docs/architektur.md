@@ -48,6 +48,13 @@ Beim Bauen werden zwei Quelldateien zu einer Seite zusammengefügt. Der Code ist
 
 **Raumbilder.** `setBild` holt ein Bild über `ladePaket` aus dem passenden Paket, siehe [Grafik](grafik.md).
 
+**Szenen.** Kleine Abläufe mit den Katzen starten über `spielSzene(name)` und laufen Schritt für Schritt in `szenenlauf`. Es gilt immer:
+
+- Höchstens eine Szene gleichzeitig, und alle Figuren bleiben unter den Dingen.
+- Raumwechsel, ein neues Level oder Noahs Besuch brechen sie sofort ab.
+- Auf der Startseite kommt etwa alle 17 bis 33 Sekunden eine, im Level alle 1 bis 2 Minuten.
+- Im ruhigen Modus gibt es keine.
+
 **Klänge.** Alle Geräusche werden mit der Web Audio API berechnet. Es gibt keine Tondateien.
 
 ## Koordinaten

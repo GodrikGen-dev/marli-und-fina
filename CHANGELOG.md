@@ -2,6 +2,12 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 6.3 (18) – 26. Dezember 2026
+
+- Neue Szenen mit den Katzen: Marli bettelt und miaut, Fina rennt durchs Zimmer, beide klettern auf den Kratzbaum und schlafen dort, und ab und zu gibt es einen Klaps mit Vögelchen
+- Viele neue Sprüche, passend zu Raum, Tageszeit und Szene
+- Laufender Balken, wenn die Suche nach Updates länger dauert
+
 ## 6.2 (17) – 25. Dezember 2026
 
 - Alle Bilder in höherer Auflösung: Räume etwa ein Drittel, Dinge die Hälfte feiner

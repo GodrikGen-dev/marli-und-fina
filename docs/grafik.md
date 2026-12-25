@@ -33,6 +33,7 @@ Die Buchstaben der Räume stehen in [Spielregeln und Levels](spielregeln.md#räu
 | `things`, `stube`, `kueche`, `garten`, `balkon`, `schlaf`, `bad` | Dinge, eine Spalte je Sorte, drei Haltungen untereinander | 256 × 256 je Feld |
 | `fund`, `fund2` | Fundstücke, 6 je Zeile | 400 × 400 je Feld |
 | `marli_posen`, `fina_posen` | Katzen beim Schauen, Fressen, Spielen und Liegen | 340 × 340 je Feld |
+| `marli_neu`, `fina_neu` | Posen für die Szenen: betteln, rennen, klettern, Klaps | 340 × 340 je Feld |
 
 Kürzel der Farbvarianten: `s` Sofa, `t` Teppich, `w` Tapete, `k` Kühlschrank mit Hocker, `f` Küchenfronten, `p` Picknickdecke, `h` Gartenhäuschen, `u` Sonnenschirm, `c` Balkonschrank, `b` Bettdecke, `n` Schlafzimmer-Tapete, `y` Waschtisch, `z` Fliesen.
 
