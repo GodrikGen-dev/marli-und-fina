@@ -36,13 +36,13 @@ Jedes zum ersten Mal geschaffte Level bringt ein Einrichtungsstück. Der Raum ri
 
 ## Schwierigkeit
 
-Die Kurve steigt flach und wird in `plan(n, deco)` festgelegt. Jedes fünfte Level ab Level 10 ist bewusst ruhiger und hat etwa 20 % weniger Körbe. Das breite Wohnzimmer fällt derzeit immer auf solche ruhigen Levels.
+Die Kurve steigt flach und wird in `plan(n, deco)` festgelegt. Jedes fünfte Level ab Level 10 ist bewusst ruhiger und hat etwa 20 % weniger Körbe. Das breite Wohnzimmer ist davon ausgenommen, weil es nach dem Badezimmer nie auf ein solches Level fällt.
 
 | Größe | Regel |
 | --- | --- |
-| Aufträge | Level 1: 4, Level 2: 7, danach 10 und alle 6 Levels einer mehr, höchstens 17. Breites Wohnzimmer: 19 bis 24 |
+| Aufträge | Level 1: 4, Level 2: 7, danach 10 und alle 6 Levels einer mehr, 17 ab Level 45, 18 ab Level 60 und 19 ab Level 75. Breites Wohnzimmer: 21 bis 25 |
 | Große Körbe | ab Level 15 etwa jeder vierte mit 4, ab Level 30 etwa jeder sechste mit 5. Dafür gibt es insgesamt weniger Körbe |
-| Sorten | ab Level 3 neun, alle 5 Levels eine mehr, nie mehr als Körbe. Praktisch sind das höchstens 14, im breiten Wohnzimmer 15 |
+| Sorten | ab Level 3 neun, alle 5 Levels eine mehr, nie mehr als Körbe. Praktisch sind das höchstens 15, im breiten Wohnzimmer 20 |
 | Schlafende Katzen | ab Level 2 eine, in jedem vierten Level zwei, im breiten Wohnzimmer eine mehr |
 | Kartons | ab Level 4 einer. In jedem dritten Level wird ein zweiter versucht, aber weggelassen, wenn er dem ersten zu nahe käme. Räume mit Schubladen und Truhen haben immer nur einen |
 

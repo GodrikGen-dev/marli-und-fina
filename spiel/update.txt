@@ -1,7 +1,7 @@
-v 15
+v 16
 min 10
-name 6.0
-note Neu: drei weitere Räume! Nach dem Garten warten jetzt Balkon, Schlafzimmer und Badezimmer mit 30 neuen Dingen und 18 weiteren Fundstücken fürs Sammelalbum.
+name 6.1
+note Neu: Das große Wohnzimmer ist wieder richtig voll. Falls ihr Updates ausgelassen habt: Es gibt auch Balkon, Schlafzimmer und Badezimmer, ein Sammelalbum mit 42 Fundstücken, neue Farben für Küche und Garten und 16 weitere Dinge im Wohnzimmer.
 f 50d094af978872fc327e906c229c3db177f8c7ede7cb6a03ec98b44307ff5d5e 47690 B0.webp
 f 3319fe5eeca1406d507cc78072680ebb14fd41f5e06e9ad410dbc45f31e8c3a8 60344 B1.webp
 f 918485836ec17b930d8b1d6c132a358c5e2f414ae2d497c2253f440b8afdba41 81252 B10.webp
@@ -299,7 +299,7 @@ f 52b84be765056e72174f454bfdd358b5c117d8172c672239a6e4f57be7a7b23a 137550 fina_p
 f 3737f5d43d8e494b9f6e086f1a2adc4a2e7ebebb6c9bf40a1273cb51da87367c 178374 fund.webp
 f 30b17638634287fce7704006d5e2039a6255bc599f03ef63819de72a0c7d567b 132980 fund2.webp
 f 57a7280bd88b14409a9497b7b7c08777a78808a0b34e474e1f1a84710ddd5fd5 107738 garten.webp
-f 30a4e465644e727b29dd3423af5f5a315bbc0f9f55ffaced075b7907bf768863 174224 index.html
+f bf4030d6f95fde4d9451b0c47ffd1190e344f1dc3e0a66ff56cfc4a7590491be 174278 index.html
 f 0802b45d5a78dffc1c7e73ea973f7c30c99c5c5e960c3bc06bb8dd80a3465287 8910 karton.webp
 f 5e3f25da75fa519b65d052d6cbcaa32053ff7fc5270cec74a80e97d726a53ec6 99984 kueche.webp
 f 5cc5e928823489c3aced66e9da63d0d41e894fdb9cf76cd405e0c12869fbd6d6 3792 lade0.webp

@@ -2,6 +2,11 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 6.1 (16) – 25. Dezember 2026
+
+- Das breite Wohnzimmer erscheint nicht mehr nur in ruhigen Levels und enthält bis zu 20 Sorten
+- Ab Level 60 etwas mehr Körbe, ab Level 75 bis zu 15 Sorten gleichzeitig
+
 ## 6.0 (15) – 25. Dezember 2026
 
 - Drei neue Räume: Balkon, Schlafzimmer und Badezimmer mit je 10 Einrichtungsstücken

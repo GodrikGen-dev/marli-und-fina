@@ -35,9 +35,9 @@ Jede Version beschreibt den vollständigen Stand. Von jeder älteren Version geh
 `update.txt` ist eine einfache Textdatei. `update.sig` ist ihre Signatur (SHA-256 mit RSA, 2048 Bit).
 
 ```text
-v 15                          laufende Nummer, steigt mit jedem Update
+v 16                          laufende Nummer, steigt mit jedem Update
 min 10                        kleinste App-Nummer, die damit umgehen kann
-name 6.0                      Versionsname
+name 6.1                      Versionsname
 note Neu: ...                 ein Satz für die Nachfrage in der App
 f <sha256> <größe> <datei>    eine Zeile je Datei
 ```

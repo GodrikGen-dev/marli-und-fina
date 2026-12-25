@@ -10,7 +10,7 @@ Dieses Dokument beschreibt, wie am Spiel gearbeitet wird. Die genannten Quelldat
 | `page.html` | Oberfläche, Texte, Klänge |
 | `build.py` | fügt beides samt Schrift und Bildern zu einer Fassung zusammen |
 | `render.py` und Modelle | erzeugen die Bilder |
-| `sim.js` | prüft 150 Levels auf Lösbarkeit und Schwierigkeit |
+| `sim.js` | prüft 170 Levels auf Lösbarkeit und Schwierigkeit |
 | `t*.py` | spielen das Spiel im Browser durch |
 | `version.txt`, `neu.txt` | Versionsnummern und Text für die Nachfrage |
 | `pack.py` | schreibt und signiert die Dateiliste |
