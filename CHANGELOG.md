@@ -2,6 +2,16 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 6.2 (17) – 25. Dezember 2026
+
+- Alle Bilder in höherer Auflösung: Räume etwa ein Drittel, Dinge die Hälfte feiner
+- Je zwei weitere Farben für Sonnenschirm, Balkonschrank, Bettdecke, Schlafzimmer-Tapete, Waschtisch und Fliesen
+- Gelegentlicher Tipp auf der Startseite, den Spielstand-Code zu notieren
+- Spielstand-Code überträgt die neuen Farben
+- Abschaltbarer Pausen-Tipp am Levelende nach 30, 60, 90 und 120 Minuten
+- Noah, Marli und Fina verdecken im Garten keine Dinge mehr
+- Raumbilder sind zu Paketen gebündelt, ein Update braucht dadurch viel weniger Abrufe
+
 ## 6.1 (16) – 25. Dezember 2026
 
 - Das breite Wohnzimmer erscheint nicht mehr nur in ruhigen Levels und enthält bis zu 20 Sorten

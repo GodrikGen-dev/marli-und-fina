@@ -46,6 +46,8 @@ Beim Bauen werden zwei Quelldateien zu einer Seite zusammengefügt. Der Code ist
 
 **Oberfläche.** Zeichnet den Zustand mit normalen HTML-Elementen: `start` beginnt ein Level, `room` zeichnet die Dinge, `run` spielt Ereignisse ab, `finish` schließt ein Level ab. Weitere Seiten sind `home`, `levels`, `deko`, `album` und `options`.
 
+**Raumbilder.** `setBild` holt ein Bild über `ladePaket` aus dem passenden Paket, siehe [Grafik](grafik.md).
+
 **Klänge.** Alle Geräusche werden mit der Web Audio API berechnet. Es gibt keine Tondateien.
 
 ## Koordinaten

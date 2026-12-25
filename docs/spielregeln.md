@@ -59,6 +59,10 @@ Die Kurve steigt flach und wird in `plan(n, deco)` festgelegt. Jedes fünfte Lev
 
 Die Startwerte hängen nur von Levelnummer und Zahl der Stücke ab. Dasselbe Level sieht daher bei gleichem Fortschritt immer gleich aus.
 
+## Pausen-Tipp
+
+Nach 30, 60, 90 und 120 Minuten am Stück steht auf der Karte am Levelende ein freundlicher Hinweis, je Schwelle einmal. Gezählt wird nur sichtbare Zeit mit höchstens 3 Minuten ohne Berührung. Nach 10 Minuten Pause beginnt die Zählung neu. In den Optionen lässt er sich abschalten.
+
 ## Ablageplätze und Farben
 
 Sterne sind die einzige Währung und nur erspielbar. Gekauftes bleibt, das Wechseln zwischen gekauften Farben ist kostenlos.
@@ -68,8 +72,11 @@ Sterne sind die einzige Währung und nur erspielbar. Gekauftes bleibt, das Wechs
 | 7. / 8. / 9. / 10. Ablageplatz | ab Level 10 / 20 / 30 / 40 | 15 / 20 / 25 / 30 |
 | Teppich, Sofa, Tapete | Stück vorhanden | 10, 12, 15 je Farbe |
 | Picknickdecke, Kühlschrank mit Hocker, Gartenhäuschen, Küchenfronten | Stück vorhanden | 12, 14, 16, 18 je Farbe |
+| Sonnenschirm, Balkonschrank | Stück vorhanden | 12, 14 je Farbe |
+| Bettdecke, Schlafzimmer-Tapete | Stück vorhanden | 16, 18 je Farbe |
+| Waschtisch, Fliesen | Stück vorhanden | 14, 18 je Farbe |
 
-Alles zusammen kostet 284 Sterne, das sind mindestens 95 Levels.
+Alles zusammen kostet 468 Sterne, das sind mindestens 156 Levels.
 
 ## Sammelalbum
 

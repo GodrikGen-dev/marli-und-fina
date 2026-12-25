@@ -48,6 +48,7 @@ Für Tests stellt die Seite `window.testing` bereit, unter anderem mit dem aktue
 - [ ] `CHANGELOG.md` und betroffene Seiten in `docs` angepasst
 - [ ] Freigabe durch den Eigentümer
 - [ ] Nach dem Hochladen: jede Datei auf GitHub mit dem Original verglichen
+- [ ] Hinweistext in der App verrät keine Überraschungen, Einzelheiten stehen nur im Changelog
 - [ ] Private Sicherung erneuert
 
 ## Das Spiel erweitern

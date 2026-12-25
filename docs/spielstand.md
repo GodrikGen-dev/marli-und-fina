@@ -24,7 +24,8 @@ Beim Start gewinnt die Kopie mit dem neueren Zeitstempel `at`.
 | `slots`, `gift` | zusätzliche Ablageplätze, davon geschenkte |
 | `alb`, `fn` | Fundstücke je Raum und Level des Funds |
 | `seen`, `big`, `albneu` | schon gezeigte Hinweise |
-| `sound`, `voice`, `vib`, `calm`, `light` | Einstellungen |
+| `sound`, `voice`, `vib`, `calm`, `light`, `pause` | Einstellungen |
+| `merk` | Level, bei dem zuletzt an den Code erinnert oder er kopiert wurde |
 | `at` | Zeitstempel der letzten Speicherung |
 
 **Regel für Änderungen:** Felder dürfen dazukommen, müssen aber einen Vorgabewert haben. Bestehende Felder behalten Namen und Bedeutung. Fehlende Werte werden beim Laden ergänzt.
@@ -38,11 +39,16 @@ Der Code besteht aus Vierergruppen. Verwendet werden 32 Zeichen: `23456789ABCDEF
 | 1–8 | geschaffte Levels, Summe der Sterne, Stücke bis 30 | immer |
 | 9–12 | Farben im Wohnzimmer | immer |
 | 13–16 | Ablageplätze, Stücke über 30 | immer |
-| 17–20 | Farben in Küche und Garten | wenn dort etwas gekauft ist oder ein Album-Teil folgt |
-| 21–24 | Album: Wohnzimmer, Kaminecke, Küche, Garten | wenn das Album nicht leer ist |
-| 25–28 | Album: Balkon, Schlafzimmer, Badezimmer | wenn dort etwas gefunden ist |
+| 17–20 | Farben in Küche und Garten | wenn dort etwas gekauft ist oder ein weiterer Teil folgt |
+| 21–24 | Album: Wohnzimmer, Kaminecke, Küche, Garten | wenn das Album nicht leer ist oder ein weiterer Teil folgt |
+| 25–28 | Album: Balkon, Schlafzimmer, Badezimmer | wenn dort etwas gefunden oder gekauft ist |
+| 29–36 | Farben in Balkon, Schlafzimmer und Badezimmer, zwei Gruppen | wenn dort etwas gekauft ist |
 
-Jeder Teil enthält 8 Prüfbits, ab dem zweiten auch über alles davor. Ältere Codes mit 8, 12, 16, 20 oder 24 Zeichen bleiben gültig.
+Jeder Teil enthält 8 Prüfbits, ab dem zweiten auch über alles davor. Ältere Codes mit 8, 12, 16, 20, 24 oder 28 Zeichen bleiben gültig.
+
+Neue Teile kommen immer ans Ende. Beim Verlängern auch die `maxlength` des Eingabefelds prüfen, sonst schneidet es den Code still ab.
+
+Ab Level 20 erinnert die Startseite gelegentlich daran, den Code zu notieren, frühestens alle 25 Levels.
 
 Beim Laden gilt:
 

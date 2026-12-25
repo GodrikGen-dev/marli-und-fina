@@ -9,21 +9,32 @@ Alles sieht aus wie matte Knetfiguren in warmem Licht und ist vorgerendert. Zur 
 3. Eine Nachbearbeitung legt die Lichtstimmung fest: Glühen, Belichtung, Sättigung und Farbton je Raum.
 4. Gespeichert wird als WebP.
 
-## Dateien in `spiel`
+## Bilder in `spiel`
+
+Raumbilder liegen gebündelt in Paketen, Dinge und Katzen als einzelne WebP-Dateien.
+
+| Paket | Inhalt |
+| --- | --- |
+| `paket_K.html` | alle Stufen eines Raums samt geöffneter Verstecke |
+| `paket_K_k.html` | alle Stufen eines Möbelstücks in den zusätzlichen Farben |
+
+Ein Paket ist eine kleine Seite mit den Bildern als Text. Das Spiel lädt sie in einem unsichtbaren Rahmen und bekommt den Inhalt als Nachricht. Dieser Umweg ist nötig, weil eine lokal geöffnete Seite andere Dateien nicht direkt lesen darf. Geladen wird nur, was gerade zu sehen ist.
+
+Die Namen der einzelnen Bilder:
 
 Die Buchstaben der Räume stehen in [Spielregeln und Levels](spielregeln.md#räume).
 
 | Muster | Inhalt | Größe |
 | --- | --- | --- |
-| `L0`–`L10`, `L20`, `R10`–`R20` | Wohnzimmer und Kaminecke je Einrichtungsstufe | 900 × 1350 |
-| `K`, `G`, `B`, `S`, `D` mit `0`–`10` | übrige Räume je Einrichtungsstufe | 900 × 1350 |
-| `K10_k2` | Farbvariante: Raum und Stufe, Möbelstück, Farbe 1 oder 2. Transparent, liegt über dem Raumbild | 900 × 1350 |
-| `lade0`, `tor0`, `aufB0` | geöffnete Schublade, Tür oder Truhe, liegt über dem Raumbild | 900 × 1350 |
-| `things`, `stube`, `kueche`, `garten`, `balkon`, `schlaf`, `bad` | Dinge, eine Spalte je Sorte, drei Haltungen untereinander | 170 × 170 je Feld |
-| `fund`, `fund2` | Fundstücke, 6 je Zeile | 240 × 240 je Feld |
-| `marli_posen`, `fina_posen` | Katzen beim Schauen, Fressen, Spielen und Liegen | 260 × 260 je Feld |
+| `L0`–`L10`, `L20`, `R10`–`R20` | Wohnzimmer und Kaminecke je Einrichtungsstufe | 1188 × 1782 |
+| `K`, `G`, `B`, `S`, `D` mit `0`–`10` | übrige Räume je Einrichtungsstufe | 1188 × 1782 |
+| `K10_k2` | Farbvariante: Raum und Stufe, Möbelstück, Farbe 1 oder 2. Transparent, liegt über dem Raumbild | 1188 × 1782 |
+| `lade0`, `tor0`, `aufB0` | geöffnete Schublade, Tür oder Truhe, liegt über dem Raumbild | 1188 × 1782 |
+| `things`, `stube`, `kueche`, `garten`, `balkon`, `schlaf`, `bad` | Dinge, eine Spalte je Sorte, drei Haltungen untereinander | 256 × 256 je Feld |
+| `fund`, `fund2` | Fundstücke, 6 je Zeile | 400 × 400 je Feld |
+| `marli_posen`, `fina_posen` | Katzen beim Schauen, Fressen, Spielen und Liegen | 340 × 340 je Feld |
 
-Kürzel der Farbvarianten: `s` Sofa, `t` Teppich, `w` Tapete, `k` Kühlschrank mit Hocker, `f` Küchenfronten, `p` Picknickdecke, `h` Gartenhäuschen.
+Kürzel der Farbvarianten: `s` Sofa, `t` Teppich, `w` Tapete, `k` Kühlschrank mit Hocker, `f` Küchenfronten, `p` Picknickdecke, `h` Gartenhäuschen, `u` Sonnenschirm, `c` Balkonschrank, `b` Bettdecke, `n` Schlafzimmer-Tapete, `y` Waschtisch, `z` Fliesen.
 
 ## Regeln für neue Grafik
 
