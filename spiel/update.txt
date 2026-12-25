@@ -1,7 +1,7 @@
-v 13
+v 14
 min 10
-name 5.3
-note Neu: Farben für Küche und Garten! Kühlschrank, Küchenfronten, Picknickdecke und Gartenhäuschen gibt es jetzt in je zwei weiteren Farben.
+name 5.4
+note Neu: ein Sammelalbum mit 24 versteckten Fundstücken! Ebenfalls dabei, falls ihr ein Update ausgelassen habt: 16 weitere Dinge im Wohnzimmer und neue Farben für Küche und Garten.
 f 373f00a69cc6360d742e2226fbcdcb4e71365be00317ce1d904dd8de854676c3 48406 G0.webp
 f a93571a114b667169bec275ae7a081636f214748c3c6a82751d9f9afe045cb81 6628 G0_h1.webp
 f 5a43657f7447c5555501a1e141aea038162ede26c407d7b9fe48ef0ebc6abd2c 5892 G0_h2.webp
@@ -255,8 +255,9 @@ f ad8ae423d36b86429b05d21d6a2af99fe1092d5755f4a1ae5625518b7b96736d 14592 basket.
 f b8c9c5dcac5cd3344a59437683d373360fe98dd791299e04de11b393f802be97 18212 fina_nap.webp
 f 16d1bf10e4c8bede96c7ba4d4b198d39390a0df00219aafc69e7e2909c043051 20974 fina_portrait.webp
 f 52b84be765056e72174f454bfdd358b5c117d8172c672239a6e4f57be7a7b23a 137550 fina_posen.webp
+f 3737f5d43d8e494b9f6e086f1a2adc4a2e7ebebb6c9bf40a1273cb51da87367c 178374 fund.webp
 f 57a7280bd88b14409a9497b7b7c08777a78808a0b34e474e1f1a84710ddd5fd5 107738 garten.webp
-f d0a12d0f871f5ab2cc0eb07c60a0fb32ff99aeb22ef9e039adb75ec973115cc4 154111 index.html
+f 1dd8325a4a38cc0d3d408f21f42243b0135cbaf528c3f1fc519ccc7953500aa2 167459 index.html
 f 0802b45d5a78dffc1c7e73ea973f7c30c99c5c5e960c3bc06bb8dd80a3465287 8910 karton.webp
 f 5e3f25da75fa519b65d052d6cbcaa32053ff7fc5270cec74a80e97d726a53ec6 99984 kueche.webp
 f 5cc5e928823489c3aced66e9da63d0d41e894fdb9cf76cd405e0c12869fbd6d6 3792 lade0.webp
