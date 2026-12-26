@@ -83,7 +83,7 @@ Alles zusammen kostet 468 Sterne, das sind mindestens 156 Levels.
 - Jeder Raum hat 6 Fundstücke in fester Reihenfolge. Es erscheint immer das erste, das noch fehlt. Übersehenes kommt dadurch von selbst wieder.
 - Bis 39 Stücke liegt in jedem ungeraden Level ab Level 3 eines, danach in zwei von drei Levels.
 - `versteck` legt es ganz nach unten, an eine Stelle, die beim normalen Aufräumen etwa zur Halbzeit frei wird. Es verdeckt nichts und macht das Level nicht schwerer.
-- Am Levelende verschwindet ein übersehenes Fundstück wieder, ein kurzer Satz weist darauf hin.
+- Am Levelende verschwindet ein übersehenes Fundstück wieder, ein kurzer Satz weist darauf hin. Kam es erst mit dem letzten Zug zum Vorschein, wird es automatisch eingesammelt.
 - **Nachholen:** Ein altes Level ab Level 3 birgt sicher ein Fundstück, solange in seinem Raum etwas fehlt und in diesem Level noch keines gefunden wurde (`kannFund`). Die Übersicht markiert solche Levels.
 - **Geheimes Extra:** Jonis Controller zählt nicht zu den 42. Sobald 24 Levels geschafft sind, liegt er in Wohnzimmer-Levels mit 12 % Wahrscheinlichkeit anstelle des normalen Fundstücks, auch beim Wiederholen.
 
@@ -91,11 +91,16 @@ Alles zusammen kostet 468 Sterne, das sind mindestens 156 Levels.
 
 | Raum | Name | Besonderheit | Andenken normal / golden |
 | --- | --- | --- | --- |
+| Wohnzimmer | Finas Diebesgut | Alle 5 Züge (golden 3) sucht Fina sich ein Ding aus einem angefangenen Korb aus (`beute`). Wird sie nicht in 3 (golden 2) Zügen gestreichelt, trägt sie es zurück auf den Haufen (`klau`) | Beutekörbchen / Schatzkorb |
+| Kaminecke | Schattenspiel am Kamin | Ein Korb zeigt nur den Schatten, bis das erste Ding drin ist. Golden sind die Schatten verdreht | Schattentheater / vergoldet |
 | Küche | Jonis Kartoffelgratin | Der erste Korb ist die Auflaufform mit fester Reihenfolge (`rez`), daneben laufen zwei normale Körbe | Gratin / mit Goldkruste |
 | Garten | Noah kommt zu Besuch | 4 oder 6 Sachen liegen versteckt wie Fundstücke. Das Level endet erst, wenn alle gefunden sind | Ball / goldener Ball |
+| Balkon | Windböe | Alle 6 Züge (golden 5) mischt der Wind den Haufen so, dass möglichst viel Gesuchtes frei liegt, und weht ein Ding von der Ablage (`wind`) | Wetterkatze / golden |
 | Schlafzimmer | Pssst! | Dunkel bis auf ein Licht am Finger. Aufheben geht nur im Licht | Mond / Mond mit Schlafkatze |
+| Badezimmer | Schaumbad | Schaum in einem Raster aus 24 × 36 Feldern verdeckt den Haufen und lässt sich wegwischen (`wischen`). Golden wächst er alle 6 Züge nach | Schaumkatze / mit Krone |
 
 - 3 Fundstücke eines Raums öffnen die normale Variante, 6 die goldene (`offenAb`).
+- Gezählt werden Züge, nie Sekunden. Es gibt keinen Zeitdruck und kein Verlieren.
 - `makeSonder` baut das Level und prüft es wie alle anderen mit dem Testspieler und 6 Ablageplätzen. Jeder Start mischt neu.
 - Es gibt keine Sterne, damit Farben und Ablageplätze ausgewogen bleiben.
 - Ein angefangenes Sonderlevel wird getrennt vom normalen Level gespeichert.

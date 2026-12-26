@@ -2,6 +2,16 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 6.6 (21) – 26. Dezember 2026
+
+- Vier weitere Sonderlevels mit Andenken, damit hat jeder Raum eines
+  - „Finas Diebesgut“ im Wohnzimmer: Fina trägt Dinge zurück auf den Haufen, Streicheln lenkt sie ab
+  - „Schattenspiel am Kamin“: Die Körbe zeigen nur Schatten
+  - „Windböe“ auf dem Balkon: Alle paar Züge wirbelt der Wind alles durcheinander
+  - „Schaumbad“ im Badezimmer: Schaum mit dem Finger wegwischen
+- Fundstücke, die erst mit dem letzten Zug auftauchen, werden jetzt automatisch eingesammelt
+- Zurückgelegte Dinge landen immer ganz im Bild
+
 ## 6.5 (20) – 26. Dezember 2026
 
 - Drei Sonderlevels, die sich mit 3 Fundstücken eines Raums im Album öffnen
