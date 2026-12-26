@@ -27,6 +27,7 @@ Die Buchstaben der Räume stehen in [Spielregeln und Levels](spielregeln.md#räu
 | Muster | Inhalt | Größe |
 | --- | --- | --- |
 | `L0`–`L10`, `L20`, `R10`–`R20` | Wohnzimmer und Kaminecke je Einrichtungsstufe | 1188 × 1782 |
+| `T` mit `0`–`11`, `H` mit `0`–`10` | großer Garten, aus einer gemeinsamen Szene | 1188 × 1782 |
 | `K`, `G`, `B`, `S`, `D` mit `0`–`10` | übrige Räume je Einrichtungsstufe | 1188 × 1782 |
 | `K10_k2` | Farbvariante: Raum und Stufe, Möbelstück, Farbe 1 oder 2. Transparent, liegt über dem Raumbild | 1188 × 1782 |
 | `lade0`, `tor0`, `aufB0` | geöffnete Schublade, Tür oder Truhe, liegt über dem Raumbild | 1188 × 1782 |

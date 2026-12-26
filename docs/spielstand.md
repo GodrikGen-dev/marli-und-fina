@@ -18,7 +18,7 @@ Beim Start gewinnt die Kopie mit dem neueren Zeitstempel `at`.
 | Feld | Bedeutung |
 | --- | --- |
 | `stars` | Levelnummer → 1 bis 3 Sterne. Das nächste Level ist die erste Lücke |
-| `deco` | Zahl der Einrichtungsstücke, 0 bis 70 |
+| `deco` | Zahl der Einrichtungsstücke, 0 bis 90 |
 | `cur` | angefangenes Level oder `null` |
 | `park` | angefangenes neues Level, während ein altes wiederholt wird, sonst `null` |
 | `own`, `look` | gekaufte und gewählte Farben je Möbelstück |
@@ -31,6 +31,7 @@ Beim Start gewinnt die Kopie mit dem neueren Zeitstempel `at`.
 | `sound`, `voice`, `vib`, `calm`, `light`, `pause` | Einstellungen |
 | `merk` | Level, bei dem zuletzt an den Code erinnert oder er kopiert wurde |
 | `tage` | eigene Tage als Monat und Tag, `g` Geburtstag, `h` Hochzeitstag. Nur auf dem Gerät, nie im Code |
+| `vor` | Levels ohne neues Stück, die vor dem großen Garten gespielt wurden |
 | `eier` | Eiersuche an Ostern: Jahr und gefundene Eier |
 | `tkarte` | in welchem Jahr die Glückwunschkarte eines Tages zuletzt kam |
 | `at` | Zeitstempel der letzten Speicherung |
@@ -50,7 +51,8 @@ Der Code besteht aus Vierergruppen. Verwendet werden 32 Zeichen: `23456789ABCDEF
 | 21–24 | Album: Wohnzimmer, Kaminecke, Küche, Garten | wenn das Album nicht leer ist oder ein weiterer Teil folgt |
 | 25–28 | Album: Extra-Fundstück, Balkon, Schlafzimmer, Badezimmer | wenn dort etwas gefunden oder gekauft ist oder ein weiterer Teil folgt |
 | 29–36 | Farben in Balkon, Schlafzimmer und Badezimmer, zwei Gruppen | wenn dort etwas gekauft ist oder ein weiterer Teil folgt |
-| 37–40 | Andenken aller sieben Räume | wenn es mindestens eines gibt |
+| 37–40 | Andenken der ersten sieben Räume | wenn es mindestens eines gibt oder ein weiterer Teil folgt |
+| 41–44 | Fundstücke und Andenken im großen Garten | wenn es dort welche gibt |
 
 Jeder Teil enthält 8 Prüfbits, ab dem zweiten auch über alles davor. Ältere Codes mit 8, 12, 16, 20, 24, 28 oder 36 Zeichen bleiben gültig.
 

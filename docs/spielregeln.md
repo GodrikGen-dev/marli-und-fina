@@ -30,7 +30,9 @@ Jedes zum ersten Mal geschaffte Level bringt ein Einrichtungsstück. Der Raum ri
 | 40–49 | Balkon | `B` | Sommertag | Schrank, Sitztruhe |
 | 50–59 | Schlafzimmer | `S` | Mondnacht | Kommode, Bettkasten |
 | 60–69 | Badezimmer | `D` | heller Vormittag | Waschtisch, Wäschetruhe |
-| 70 | alle im Wechsel | auch `W` | | |
+| 70–79 | Teich | `T` | Sonnenuntergang | – |
+| 80–89 | Baumhaus | `H` | Sonnenuntergang | – |
+| 90 | alle im Wechsel | auch `W` und `Z` (Teich und Baumhaus zusammen) | | |
 
 `W` ist das breite Wohnzimmer mit beiden Hälften. Ab 41 Stücken führt jedes durch 4 teilbare Level in einen früheren Raum zurück, außer im jeweils ersten Level eines neuen Raums.
 
@@ -98,6 +100,7 @@ Alles zusammen kostet 468 Sterne, das sind mindestens 156 Levels.
 | Balkon | Windböe | Alle 6 Züge (golden 5) mischt der Wind den Haufen so, dass möglichst viel Gesuchtes frei liegt, und weht ein Ding von der Ablage (`wind`) | Wetterkatze / golden |
 | Schlafzimmer | Pssst! | Dunkel bis auf ein Licht am Finger. Aufheben geht nur im Licht | Mond / Mond mit Schlafkatze |
 | Badezimmer | Schaumbad | Schaum in einem Raster aus 24 × 36 Feldern verdeckt den Haufen und lässt sich wegwischen (`wischen`). Golden wächst er alle 6 Züge nach | Schaumkatze / mit Krone |
+| Teich | Froschkonzert | Auf 3 oder 5 Dingen sitzt ein Frosch. Antippen, und er quakt seinen Ton und hüpft weiter. Am Ende spielen alle zusammen | Frosch-Dirigent |
 
 - 3 Fundstücke eines Raums öffnen die normale Variante, 6 die goldene (`offenAb`).
 - Gezählt werden Züge, nie Sekunden. Es gibt keinen Zeitdruck und kein Verlieren.

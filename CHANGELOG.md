@@ -2,6 +2,14 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 6.9 (24) – 26. Dezember 2026
+
+- Der Garten geht weiter: Teich und Baumhaus, zwei neue Räume mit zusammen 20 Einrichtungsstücken
+- Zehn neue Dinge, sechs neue Fundstücke und breite Levels über den ganzen Garten
+- Sonderlevel „Froschkonzert“ mit Andenken
+- Noah hat eine eigene Hütte und kommt dort öfter vorbei
+- Bisherige Levels, Spielstände und Codes bleiben unverändert
+
 ## 6.8 (23) – 26. Dezember 2026
 
 - Geburtstage: Fina feiert am 14. Februar, Marli am 29. März. Beide bekommen eine eigene Torte und dürfen probieren
