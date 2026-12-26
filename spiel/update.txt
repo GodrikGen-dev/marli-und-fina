@@ -1,10 +1,11 @@
-v 21
+v 22
 min 10
-name 6.6
-note Neu: Vier weitere Sonderlevels warten im Sammelalbum, jedes mit eigenem Andenken.
+name 6.7
+note Neu: In den Optionen gibt es jetzt „Eure Tage“ für Geburtstag und Hochzeitstag. Und an manchen Tagen im Jahr lohnt sich ein Blick ins Spiel ganz besonders.
 f f156cf1e21ab0f7a373f225067527325ed78e0ae10dc95b8685de566b86ce74b 209754 bad.webp
 f 8ad985cb7815a2bbfef3c390c47dffbc6d90e8adb6e85743fecc17c7cd5d467c 230992 balkon.webp
 f 1799e03e087a18b9fc873735806aca513bcec87651be902797739b0eee16c230 23292 basket.webp
+f 39d05be65a2088d327d723c70a6985e093e10df9f808f86037bb1d0b4531e9ad 211156 feste.webp
 f af2bb32b72c86adbe02c9825d668b7df782e8c924e2ec746dcf243cb497ebbf2 32996 fina_nap.webp
 f 1ef5d4e48daae0b290646e7dddbc37a6442959512a5ae0bfd7b5a20ee955f0ac 167498 fina_neu.webp
 f 5aba243da354e6beb9fae7145d836244bd25ff87f90c8b2b21b963e9abe750e7 38256 fina_portrait.webp
@@ -13,8 +14,9 @@ f 48c6514ba8c17387e4149dc5ca8860ef9d952623e759f67eef7595326e8ab976 328824 fund.w
 f 7f05d370b6e29fba21f578ba1734cb66878c223832802e510fcbd30e6250524e 244186 fund2.webp
 f 070ae6a500a60987f78ad4ae04c43116759dca15d8e6a5d58ac7567b1af0a656 15976 fundx.webp
 f 4bf5f27bf9e0c695f8832010d807018251cef24a55f985586e01fd7fa653018f 177962 garten.webp
+f d0b30da816b1e8b1ae04becf892c05e15efaf1ff4e3d2ffc5e4323bb7e35224b 75896 girlanden.webp
 f 7f4b6cfe25bd82affb96a0f2ba8b8d5c104c86748743b2c3380010a331d11269 106258 gratin.webp
-f 36f38cd3eb6819ae67006f717051b0f84c38129680bb1d491da9715a79521732 240400 index.html
+f c684cb94dcb54badca39a97f3c09398e711f79649faa2911098f1b4bcdd337b3 294689 index.html
 f 28e0b5d6f9d1688d9b874c8ddc826490221f0449545b929aadf38897cc85bf41 13780 karton.webp
 f 3fd5a35aca37ddadd5df1e3acc29e31f5bd316877f323156fe3a2dade2945875 164352 kueche.webp
 f b3003de5c19b6f040e586d9697007d74e8528d07351e5f63438c6fbda7bfb7bd 25116 marli_nap.webp

@@ -30,9 +30,9 @@ flowchart TB
 
 ## Die Teile von `index.html`
 
-Beim Bauen werden zwei Quelldateien zu einer Seite zusammengefügt. Der Code ist nicht verkleinert und lässt sich direkt lesen.
+Beim Bauen werden die Quelldateien in fester Reihenfolge zu einer Seite zusammengefügt. Vor jedem Teil steht sein Dateiname. Der Code ist nicht verkleinert und lässt sich direkt lesen.
 
-**Spielregeln** (im Abschnitt „Spielregeln (ohne Grafik …)“). Reine Funktionen auf einem einfachen Spielobjekt `g`, ohne Zugriff auf die Seite:
+**Spielregeln** (alle Teile, die mit `regeln/` beginnen). Reine Funktionen auf einem einfachen Spielobjekt `g`, ohne Zugriff auf die Seite:
 
 | Funktion | Aufgabe |
 | --- | --- |
@@ -55,6 +55,8 @@ Beim Bauen werden zwei Quelldateien zu einer Seite zusammengefügt. Der Code ist
 - Raumwechsel, ein neues Level oder Noahs Besuch brechen sie sofort ab.
 - Auf der Startseite kommt etwa alle 17 bis 33 Sekunden eine, im Level alle 1 bis 2 Minuten.
 - Im ruhigen Modus gibt es keine.
+
+**Bausteine.** Jedes Sonderlevel steht in `SONDERLEVEL`, das übrige Spiel fragt nur über `haken(name)` und `merkmal(name)` nach. Besondere Tage stehen in `TAGE`. `tagHeute()` nennt den heutigen, `schmuck()` stellt die passenden Sachen auf, `tagKarte()` zeigt einmal im Jahr die Glückwunschkarte.
 
 **Klänge.** Alle Geräusche werden mit der Web Audio API berechnet. Es gibt keine Tondateien.
 

@@ -2,6 +2,15 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 6.7 (22) – 26. Dezember 2026
+
+- Silvester und Neujahr: Hütchen, Luftschlangen, eine Uhr mit der echten Zeit und um null Uhr ein leises Glöckchen. Ein Feuerwerk gibt es nicht, das erschreckt Katzen
+- „Eure Tage“ in den Optionen: Geburtstag und Hochzeitstag eintragen und feiern. Die Daten bleiben nur auf dem Gerät
+- Glückwünsche zu verpassten Tagen kommen bis zu fünf Tage nachträglich
+- „Tipp“ zeigt jetzt auch auf schlafende Katzen
+- Texte sprechen von Marli durchgehend als „sie“
+- Der Quelltext ist neu geordnet, ohne Änderung an Levels, Spielständen und Codes
+
 ## 6.6 (21) – 26. Dezember 2026
 
 - Vier weitere Sonderlevels mit Andenken, damit hat jeder Raum eines

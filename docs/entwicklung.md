@@ -4,16 +4,19 @@ Dieses Dokument beschreibt, wie am Spiel gearbeitet wird. Die genannten Quelldat
 
 ## Werkstatt im Überblick
 
-| Datei | Aufgabe |
+| Ort | Inhalt |
 | --- | --- |
-| `logic.js` | Spielregeln, ohne Browser lauffähig |
-| `page.html` | Oberfläche, Texte, Klänge |
-| `build.py` | fügt beides samt Schrift und Bildern zu einer Fassung zusammen |
-| `render.py` und Modelle | erzeugen die Bilder |
-| `sim.js` | prüft 170 Levels auf Lösbarkeit und Schwierigkeit |
-| `t*.py` | spielen das Spiel im Browser durch |
+| `quelle/regeln/` | Spielregeln, ohne Browser lauffähig |
+| `quelle/spiel/` | Oberfläche, Texte, Klänge |
+| `quelle/sonder/` | je Sonderlevel ein eigener Baustein |
+| `quelle/tage/` | je besonderem Tag ein Baustein |
+| `quelle/stil/` | Aussehen |
+| `werkzeug/bauen.py` | fügt alles samt Schrift und Bildern zu einer Fassung zusammen |
+| `werkzeug/pruefen.py` | baut und startet alle Tests |
+| `werkzeug/packen.py` | schreibt und signiert die Dateiliste |
+| `grafik/` | Modelle und Render-Skript für die Bilder |
+| `tests/` | Regeltest und Browser-Tests |
 | `version.txt`, `neu.txt` | Versionsnummern und Text für die Nachfrage |
-| `pack.py` | schreibt und signiert die Dateiliste |
 
 Gebraucht werden Python 3 mit Playwright, Pillow, NumPy und OpenCV, dazu Node.js und OpenSSL.
 
@@ -39,8 +42,7 @@ Für Tests stellt die Seite `window.testing` bereit, unter anderem mit dem aktue
 ## Checkliste vor dem Veröffentlichen
 
 - [ ] `version.txt` erhöht, `neu.txt` geschrieben, auch mit den Neuerungen übersprungener Versionen
-- [ ] `sim.js` meldet „schlecht 0“
-- [ ] Browser-Tests ohne Fehler, neue Bildschirme auch angesehen
+- [ ] `werkzeug/pruefen.py` meldet alle Tests als gut, neue Bildschirme auch angesehen
 - [ ] Alter Spielstand und alter Code geprüft
 - [ ] Von einem Menschen auf einem echten Gerät angespielt
 - [ ] Liste signiert, Signatur mit dem öffentlichen Schlüssel geprüft
@@ -56,17 +58,21 @@ Für Tests stellt die Seite `window.testing` bereit, unter anderem mit dem aktue
 ### Ein neues Ding
 
 1. Modell anlegen und in drei Haltungen in ein neues Bild rendern.
-2. Kürzel in die passende Liste in `logic.js` aufnehmen, bei neuen Listen auch in `POOL` und `ATLAS`.
+2. Kürzel in die passende Liste in `quelle/regeln/dinge.js` aufnehmen, bei neuen Listen auch in `POOL` und `ATLAS`.
 3. Namen in `NAME` ergänzen, sonst fehlt er für Vorleseprogramme.
 4. Fressbares in `FOOD`, Spielzeug in `TOYS` eintragen, dann reagieren die Katzen darauf.
 
 ### Ein neuer Raum
 
 1. Raum mit Grundausstattung, 10 Stücken und zwei Verstecken modellieren und in 11 Stufen rendern.
-2. In `logic.js` ergänzen: `AB`, `ENDE`, `NP`, `SPOTS`, `HOME`, `DRAWER`, `TREFF`, `POOL` und die Raumfolge in `plan`.
-3. In `page.html` ergänzen: `ROOM`, `PIECE`, Begrüßung und die Texte auf der Startseite.
+2. In `quelle/regeln/` ergänzen: `AB`, `ENDE`, `NP`, `SPOTS`, `HOME`, `DRAWER`, `TREFF`, `POOL` und die Raumfolge in `plan`.
+3. In `quelle/spiel/` ergänzen: `ROOM`, `PIECE`, Begrüßung und die Texte auf der Startseite.
 4. Fundstücke in `FUND` und `FT`, bei Bedarf einen weiteren Teil im Spielstand-Code.
 5. Prüfen, dass jeder Raum später auch Fundstücke bekommt. Ihre Taktung darf nicht mit der Raumfolge zusammenfallen.
+
+### Ein besonderer Tag
+
+Ein Baustein in `TAGE` nennt Datum, Schmuck, Sprüche, eine Karte und auf Wunsch eine eigene Katzenszene. In Sonderlevels bleibt alles, wie es ist. Laute oder grelle Effekte gibt es nicht.
 
 ## Vereinbarungen
 

@@ -30,6 +30,8 @@ Beim Start gewinnt die Kopie mit dem neueren Zeitstempel `at`.
 | `seen`, `big`, `albneu` | schon gezeigte Hinweise |
 | `sound`, `voice`, `vib`, `calm`, `light`, `pause` | Einstellungen |
 | `merk` | Level, bei dem zuletzt an den Code erinnert oder er kopiert wurde |
+| `tage` | eigene Tage als Monat und Tag, `g` Geburtstag, `h` Hochzeitstag. Nur auf dem Gerät, nie im Code |
+| `tkarte` | in welchem Jahr die Glückwunschkarte eines Tages zuletzt kam |
 | `at` | Zeitstempel der letzten Speicherung |
 
 **Regel für Änderungen:** Felder dürfen dazukommen, müssen aber einen Vorgabewert haben. Bestehende Felder behalten Namen und Bedeutung. Fehlende Werte werden beim Laden ergänzt.
