@@ -32,13 +32,14 @@ Jedes zum ersten Mal geschaffte Level bringt ein Einrichtungsstück. Der Raum ri
 | 60–69 | Badezimmer | `D` | heller Vormittag | Waschtisch, Wäschetruhe |
 | 70–79 | Teich | `T` | Sonnenuntergang | – |
 | 80–89 | Baumhaus | `H` | Sonnenuntergang | – |
-| 90 | alle im Wechsel | auch `W` und `Z` (Teich und Baumhaus zusammen) | | |
+| 90–99 | Spielzimmer | `C` | später Abend | Konsolenschrank, Schatzkiste |
+| 100 | alle im Wechsel | auch `W` und `Z` (Teich und Baumhaus zusammen) | | |
 
 `W` ist das breite Wohnzimmer mit beiden Hälften. Ab 41 Stücken führt jedes durch 4 teilbare Level in einen früheren Raum zurück, außer im jeweils ersten Level eines neuen Raums.
 
 ## Schwierigkeit
 
-Die Kurve steigt flach und wird in `plan(n, deco)` festgelegt. Jedes fünfte Level ab Level 10 ist bewusst ruhiger und hat etwa 20 % weniger Körbe. Das breite Wohnzimmer ist davon ausgenommen, weil es nach dem Badezimmer nie auf ein solches Level fällt.
+Die Kurve steigt flach und wird in `plan(n, deco)` festgelegt. Jedes fünfte Level ab Level 10 ist bewusst ruhiger und hat etwa 20 % weniger Körbe.
 
 | Größe | Regel |
 | --- | --- |
@@ -87,7 +88,7 @@ Alles zusammen kostet 468 Sterne, das sind mindestens 156 Levels.
 - `versteck` legt es ganz nach unten, an eine Stelle, die beim normalen Aufräumen etwa zur Halbzeit frei wird. Es verdeckt nichts und macht das Level nicht schwerer.
 - Am Levelende verschwindet ein übersehenes Fundstück wieder, ein kurzer Satz weist darauf hin. Kam es erst mit dem letzten Zug zum Vorschein, wird es automatisch eingesammelt.
 - **Nachholen:** Ein altes Level ab Level 3 birgt sicher ein Fundstück, solange in seinem Raum etwas fehlt und in diesem Level noch keines gefunden wurde (`kannFund`). Die Übersicht markiert solche Levels.
-- **Geheimes Extra:** Jonis Controller zählt nicht zu den 42. Sobald 24 Levels geschafft sind, liegt er in Wohnzimmer-Levels mit 12 % Wahrscheinlichkeit anstelle des normalen Fundstücks, auch beim Wiederholen.
+- **Geheimes Extra:** Jonis Controller zählt nicht zu den 54. Sobald 24 Levels geschafft sind, liegt er in Wohnzimmer-Levels mit 12 % Wahrscheinlichkeit anstelle des normalen Fundstücks, auch beim Wiederholen. Danach liegt er auf der Startseite im Spielzimmer.
 
 ## Sonderlevels
 
@@ -101,6 +102,7 @@ Alles zusammen kostet 468 Sterne, das sind mindestens 156 Levels.
 | Schlafzimmer | Pssst! | Dunkel bis auf ein Licht am Finger. Aufheben geht nur im Licht | Mond / Mond mit Schlafkatze |
 | Badezimmer | Schaumbad | Schaum in einem Raster aus 24 × 36 Feldern verdeckt den Haufen und lässt sich wegwischen (`wischen`). Golden wächst er alle 6 Züge nach | Schaumkatze / mit Krone |
 | Teich | Froschkonzert | Auf 3 oder 5 Dingen sitzt ein Frosch. Antippen, und er quakt seinen Ton und hüpft weiter. Am Ende spielen alle zusammen | Frosch-Dirigent |
+| Spielzimmer | Highscore | Der Automat hebt einen Korb hervor (`wunsch`). Wird genau der als nächster voll, gibt es 100 Punkte und die Pixelkatze hüpft eine Stufe höher. Golden heißt es bei jedem dritten Wunsch „Noch nicht“, dann soll zuerst ein anderer voll werden. Verpasste Wünsche kosten nichts | Pokal / golden mit Pixelkrone |
 
 - 3 Fundstücke eines Raums öffnen die normale Variante, 6 die goldene (`offenAb`).
 - Gezählt werden Züge, nie Sekunden. Es gibt keinen Zeitdruck und kein Verlieren.

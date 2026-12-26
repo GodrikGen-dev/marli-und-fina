@@ -2,6 +2,15 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 7.0 (25) – 26. Dezember 2026
+
+- Neuer Raum: das Spielzimmer in Piniengrün mit zehn Einrichtungsstücken
+- Zehn neue Dinge und sechs neue Fundstücke
+- Sonderlevel „Highscore“ mit Andenken: Der Automat wünscht sich einen Korb, und eine Pixelkatze hüpft Stufe um Stufe zu ihrem Fisch
+- Im Regal steht der Knochenmeister. Antippen lohnt sich
+- Jonis Controller bekommt einen festen Platz, sobald er gefunden ist
+- Bisherige Levels, Spielstände und Codes bleiben unverändert
+
 ## 6.9 (24) – 26. Dezember 2026
 
 - Der Garten geht weiter: Teich und Baumhaus, zwei neue Räume mit zusammen 20 Einrichtungsstücken

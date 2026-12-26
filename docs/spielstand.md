@@ -18,7 +18,7 @@ Beim Start gewinnt die Kopie mit dem neueren Zeitstempel `at`.
 | Feld | Bedeutung |
 | --- | --- |
 | `stars` | Levelnummer → 1 bis 3 Sterne. Das nächste Level ist die erste Lücke |
-| `deco` | Zahl der Einrichtungsstücke, 0 bis 90 |
+| `deco` | Zahl der Einrichtungsstücke, 0 bis 100 |
 | `cur` | angefangenes Level oder `null` |
 | `park` | angefangenes neues Level, während ein altes wiederholt wird, sonst `null` |
 | `own`, `look` | gekaufte und gewählte Farben je Möbelstück |
@@ -32,6 +32,8 @@ Beim Start gewinnt die Kopie mit dem neueren Zeitstempel `at`.
 | `merk` | Level, bei dem zuletzt an den Code erinnert oder er kopiert wurde |
 | `tage` | eigene Tage als Monat und Tag, `g` Geburtstag, `h` Hochzeitstag. Nur auf dem Gerät, nie im Code |
 | `vor` | Levels ohne neues Stück, die vor dem großen Garten gespielt wurden |
+| `vor2` | dasselbe für die Zeit vor dem Spielzimmer |
+| `hs` | Highscore: meiste erfüllte Wünsche in einem Durchgang |
 | `eier` | Eiersuche an Ostern: Jahr und gefundene Eier |
 | `tkarte` | in welchem Jahr die Glückwunschkarte eines Tages zuletzt kam |
 | `at` | Zeitstempel der letzten Speicherung |
@@ -46,15 +48,16 @@ Der Code besteht aus Vierergruppen. Verwendet werden 32 Zeichen: `23456789ABCDEF
 | --- | --- | --- |
 | 1–8 | geschaffte Levels, Summe der Sterne, Stücke bis 30 | immer |
 | 9–12 | Farben im Wohnzimmer | immer |
-| 13–16 | Ablageplätze, Stücke über 30 | immer |
+| 13–16 | Ablageplätze, Stücke von 31 bis 90 | immer |
 | 17–20 | Farben in Küche und Garten | wenn dort etwas gekauft ist oder ein weiterer Teil folgt |
 | 21–24 | Album: Wohnzimmer, Kaminecke, Küche, Garten | wenn das Album nicht leer ist oder ein weiterer Teil folgt |
 | 25–28 | Album: Extra-Fundstück, Balkon, Schlafzimmer, Badezimmer | wenn dort etwas gefunden oder gekauft ist oder ein weiterer Teil folgt |
 | 29–36 | Farben in Balkon, Schlafzimmer und Badezimmer, zwei Gruppen | wenn dort etwas gekauft ist oder ein weiterer Teil folgt |
 | 37–40 | Andenken der ersten sieben Räume | wenn es mindestens eines gibt oder ein weiterer Teil folgt |
-| 41–44 | Fundstücke und Andenken im großen Garten | wenn es dort welche gibt |
+| 41–44 | Fundstücke und Andenken im großen Garten | wenn es dort welche gibt oder ein weiterer Teil folgt |
+| 45–48 | Spielzimmer: Stücke über 90, Fundstücke, Andenken und Highscore | wenn dort etwas geschafft ist |
 
-Jeder Teil enthält 8 Prüfbits, ab dem zweiten auch über alles davor. Ältere Codes mit 8, 12, 16, 20, 24, 28 oder 36 Zeichen bleiben gültig.
+Jeder Teil enthält 8 Prüfbits, ab dem zweiten auch über alles davor. Ältere Codes mit 8, 12, 16, 20, 24, 28, 36, 40 oder 44 Zeichen bleiben gültig.
 
 Neue Teile kommen immer ans Ende. Beim Verlängern auch die `maxlength` des Eingabefelds prüfen, sonst schneidet es den Code still ab.
 

@@ -1554,6 +1554,77 @@ h2,
 .quiet .frosch.hopp {
   animation: none;
 }
+#pix {
+  position: absolute;
+  left: 56px;
+  box-sizing: content-box;
+  width: 240px;
+  height: 64px;
+  z-index: 9;
+  border: 4px solid #33304a;
+  border-radius: 9px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  pointer-events: none;
+}
+#pix canvas {
+  display: block;
+  width: 240px;
+  height: 64px;
+  image-rendering: pixelated;
+}
+#pix b {
+  position: absolute;
+  left: 8px;
+  top: 5px;
+  font-size: 13px;
+  color: #ffe9a6;
+}
+.bk.ziel::before,
+.bk.meid::before {
+  content: 'Als Nächstes';
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  z-index: 2;
+  transform: translateX(-50%);
+  padding: 1px 8px 2px;
+  border-radius: 9px;
+  background: #ffd23f;
+  color: #4a2c12;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.bk.meid::before {
+  content: 'Noch nicht';
+  background: #ef7a68;
+  color: #fff;
+}
+.bk.ziel .th {
+  filter: drop-shadow(0 0 7px #ffd23f) drop-shadow(0 0 3px #ffd23f);
+}
+.bk.meid .th {
+  opacity: 0.6;
+}
+.szd,
+.grt {
+  position: absolute;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.knl {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(200, 255, 170, 0.85) 0, rgba(150, 240, 140, 0.35) 30%, transparent 68%);
+  animation: knochenlicht 1.4s ease-in-out infinite alternate;
+}
+@keyframes knochenlicht {
+  from {
+    opacity: 0.45;
+  }
+}
 #deko {
   height: 100%;
   display: flex;
@@ -2432,7 +2503,7 @@ h2,
 <details class="fo" id="ftage"><summary>Eure Tage</summary><div><p>Marli und Fina denken gern an eure besonderen Tage.</p><div id="etage"></div><p id="etm" role="status"></p><p class="klein">Die Daten bleiben nur auf diesem Gerät. Nach einem Handywechsel bitte neu eintragen.</p></div></details>
 <details class="fo" id="fcode"><summary>Handy wechseln</summary><div><p>Mit diesem Code geht es auf einem anderen Gerät weiter:</p><b id="code"></b><button id="cp">Code kopieren</button><div id="mv"><input id="in" maxlength="120" autocomplete="off" autocapitalize="characters" placeholder="Code eingeben" aria-label="Spielstand-Code"><button id="ok" class="gold">Laden</button></div><p id="cm" role="status"></p></div></details>
 <details class="fo" id="fres"><summary>Neu anfangen</summary><div><p id="rt"></p><button id="rs1" class="red">Alles löschen …</button><div id="rs2" hidden><button id="rno">Abbrechen</button><button id="ryes" class="red"></button></div></div></details>
-<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 6.9</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
+<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.0</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
 
 <main id="album" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Sammelalbum</h2><b id="ac"></b></div><div id="ap"></div></main>
 <main id="deko" hidden><div id="dtop"><button id="dback" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Einrichten</h2><b class="sn" id="bal"></b></div><div id="view" tabindex="0" aria-label="Vorschau des Zimmers"><div id="vr"></div></div><div id="drooms"></div><div id="dtabs"></div><div id="cards"></div><button id="buy" class="gold"></button></main>
@@ -2471,7 +2542,20 @@ const KITCHEN = ['topf', 'teekanne', 'kaese', 'moehre', 'banane', 'brot', 'milch
   SCHLAF = ['maske', 'mondkissen', 'schaf', 'hausschuh', 'pyjama', 'fanger', 'nachtlicht', 'buerste', 'parfuem', 'perlen'],
   BAD = ['zahnputz', 'seife', 'schwamm', 'handtuch', 'klorolle', 'shampoo', 'badekugel', 'foehn', 'wal', 'kamm'],
   TEICH = ['kescher', 'segelboot', 'seerose', 'eimer', 'tomate', 'salat', 'biene', 'gartenhandschuh', 'mais', 'regenschirm'],
+  SPIEL = [
+    'gamepad',
+    'spielmodul',
+    'tastatur',
+    'wuerfel',
+    'joystick',
+    'handkonsole',
+    'diskette',
+    'puzzleteil',
+    'zaubertrank',
+    'vrbrille',
+  ],
   POOL = {
+    C: [...SPIEL, 'kopfhoerer', 'brettspiel', 'limo', 'keks', 'kissen', 'maus'],
     T: [...TEICH, 'giesskanne', 'schnecke', 'ball', 'laterne', 'ente', 'maus'],
     // kein Kürbis: Im Beet liegen schon welche, die nur Schmuck sind
     H: [...TEICH, 'schaufel', 'stiefel', 'moehre', 'tulpe', 'erdbeere', 'vogelhaus'],
@@ -2566,8 +2650,8 @@ function pickKinds(p, r) {
 
 // ---------- regeln/raeume.js ----------
 // Räume in der Reihenfolge, in der sie dazukommen; AB = ab wie vielen Einrichtungsstücken
-const AB = { K: 20, G: 30, B: 40, S: 50, D: 60, T: 70, H: 80 },
-  ENDE = 90,
+const AB = { K: 20, G: 30, B: 40, S: 50, D: 60, T: 70, H: 80, C: 90 },
+  ENDE = 100,
   raumBei = d => (d < 10 ? 'L' : d < 20 ? 'R' : Object.keys(AB)[Math.floor(d / 10) - 2] || null);
 // doppelt breite Räume bestehen aus zwei Hälften: W Wohnzimmer, Z großer Garten
 const PAAR = { W: ['L', 'R'], Z: ['T', 'H'] },
@@ -2590,6 +2674,7 @@ const NP = {
     'baumlichter',
     'schmetterlinge',
   ],
+  C: ['cteppich', 'tisch', 'stuhl', 'automat', 'fernseher', 'leuchten', 'regale', 'sitzsack', 'plakate', 'leisten'],
   D: ['dteppich', 'wanne', 'dspiegel', 'schaum', 'dhocker', 'handtuecher', 'duschvorhang', 'haenge', 'dregal', 'kerzen'],
 };
 const KP = ['herd', 'kuehl', 'laeufer', 'regal', 'vorhang', 'hocker', 'lampe', 'kraeuter', 'bild', 'fruehstueck'];
@@ -2622,6 +2707,12 @@ function proj(x, y, z) {
 }
 // Plätze auf Möbeln: [Raumpunkt der Standfläche, nötiges Möbelstück]
 const SPOTS = {
+  C: [
+    [-1.25, 1.87, -4.7, 'base'],
+    [1.2, 0, -2.85, 'base'],
+    [2.45, 0, -3.0, 'base'],
+    [-3.0, 0, -3.1, 'base'],
+  ],
   T: [
     [-2.05, 0.4, -2.2, 'steg'],
     [1.25, 0, -2.7, 'base'],
@@ -2698,6 +2789,8 @@ const DRAWER = {
 DRAWER.B = DRAWER.G;
 DRAWER.S = [DRAWER.K[0], { ...proj(2.9, 0.5, -2.6), slots: [-0.92, 0, 0.92].map(d => proj(2.9 + d, 0.72, -1.95)) }];
 DRAWER.D = [DRAWER.K[0], { ...proj(1.2, 0.7, -4.1), slots: [-0.6, 0, 0.6].map(d => proj(1.2 + d, 1.45, -4.6)) }];
+// Schublade im Konsolenschrank und Schatzkiste
+DRAWER.C = DRAWER.D;
 // halbe Breite und Höhe der Tippfläche
 const TREFF = {
   K: [
@@ -2721,7 +2814,14 @@ const TREFF = {
     [33, 24],
   ],
 };
+TREFF.C = TREFF.D;
 const HOME = {
+  C: {
+    cave: [-4.45, 0, -2.3],
+    eat: [-3.65, 0, -1.9],
+    bowl: [-3.2, 0, -1.2],
+    fina: d => (d >= 93 ? [3.62, 1.08, -2.3] : [3.35, 0, -2.4]),
+  },
   T: {
     cave: [-4.5, 0, -1.15],
     eat: [-3.45, 0, -1.15],
@@ -2784,6 +2884,7 @@ const FUND = {
   S: ['sternglas', 'krone', 'tagebuch', 'schlafmuetze', 'eule', 'pferd'],
   D: ['brille', 'uboot', 'seestern', 'seepferd', 'ring', 'kapitaen'],
   T: ['anker', 'kiesel', 'libelle', 'schildkroete', 'igel', 'fischglas'], // gilt für den ganzen großen Garten
+  C: ['kristall', 'schwert', 'geist', 'roboter', 'schatzkarte', 'drachenei'],
 };
 const seiteVon = side => (side === 'H' || side === 'Z' ? 'T' : side);
 // X = geheimes Extra, zählt nicht zum Album
@@ -2851,20 +2952,16 @@ const BASE = 6,
   slotCost = (have, gift) => SLOTS.slice(gift, have).reduce((a, s) => a + s.cost, 0);
 const need = b => b.m || 3,
   entry = q => (typeof q === 'string' ? { t: q, c: 0 } : { ...q, c: 0 });
+// Ist alles eingerichtet, wechseln sich die Räume ab. Bis 6.8 war nach 70 Stücken Schluss, in 6.9 nach 90.
+const RUNDEN = { 70: 'SWGKBLDWRG', 90: 'SWGTKBLHDZRG', 100: 'SCWGTKBLHCDZRG' };
 // Schwierigkeit: kurze Einführung, ab Level 3 gefüllt, danach langsam steigend; jedes fünfte Level ist etwas ruhiger
 function plan(n, deco, runde) {
-  // runde: Levels, die vor dem großen Garten nach dem letzten Badezimmerstück gespielt wurden; sie bleiben, wie sie waren
-  // ab dem Balkon führt jedes vierte Level zur Abwechslung zurück in einen fertigen Raum; am Ende wechseln sich alle ab
+  // runde: 70 oder 90 für Levels aus einer früheren Schlussrunde; sie bleiben, wie sie waren
+  // ab dem Balkon führt jedes vierte Level zur Abwechslung zurück in einen fertigen Raum
   const zurueck = deco > 40 && deco % 10 && n % 4 === 0,
-    side = runde
-      ? 'SWGKBLDWRG'[n % 10]
-      : deco >= ENDE
-        ? 'SWGTKBLHDZRG'[n % 12]
-        : zurueck
-          ? deco > 70
-            ? 'BSWDKG'[(n / 4) % 6]
-            : 'LWKRG'[(n / 4) % 5]
-          : raumBei(deco),
+    r = RUNDEN[runde || (deco >= ENDE ? ENDE : 0)],
+    alt = deco > 90 ? 'THZBSKDG' : deco > 70 ? 'BSWDKG' : 'LWKRG',
+    side = r ? r[n % r.length] : zurueck ? alt[(n / 4) % alt.length] : raumBei(deco),
     wide = side in PAAR,
     calm = n >= 10 && n % 5 === 0;
   let orders =
@@ -2902,20 +2999,26 @@ function plan(n, deco, runde) {
     box: n < 4 ? 0 : 1 + (n % 3 === 0) + (wide ? 1 : 0),
   };
 }
-// Raum eines schon geschafften Levels: jedes neue Level brachte ein Stück, daraus ergibt sich der Stand von damals
-// vor: wie viele Levels ohne neues Stück nach dem 70. kamen (bis 6.8 war dort Schluss)
-const MITTENDRIN = 70,
-  decoVon = (n, next, deco, vor = deco < ENDE ? Math.max(0, next - 1 - deco) : 0) =>
-    n >= next
-      ? deco
-      : deco < MITTENDRIN
-        ? Math.max(0, n - 1 - vor)
-        : n - 1 <= MITTENDRIN
-          ? n - 1
-          : Math.max(MITTENDRIN, Math.min(ENDE, n - 1 - vor)),
-  inRunde = (n, next, deco, vor = deco < ENDE ? Math.max(0, next - 1 - deco) : 0) =>
-    n < next && deco >= MITTENDRIN && n > MITTENDRIN && n - 1 - vor < MITTENDRIN,
-  raumVonLevel = (n, next, deco, vor) => plan(n, decoVon(n, next, deco, vor), inRunde(n, next, deco, vor)).side;
+// Raum eines schon geschafften Levels: jedes neue Level brachte ein Stück, daraus ergibt sich der Stand von damals.
+// vor und vor2: wie viele Levels ohne neues Stück nach dem 70. und nach dem 90. kamen, als dort jeweils Schluss war
+const ueber = (next, deco, vor = deco < 90 ? Math.max(0, next - 1 - deco) : 0, vor2) => [
+    vor,
+    vor2 ?? (deco >= 90 && deco < ENDE ? Math.max(0, next - 1 - deco - vor) : 0),
+  ],
+  // [Einrichtungsstand, frühere Schlussrunde oder 0] eines Levels
+  damals = (n, next, deco, ...u) => {
+    const [vor, vor2] = ueber(next, deco, ...u);
+    if (n >= next) return [deco, 0];
+    if (deco < 70) return [Math.max(0, n - 1 - vor), 0];
+    if (n <= 71) return [n - 1, n === 71 && vor ? 70 : 0];
+    if (n <= 70 + vor) return [70, 70];
+    if (n - 1 - vor <= 90) return [n - 1 - vor, n - 1 - vor === 90 && vor2 ? 90 : 0];
+    if (n <= 90 + vor + vor2) return [90, 90];
+    return [Math.min(ENDE, n - 1 - vor - vor2), 0];
+  },
+  decoVon = (...a) => damals(...a)[0],
+  inRunde = (...a) => damals(...a)[1],
+  raumVonLevel = (n, ...a) => plan(n, decoVon(n, ...a), inRunde(n, ...a)).side;
 function build(p, seed) {
   const r = rng(seed),
     W = p.side in PAAR ? 720 : 360,
@@ -3352,6 +3455,19 @@ function toCode(done, stars, deco) {
 }
 function fromCode(t) {
   t = t.toUpperCase().replace(/[^0-9A-Z]/g, '');
+  if (t.length === 48) {
+    if (![...t].every(c => ABC.includes(c))) return null;
+    const r = fromCode(t.slice(0, 44)),
+      q = r && readSpiel(t.slice(0, 44), t.slice(44));
+    if (!q || (q.stuecke && r.deco !== 90)) return null;
+    return {
+      ...r,
+      deco: r.deco + q.stuecke,
+      hs: q.hs,
+      alb: { ...r.alb, C: q.alb },
+      mem: { ...r.mem, ...(q.mem ? { C: q.mem } : {}) },
+    };
+  }
   if (t.length === 44) {
     if (![...t].every(c => ABC.includes(c))) return null;
     const r = fromCode(t.slice(0, 40)),
@@ -3449,7 +3565,7 @@ function readSlots(first, t) {
     gar = v >> 6,
     have = (v >> 3) & 7,
     gift = v & 7;
-  return (a & 255) === check(first, v) && have <= 4 && gift <= have && gar <= ENDE - 30 ? { have, gift, gar } : null;
+  return (a & 255) === check(first, v) && have <= 4 && gift <= have && gar <= 60 ? { have, gift, gar } : null;
 }
 // vierter Codeteil, nur wenn in Küche oder Garten etwas gekauft ist: je Stück eine von 8 Möglichkeiten (gekauft + gewählt)
 const ZUST = [
@@ -3532,7 +3648,7 @@ function readMem(first, t) {
   }
   return mem;
 }
-// allerletzter Codeteil: Fundstücke und Andenken aus dem großen Garten
+// Codeteil für Fundstücke und Andenken aus dem großen Garten
 const teichCode = (first, s) => {
   const v = s.alb.T * 3 + (s.mem.T || 0);
   return '-' + enc4(v * 256 + check(first.replace(/-/g, ''), v));
@@ -3542,22 +3658,37 @@ function readTeich(first, t) {
     v = a >> 8;
   return (a & 255) === check(first, v) && v < 21 ? [Math.floor(v / 3), v % 3] : null;
 }
+// Codeteil fürs Spielzimmer: Einrichtungsstücke über 90, Fundstücke, Andenken und Highscore
+const spielCode = (first, s) => {
+  const v = ((Math.max(0, s.deco - 90) * 7 + s.alb.C) * 3 + (s.mem.C || 0)) * 17 + Math.min(16, s.hs || 0);
+  return '-' + enc4(v * 256 + check(first.replace(/-/g, ''), v));
+};
+function readSpiel(first, t) {
+  const a = [...t].reduce((v, c) => v * 32 + ABC.indexOf(c), 0),
+    v = a >> 8,
+    w = Math.floor(v / 17);
+  return (a & 255) === check(first, v) && v < 3927
+    ? { stuecke: Math.floor(w / 21), alb: Math.floor(w / 3) % 7, mem: w % 3, hs: v % 17 }
+    : null;
+}
 // der ganze Code aus einem Spielstand; spätere Teile gibt es nur, wenn sie gebraucht werden
 function ganzerCode(done, stars, s) {
   const hat = l => l.some(k => (s.own[k] || []).length),
     alb = Object.values(s.alb).some(x => x),
-    teich = !!(s.alb.T || (s.mem || {}).T),
+    spiel = !!(s.deco > 90 || s.alb.C || (s.mem || {}).C),
+    teich = spiel || !!(s.alb.T || (s.mem || {}).T),
     hatMem = teich || Object.values(s.mem || {}).some(x => x),
     oben = hatMem || hat(OBEN.flat());
   let c = toCode(done, stars, Math.min(30, s.deco));
   c += '-' + lookCode(c, s.own, s.look);
-  c += '-' + slotCode(c, s.slots, s.gift, Math.max(0, s.deco - 30));
+  c += '-' + slotCode(c, s.slots, s.gift, Math.min(60, Math.max(0, s.deco - 30)));
   c += colorCode(c, s.own, s.look, alb || oben);
   if (alb || oben) c += albCode(c, s.alb);
   if (oben || ALB[1].some(q => s.alb[q])) c += albCode(c, s.alb, 1);
   if (oben) for (const l of OBEN) c += packe(c, l, s.own, s.look);
   if (hatMem) c += memCode(c, s.mem);
   if (teich) c += teichCode(c, s);
+  if (spiel) c += spielCode(c, s);
   return c;
 }
 
@@ -3655,6 +3786,16 @@ const NAME = {
   gartenhandschuh: 'Gartenhandschuh',
   mais: 'Maiskolben',
   regenschirm: 'Regenschirm',
+  gamepad: 'Gamepad',
+  spielmodul: 'Spielmodul',
+  tastatur: 'Tastatur',
+  wuerfel: 'Würfel',
+  joystick: 'Joystick',
+  handkonsole: 'Handkonsole',
+  diskette: 'Diskette',
+  puzzleteil: 'Puzzleteil',
+  zaubertrank: 'Zaubertrank',
+  vrbrille: 'VR-Brille mit Ohren',
   kartoffel: 'Kartoffeln',
   knoblauch: 'Knoblauch',
   butter: 'Butter',
@@ -3758,6 +3899,16 @@ const PIECE = [
   'dicke Kürbisse',
   'Lichter in der alten Eiche',
   'viele bunte Schmetterlinge',
+  'ein Pixelteppich',
+  'ein Schreibtisch mit zwei Bildschirmen',
+  'ein Drehstuhl mit Katzenohren',
+  'ein Spielautomat',
+  'ein Fernseher mit Konsole',
+  'leuchtende Waben an der Wand',
+  'Regale mit Spielen und einer rätselhaften Figur',
+  'ein grüner Sitzsack',
+  'ein Banner und ein Plakat',
+  'Leuchtleisten für den Abend',
 ];
 const NAMES = { marli: 'Marli', fina: 'Fina' },
   FOOD = [
@@ -3780,6 +3931,9 @@ const NAMES = { marli: 'Marli', fina: 'Fina' },
     'pfanne',
   ],
   TOYS = [
+    'wuerfel',
+    'joystick',
+    'puzzleteil',
     'biene',
     'kescher',
     'segelboot',
@@ -3828,7 +3982,9 @@ let save = {
     spg: [],
     pause: true,
     tage: {}, // eigene Tage: g Geburtstag, h Hochzeitstag, als 'MMTT'
-    vor: 0, // Levels ohne neues Stück vor dem großen Garten, siehe decoVon
+    vor: 0, // Levels ohne neues Stück vor dem großen Garten, siehe damals
+    vor2: 0, // dasselbe vor dem Spielzimmer
+    hs: 0, // Highscore: so viele Sprünge schaffte die Pixelkatze
     eier: null, // Eiersuche an Ostern: Jahr und gefundene Eier
     tkarte: {}, // Glückwunschkarten: in welchem Jahr zuletzt gezeigt
   },
@@ -3899,8 +4055,8 @@ const nextLevel = () => {
     return n;
   },
   sum = () => Object.values(save.stars).reduce((a, b) => a + b, 0);
-// Einrichtungsstand für decoVon und raumVonLevel
-const stand = () => [save.deco, save.deco < ENDE ? undefined : save.vor || 0];
+// Einrichtungsstand für damals und raumVonLevel
+const stand = () => [save.deco, save.deco < 90 ? undefined : save.vor || 0, save.deco < ENDE ? undefined : save.vor2 || 0];
 const zufall = l => l[Math.floor(Math.random() * l.length)];
 
 // ---------- spiel/bilder.js ----------
@@ -3910,7 +4066,7 @@ const oneStar =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.200 4.900 1.400 7.100L12 18l-6.200 3.500 1.400-7.100L2 9.500l7-.9z" fill="#ffc94f" stroke="#a9611a" stroke-width="1.500" stroke-linejoin="round"/></svg>';
 // Raumbilder stecken gebündelt in paket_*.html: weniger Dateien für ein Update, geladen wird nur, was gerade zu sehen ist
 const PAKET = {},
-  RAUMBILD = /^(?:([LRKGBSDTH])\d+|(lade|tor)\d|auf([BSD])\d)(?:_([a-z])\d)?\.webp$/,
+  RAUMBILD = /^(?:([LRKGBSDTHC])\d+|(lade|tor)\d|auf([BSDC])\d)(?:_([a-z])\d)?\.webp$/,
   paketVon = n => {
     const m = RAUMBILD.exec(n);
     return m && (m[1] || { lade: 'K', tor: 'G' }[m[2]] || m[3]) + (m[4] ? '_' + m[4] : '');
@@ -3971,16 +4127,19 @@ function setBild(img, n) {
   });
 }
 const sonderBild = i =>
-  i > 29
-    ? `background-image:url(teich.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 5) * 100}%`
-    : i > 17
-      ? `background-image:url(sonder2.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 3) * 100}%`
-      : `background-image:url(sonder.webp);background-size:600% 300%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6) * 50}%`;
+  i > 41
+    ? `background-image:url(spiele.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 7) * 100}%`
+    : i > 29
+      ? `background-image:url(teich.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 5) * 100}%`
+      : i > 17
+        ? `background-image:url(sonder2.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 3) * 100}%`
+        : `background-image:url(sonder.webp);background-size:600% 300%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6) * 50}%`;
 const ATLAS = [
   [GRATIN, 'gratin'],
   [BALKON, 'balkon'],
   [SCHLAF, 'schlaf'],
   [BAD, 'bad'],
+  [SPIEL, 'spieldinge'],
   [TEICH, 'teichdinge'],
   [GARTEN, 'garten'],
   [KITCHEN, 'kueche'],
@@ -3992,7 +4151,7 @@ const pic = (t, p = 0) => {
   if (NOAHS.includes(t)) return sonderBild(9 + NOAHS.indexOf(t));
   if (isFund(t)) {
     const j = FUNDE.indexOf(t);
-    if (j > 41) return sonderBild(j - 8);
+    if (j > 41) return sonderBild(j > 47 ? j : j - 8);
     const z = j > 23,
       i = z ? j - 24 : j;
     return `background-image:url(fund${z ? 2 : ''}.webp);background-size:600% ${z ? 3 : 4}00%;background-position:${(i % 6) * 20}% ${(Math.floor(i / 6) / (z ? 2 : 3)) * 100}%`;
@@ -4011,7 +4170,7 @@ const stars = k =>
 const roomPics = (side, d) =>
   side === 'Z'
     ? ['T11', 'H10']
-    : side === 'T' && d >= ENDE
+    : side === 'T' && d >= 90
       ? ['T11']
       : side in AB
         ? [side + Math.max(0, Math.min(10, d - AB[side]))]
@@ -4211,6 +4370,7 @@ const VIEWS = () => ['L', ...(save.deco >= 10 ? ['R'] : []), ...Object.keys(AB).
     G: 'Garten',
     T: 'Teich',
     H: 'Baumhaus',
+    C: 'Spielzimmer',
   };
 let at0 = null,
   line = 0;
@@ -4305,39 +4465,43 @@ function greet(first) {
     m = pets.marli.mode,
     f = pets.fina.mode,
     seat =
-      at0 === 'T'
-        ? save.deco >= 73
-          ? 'auf Noahs Dach'
-          : 'am Teich'
-        : at0 === 'H'
-          ? save.deco >= 82
-            ? 'im Baumhaus'
-            : 'unter der Eiche'
-          : at0 === 'L'
-            ? save.deco >= 2
-              ? 'auf dem Sofa'
-              : 'auf dem Boden'
-            : at0 === 'R'
-              ? save.deco >= 13
-                ? 'auf dem Sessel'
-                : 'am Kamin'
-              : at0 === 'G'
-                ? save.deco >= 34
-                  ? 'auf der Gartenbank'
-                  : 'im Gras'
-                : at0 === 'B'
-                  ? save.deco >= 45
-                    ? 'im Korbsessel'
-                    : 'in der Sonne'
-                  : at0 === 'S'
-                    ? 'auf dem Bett'
-                    : at0 === 'D'
-                      ? save.deco >= 65
-                        ? 'auf dem Badehocker'
-                        : 'auf den warmen Fliesen'
-                      : save.deco >= 26
-                        ? 'auf ihrem Hocker'
-                        : 'in der Küche';
+      at0 === 'C'
+        ? save.deco >= 93
+          ? 'auf dem Drehstuhl'
+          : 'im Spielzimmer'
+        : at0 === 'T'
+          ? save.deco >= 73
+            ? 'auf Noahs Dach'
+            : 'am Teich'
+          : at0 === 'H'
+            ? save.deco >= 82
+              ? 'im Baumhaus'
+              : 'unter der Eiche'
+            : at0 === 'L'
+              ? save.deco >= 2
+                ? 'auf dem Sofa'
+                : 'auf dem Boden'
+              : at0 === 'R'
+                ? save.deco >= 13
+                  ? 'auf dem Sessel'
+                  : 'am Kamin'
+                : at0 === 'G'
+                  ? save.deco >= 34
+                    ? 'auf der Gartenbank'
+                    : 'im Gras'
+                  : at0 === 'B'
+                    ? save.deco >= 45
+                      ? 'im Korbsessel'
+                      : 'in der Sonne'
+                    : at0 === 'S'
+                      ? 'auf dem Bett'
+                      : at0 === 'D'
+                        ? save.deco >= 65
+                          ? 'auf dem Badehocker'
+                          : 'auf den warmen Fliesen'
+                        : save.deco >= 26
+                          ? 'auf ihrem Hocker'
+                          : 'in der Küche';
   if (cuddle && noah) {
     $('hi').textContent = ['Noah lässt sich durch nichts aus der Ruhe bringen.', 'Drei auf einer Wiese, alle zufrieden.'][
       line++ % 2
@@ -4401,6 +4565,13 @@ function greet(first) {
         'Marli bewacht das Gemüsebeet. Falls dort Thunfisch wächst.',
         'Die Schaukel ist für beide da. Also für Schnodder.',
       ],
+      C: [
+        'Fina drückt alle Knöpfe gleichzeitig. Es funktioniert.',
+        'Der Drehstuhl dreht sich. Schnodder tut so, als wäre das Absicht.',
+        'Marli jagt den Mauszeiger. Er ist schneller.',
+        'Der Automat blinkt. Zwei Katzen blinken zurück.',
+        ...(save.deco >= 97 ? ['Die Figur im Regal hat eben geblinzelt. Ganz sicher.'] : []),
+      ],
       D: ['Marli bewacht die Wanne. Von weit weg.', 'Fina findet, Wasser gehört in den Napf.'],
     }[at0] || [];
   const BEIDE = [
@@ -4433,19 +4604,21 @@ function greet(first) {
     'Joni summt eine Melodie. Marli singt mit. Leider.',
     ...(h >= 11 && h < 21 ? ['Joni ist in der Küche und kocht. Marli hilft beim Probieren.'] : []),
     ...(h >= 5 && h < 11 ? ['Joni macht Kaffee. Die Katzen erklären ihm, was er vergessen hat.'] : []),
-    ...(at0 === 'K'
-      ? ['Joni kocht. Der kleine Muck überwacht jeden Handgriff.']
-      : at0 === 'D'
-        ? ['Joni duscht. Zwei Katzen sitzen besorgt vor der Tür.']
-        : at0 === 'G'
-          ? ['Joni gießt die Blumen. Schnodder jagt den Wasserstrahl.']
-          : at0 === 'T'
-            ? ['Joni summt am Teich. Der Frosch kennt schon die zweite Stimme.']
-            : at0 === 'H'
-              ? ['Joni passt nicht ins Baumhaus. Die Katzen hatten das so geplant.']
-              : at0 === 'S'
-                ? ['Joni hat noch genau zwanzig Zentimeter Bett.']
-                : []),
+    ...(at0 === 'C'
+      ? ['Joni wollte nur kurz speichern. Das war vor einer Stunde.', 'Joni sucht seinen Platz. Er ist grau-weiß besetzt.']
+      : at0 === 'K'
+        ? ['Joni kocht. Der kleine Muck überwacht jeden Handgriff.']
+        : at0 === 'D'
+          ? ['Joni duscht. Zwei Katzen sitzen besorgt vor der Tür.']
+          : at0 === 'G'
+            ? ['Joni gießt die Blumen. Schnodder jagt den Wasserstrahl.']
+            : at0 === 'T'
+              ? ['Joni summt am Teich. Der Frosch kennt schon die zweite Stimme.']
+              : at0 === 'H'
+                ? ['Joni passt nicht ins Baumhaus. Die Katzen hatten das so geplant.']
+                : at0 === 'S'
+                  ? ['Joni hat noch genau zwanzig Zentimeter Bett.']
+                  : []),
   ];
   if (Math.random() < 0.09) {
     $('hi').textContent = zufall(JONI);
@@ -4492,10 +4665,15 @@ const ZEICHEN = {
     'M12 4a4 4 0 0 1 4 1.500 3 3 0 1 1 3.500 4.500C21 12 21 14 19 16l2 3h-5a9 9 0 0 1-8 0H3l2-3c-2-2-2-4-.500-6A3 3 0 1 1 8 5.500 4 4 0 0 1 12 4z',
   ],
   H: ['#7d8f3c', 'M12 2l10 8h-3v9h-5v-6h-4v6H5v-9H2zM11 19h2v4h-2z'],
+  C: [
+    '#2f7a5c',
+    'M7 7h10a5 5 0 0 1 5 6l-1 4a2.500 2.500 0 0 1-4.500 1L15 16H9l-1.500 2A2.500 2.500 0 0 1 3 17l-1-4a5 5 0 0 1 5-6zM7 9v2H5v2h2v2h2v-2h2v-2H9V9zM16 9.500a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600zM18.500 12a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z',
+  ],
   Z: ['#4f9468', 'M2 12l5-5v3h10V7l5 5-5 5v-3H7v3z'],
   W: ['#d98a45', 'M2 12l5-5v3h10V7l5 5-5 5v-3H7v3z'],
 };
-const zeichen = q => `<svg class="rz" viewBox="0 0 24 24" aria-hidden="true"><path d="${ZEICHEN[q][1]}" fill="#fff"/></svg>`;
+const zeichen = q =>
+  `<svg class="rz" viewBox="0 0 24 24" aria-hidden="true"><path d="${ZEICHEN[q][1]}" fill="#fff" fill-rule="evenodd"/></svg>`;
 let shown = 60,
   filter = '';
 function levels() {
@@ -4707,6 +4885,7 @@ $('ok').onclick = () => {
   save.gift = r.gift || 0;
   if (r.alb) for (const q in r.alb) save.alb[q] = Math.max(save.alb[q], r.alb[q]);
   if (r.mem) for (const q in r.mem) save.mem[q] = Math.max(save.mem[q] || 0, r.mem[q]);
+  save.hs = Math.max(save.hs || 0, r.hs || 0);
   save.merk = r.done + 1;
   save.cur = save.park = save.sp = null;
   g = null;
@@ -4793,6 +4972,7 @@ function start(n, old) {
     S: 'Willkommen im Schlafzimmer! In Kommode und Bettkasten steckt auch etwas.',
     T: 'Hinter dem Apfelbaum geht der Garten ja noch weiter! Willkommen am Teich.',
     H: 'Willkommen unter der alten Eiche! Hier soll ein Baumhaus hin.',
+    C: 'Noch eine Tür? Willkommen im Spielzimmer! Schrank und Schatzkiste gehen auf.',
     D: 'Willkommen im Badezimmer! Schau auch in Waschtisch und Wäschetruhe.',
   };
   if (GRUSS[g.side] && g.deco === AB[g.side]) M.push([GRUSS[g.side], 5500]);
@@ -4876,6 +5056,7 @@ function backdrop(d, fresh) {
   if (d >= 11 && 'RW'.includes(g.side)) glow('fire', 5.3, 1.1, -5.5, 230, 190);
   andenken();
   schmuck();
+  spielzimmerDinge();
 }
 function fit() {
   const s = $('stage'),
@@ -5694,6 +5875,108 @@ function spielSzene(n) {
   return p();
 }
 
+// ---------- spiel/spielzimmer.js ----------
+// Kleine Geheimnisse im Spielzimmer: Jonis Controller und der Knochenmeister im Regal
+const KNOCHENPLATZ = [3.86, 4.72, -5.6],
+  CONTROLLERPLATZ = [-1.3, 1.87, -4.75];
+function spielzimmerDinge() {
+  document.querySelectorAll('.szd').forEach(e => e.remove());
+  if (!g.home || g.side !== 'C' || !save.alb.X) return;
+  const q = at(CONTROLLERPLATZ),
+    w = 46 * q.s,
+    e = document.createElement('div');
+  e.className = 'szd';
+  e.style.cssText = pic(EXTRA);
+  $('field').append(e);
+  put(e, q.x, q.y - w * 0.3, w, w, 3);
+}
+// true, wenn etwas getroffen wurde
+function spielzimmerTipp(x, y) {
+  if (!g.home || g.side !== 'C') return false;
+  const nah = (p, w, hoch) => {
+    const q = at(p);
+    return Math.abs(q.x - x) < w && Math.abs(q.y - hoch - y) < w;
+  };
+  if (save.deco >= AB.C + 7 && nah(KNOCHENPLATZ, 23, 0)) {
+    knochenmeister();
+    return true;
+  }
+  if (save.alb.X && nah(CONTROLLERPLATZ, 21, 12)) {
+    note(523, 0, 0.1, 0.12);
+    note(784, 0.09, 0.1, 0.25);
+    sagt(zufall(['Jonis Controller hat jetzt einen festen Platz. Fina hat ihn genehmigt.', 'Akku voll. Das gab es noch nie.']));
+    return true;
+  }
+  return false;
+}
+async function knochenmeister() {
+  [196, 233, 294, 392].forEach((f, i) => note(f, i * 0.13, 0.1, 0.6));
+  const lief = await szenenlauf(['marli', 'fina'], 'Der Knochenmeister hebt seinen Stab. Es klappert.', async S => {
+    const l = at([3.51, 4.32, -5.38]),
+      licht = mk('sz_licht', 'knl sz');
+    put(licht, l.x, l.y, 90, 90, 4);
+    const M = platz('marli'),
+      F = platz('fina'),
+      f0 = [F[0], 0, Math.max(F[2], -1.6)];
+    S.pose('marli', 'sit', M);
+    S.pose('fina', 'sit', f0);
+    await S.ms(1100);
+    // drei Gräten, die letzte mit Haiflosse
+    const G = [0, 1, 2].map(i => {
+      const e = mk('sz_gr' + i, 'grt sz');
+      e.style.cssText = sonderBild(i === 2 ? 43 : 42);
+      e.hidden = true;
+      return e;
+    });
+    const huepfen = async (A, B, n, um, mit) => {
+      for (let t = 0; t <= n; t++) {
+        G.forEach((e, i) => {
+          const k = Math.max(0, Math.min(1, (t - i * 5) / (n - 10))),
+            q = at([A[0] + (B[0] - A[0]) * k + i * (um ? -0.72 : 0.72), 0, A[2] + (B[2] - A[2]) * k + (i % 2) * 0.35]),
+            w = 62 * q.s,
+            auf = k > 0 && k < 1 ? Math.abs(Math.sin(t * 0.42 + i)) * 20 : 0;
+          e.hidden = false;
+          put(e, q.x, q.y - w * 0.3 - auf, w, w, 7);
+          e.style.transform = `${um ? 'scaleX(-1) ' : ''}rotate(${auf ? Math.sin(t * 0.42 + i) * 9 : 0}deg)`;
+        });
+        if (t % 8 === 3) note(900 + (t % 5) * 90, 0, 0.035, 0.05);
+        if (mit) mit(t / n, t);
+        await S.ms(34);
+      }
+    };
+    const vor = [M[0] + 1.15, 0, M[2] + 0.25];
+    S.pose('marli', 'right', M);
+    await huepfen([3.0, 0, -2.2], vor, 62);
+    if (g.home) $('hi').textContent = 'Fisch! Marli sieht ganz genau hin …';
+    S.pose('marli', 'happy', M);
+    await S.ms(900);
+    S.pose('marli', 'right', M);
+    await S.ms(700);
+    S.pose('marli', 'duck', M);
+    blase(M, 'Och.');
+    if (g.home) $('hi').textContent = 'Da ist ja gar nichts mehr dran. Der kleine Muck ist enttäuscht.';
+    await S.ms(2300);
+    S.pose('marli', 'blink', M);
+    S.pose('fina', 'up', f0);
+    if (g.home) $('hi').textContent = 'Schnodder ist das egal. Schnodder jagt alles.';
+    await S.ms(500);
+    // Fina scheucht sie einmal nach rechts aus dem Bild
+    const start = [M[0] - 1.9, 0, 2.5];
+    await S.lauf('fina', f0, start, 1.7);
+    await huepfen(vor, [vor[0] + 9.5, 0, 2.2], 74, 1, (k, t) => {
+      const q = at([start[0] + k * 9.4, 0, 2.5]);
+      zeige(S.el('fina'), 'fina', t % 6 < 3 ? 'lauf1' : 'lauf2', q.x, q.y - Math.abs(Math.sin(t * 0.8)) * 5, q.s * gross(), true);
+    });
+    await S.ms(500);
+    G.forEach(e => (e.hidden = true));
+    await S.lauf('fina', [start[0] + 9.4, 0, 1.6], [mitteX(1.3) + 1.65, 0, 1.3]);
+    S.pose('fina', 'happy', [mitteX(1.3) + 1.65, 0, 1.3]);
+    if (g.home) $('hi').textContent = 'Der Knochenmeister guckt wieder, als wäre nichts gewesen.';
+    await S.ms(2200);
+  });
+  if (!lief) sagt('Der Knochenmeister blinzelt. Oder doch nicht?');
+}
+
 // ---------- tage/kalender.js ----------
 // Besondere Tage: Welcher Tag ist heute, was steht im Zimmer, was sagt die Glückwunschkarte?
 // Jeder Tag ist ein Baustein in TAGE (siehe docs/tage.md). Fallen zwei Tage zusammen, gilt der zuerst geladene:
@@ -6237,7 +6520,7 @@ const EIERPLATZ = [
     [-0.4, 0, 5.4],
   ],
   // je Zimmer erster und zweiter Platz, nie hinter Fina oder unter Noah
-  EIERFOLGE = { L: [0, 1], R: [2, 0], K: [1, 3], G: [4, 4], B: [3, 3], S: [0, 0], D: [2, 2], T: [0, 0], H: [1, 1] };
+  EIERFOLGE = { L: [0, 1], R: [2, 0], K: [1, 3], G: [4, 4], B: [3, 3], S: [0, 0], D: [2, 2], T: [0, 0], H: [1, 1], C: [3, 3] };
 let probeEier = null;
 function eier() {
   const jahr = jetzt().getFullYear();
@@ -6674,7 +6957,7 @@ function top(s, pop = -1) {
       .map((b, i) => {
         if (g.rez && !i) return haken('ersterKorb', b, s, pop);
         if (!b) return `<div class="bk none ${i === pop ? 'pop' : ''}"></div>`;
-        const eigen = haken('korb', b) || {},
+        const eigen = haken('korb', b, i) || {},
           punkte = Array.from({ length: need(b) }, (_, n) => `<i class="${n < b.c ? 'on' : ''}"></i>`).join('');
         return `<div class="bk ${i === pop ? 'pop' : ''} ${eigen.klasse || ''}" style="${eigen.stil || ''}" role="img" aria-label="Korb: ${eigen.name || NAME[b.t]}, ${b.c} von ${need(b)}"><div class="th" style="${pic(b.t)}"></div><div class="pips ${need(b) > 3 ? 'big' : ''}">${punkte}</div></div>`;
       })
@@ -6754,7 +7037,7 @@ function run(ev, from) {
   }, t + 80);
 }
 function petAt(x, y, r) {
-  if (schmuckTipp(x, y)) return;
+  if (schmuckTipp(x, y) || spielzimmerTipp(x, y)) return;
   if (szene && szene.schlaf) {
     const q = szene.schlaf.getBoundingClientRect(),
       a = (q.left + q.width / 2 - r.left) / scale,
@@ -6909,7 +7192,7 @@ $('field').addEventListener('click', ev => {
   }
   run(e, from);
   if (!haken('katzeBeschaeftigt')) watch(it, from);
-  if (!isDone(g)) haken('nachZug');
+  if (!isDone(g)) haken('nachZug', e);
   store();
 });
 $('shelf').onclick = ev => {
@@ -8003,6 +8286,166 @@ SONDERLEVEL.T = {
   },
 };
 
+// ---------- sonder/C-highscore.js ----------
+// Spielzimmer: Der Automat wünscht sich einen Korb. Wird genau der als nächster voll, hüpft die Pixelkatze eine Stufe höher.
+// Golden heißt es manchmal andersherum: diesen Korb bitte noch nicht. Ein verpasster Wunsch kostet nichts.
+// g.ziel = Platz des gemeinten Korbs, g.nicht = andersherum, g.nr = fertige Körbe, g.sprung = erfüllte Wünsche, g.stufen = alle Körbe
+const PIXKATZE = ['X.......X', 'XX.....XX', 'XXXXXXXXX', 'XX.XXX.XX', 'XXXXXXXXX', 'XXXX.XXXX', '.WWWWWWW.', '..WWWWW..'],
+  PIXFISCH = ['..XXX..X', '.XXXXXXX', 'XX.XXXXX', '.XXXXXXX', '..XXX..X'];
+function wunsch(g, koerbe) {
+  const da = [0, 1, 2].filter(i => koerbe[i]);
+  g.ziel = da.length ? da[(g.nr * 5 + 2) % da.length] : -1;
+  g.nicht = g.gold && g.nr % 3 === 2 && da.length > 1 ? 1 : 0;
+}
+const stufe = p => [3 + (p * 98) / g.stufen, 29 - Math.round((p * 14) / g.stufen)];
+let pixSprung = 0;
+function pixelbild(p, hoch = 0, satt) {
+  const c = $('pixc');
+  if (!c) return;
+  const x = c.getContext('2d'),
+    male = (z, X, Y, f) =>
+      z.forEach((r, j) =>
+        [...r].forEach((q, i) => {
+          if (q === '.') return;
+          x.fillStyle = q === 'W' ? '#fff' : f;
+          x.fillRect(Math.round(X) + i, Math.round(Y) + j, 1, 1);
+        }),
+      );
+  x.fillStyle = '#27306b';
+  x.fillRect(0, 0, 120, 32);
+  x.fillStyle = '#8f9be0';
+  for (let i = 0; i < 16; i++) x.fillRect((i * 37) % 118, (i * 23) % 19, 1, 1);
+  for (let i = 0; i <= g.stufen; i++) {
+    const [X, Y] = stufe(i);
+    x.fillStyle = i <= p ? '#ffd76a' : '#5fa06c';
+    x.fillRect(Math.round(X) + 1, Y, 7, 2);
+  }
+  const [a, b] = stufe(p);
+  if (!satt) male(PIXFISCH, 111, stufe(g.stufen)[1] - 7, '#ffb04a');
+  male(PIXKATZE, a, b - 8 - hoch, g.gold ? '#f3c04a' : '#f3a6bc');
+}
+function automat() {
+  if (g.stufen === undefined) return;
+  const e = mk('pix', '');
+  if (!e.innerHTML) e.innerHTML = '<canvas id="pixc" width="120" height="32"></canvas><b></b>';
+  const h = $('stage').clientHeight,
+    H = 540 * scale,
+    oben = H > h ? Math.max(h - H, Math.min(0, h / 2 - 300 * scale)) : (h - H) / 2;
+  e.style.top = Math.max(0, -oben / scale) + 6 + 'px';
+  e.querySelector('b').textContent = `${g.sprung * 100} Punkte`;
+}
+function pixHuepf(von, bis, satt) {
+  const nr = ++pixSprung,
+    lv = g,
+    t0 = performance.now(),
+    ms = 330;
+  if (quiet() || von === bis) {
+    pixelbild(bis, 0, satt);
+    return;
+  }
+  const bild = t => {
+    if (g !== lv || nr !== pixSprung) return;
+    const k = Math.max(0, Math.min(1, (t - t0) / ms));
+    pixelbild(von + (bis - von) * k, Math.sin(k * Math.PI) * 6, satt && k === 1);
+    if (k < 1) requestAnimationFrame(bild);
+  };
+  requestAnimationFrame(bild);
+}
+const pling = k => {
+  const f = 392 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16][k % 8] / 12);
+  note(f, 0, 0.09, 0.1);
+  note(f * 1.5, 0.08, 0.09, 0.22);
+};
+SONDERLEVEL.C = {
+  name: 'Highscore',
+  raum: 'das Spielzimmer',
+  koerbe: [11, 14], // normal, golden
+  andenken: { namen: ['Pokal der Pixelkatze', 'Goldener Pokal mit Pixelkrone'], bild: [45, 46], ort: [-0.3, 1.87, -5.1, 74] },
+  los: 'Der Automat hat einen Wunsch: Fülle den leuchtenden Korb als Nächstes!',
+  titel: 'Geschafft!',
+  texte: [
+    'Die Pixelkatze hat ihren Fisch, und auf dem Schrank steht jetzt ein Pokal.',
+    'Bis ganz nach oben! Der goldene Pokal trägt sogar eine Krone.',
+  ],
+  nachBau(g) {
+    g.nr = g.sprung = 0;
+    g.stufen = g.baskets.length + g.queue.length;
+    wunsch(g, g.baskets);
+  },
+  aufbau() {
+    if (isDone(g)) return;
+    automat();
+    pixelbild(g.sprung);
+  },
+  korb: (b, i) =>
+    i !== g.ziel || isDone(g)
+      ? {}
+      : {
+          klasse: g.nicht ? 'meid' : 'ziel',
+          name: `${NAME[b.t]}, ${g.nicht ? 'bitte noch nicht füllen' : 'bitte als Nächstes füllen'}`,
+        },
+  nachZug(ev) {
+    const vorher = g.sprung;
+    let voll = 0;
+    for (const e of ev || []) {
+      if (e.k !== 'done') continue;
+      voll++;
+      g.nr++;
+      if ((e.b === g.ziel) !== !!g.nicht) g.sprung++;
+      wunsch(g, e.s.baskets);
+    }
+    if (!voll) return;
+    const neu = g.sprung;
+    dannWenn(() => {
+      automat();
+      if (neu > vorher) {
+        pling(neu);
+        pixHuepf(vorher, neu);
+        if (neu === 1) say('Treffer! 100 Punkte für die Pixelkatze.', 2200);
+      } else if (!g.daneben) {
+        g.daneben = 1;
+        say('Knapp vorbei, macht nichts. Der Automat hat schon einen neuen Wunsch.', 3200);
+      }
+      if (g.nicht && !g.andersrum) {
+        g.andersrum = 1;
+        say('Achtung, andersherum: Diesen Korb erst später füllen!', 3600);
+      }
+    });
+  },
+  ende(warte, fest) {
+    // die letzten Körbe zählen immer
+    const vorher = g.sprung,
+      alt = save.hs || 0;
+    g.sprung += Math.max(0, g.stufen - g.nr);
+    g.nr = g.stufen;
+    save.hs = Math.max(alt, g.sprung);
+    store();
+    automat();
+    say('Alles aufgeräumt! Die Pixelkatze setzt zum letzten Sprung an …', 2200);
+    if (g.sprung > alt) $('wt').textContent = 'Neuer Highscore!';
+    $('wp').textContent =
+      `${g.sprung * 100} von ${g.stufen * 100} Punkten. ` +
+      (g.sprung <= alt ? `Dein Highscore bleibt bei ${alt * 100}. ` : '') +
+      $('wp').textContent;
+    let zeit = 700;
+    for (let p = vorher; p < g.stufen; p++) {
+      const v = p;
+      warte(zeit, () => {
+        pling(v);
+        pixHuepf(v, v + 1, v + 1 === g.stufen);
+      });
+      zeit += 350;
+    }
+    warte(zeit + 100, () => {
+      pixelbild(g.stufen, 0, 1);
+      crunch();
+      andenken(1);
+      fest();
+    });
+    return zeit + 1900;
+  },
+};
+
 // ---------- spiel/album.js ----------
 const FT = {
   f_controller: ['Jonis verlorener Controller', 'Er lag die ganze Zeit unter dem Sofa. Fina wusste Bescheid.'],
@@ -8053,6 +8496,12 @@ const FT = {
   f_schildkroete: ['Schlafende Schildkröte', 'Sie wollte nur kurz die Augen zumachen. Das war im Sommer.'],
   f_igel: ['Igel mit Apfel', 'Er teilt gern. Außer heute.'],
   f_fischglas: ['Fisch im Glas', 'Er schaut Marli an. Marli schaut ihn an. Seit Stunden.'],
+  f_kristall: ['Leuchtender Kristall', 'Er summt leise. Aber nur, wenn niemand hinhört.'],
+  f_schwert: ['Kleines Heldenschwert', 'Aus Holz, silbern angemalt. Marli benutzt es zum Rückenkratzen.'],
+  f_geist: ['Freundlicher Geist', 'Er spukt nur tagsüber. Nachts fürchtet er sich ein bisschen.'],
+  f_roboter: ['Katzenroboter', 'Er kann drei Dinge: miauen, blinken und um Futter bitten.'],
+  f_schatzkarte: ['Schatzkarte', 'Das Kreuz liegt genau unter Marlis Napf. Verdächtig.'],
+  f_drachenei: ['Drachenei', 'Fina brütet es aus. Oder sie schläft einfach darauf.'],
   f_kapitaen: ['Kapitänsmütze', 'Mit Platz für Ohren. Ahoi, Kapitänin Marli!'],
 };
 const anzahl = () => Object.keys(FUND).reduce((a, q) => a + save.alb[q], 0),
@@ -8240,7 +8689,8 @@ function finish() {
   if (first && save.deco < ENDE) {
     got = PIECE[save.deco];
     save.deco++;
-    if (save.deco === ENDE) save.vor = nextLevel() - 1 - ENDE;
+    if (save.deco === 90) save.vor = nextLevel() - 91;
+    if (save.deco === ENDE) save.vor2 = nextLevel() - 1 - ENDE - (save.vor || 0);
   }
   store();
   SFX.win();
@@ -8254,7 +8704,7 @@ function finish() {
   }
   for (let i = 0; i < 3; i++) setTimeout(() => burst($('stage')), i * 260);
   $('wt').textContent = got
-    ? `Neu ${{ L: 'im Zimmer', R: 'im Zimmer', K: 'in der Küche', G: 'im Garten', B: 'auf dem Balkon', S: 'im Schlafzimmer', D: 'im Badezimmer', T: 'am Teich', H: 'unter der Eiche' }[raumBei(save.deco - 1)]}!`
+    ? `Neu ${{ L: 'im Zimmer', R: 'im Zimmer', K: 'in der Küche', G: 'im Garten', B: 'auf dem Balkon', S: 'im Schlafzimmer', D: 'im Badezimmer', T: 'am Teich', H: 'unter der Eiche', C: 'im Spielzimmer' }[raumBei(save.deco - 1)]}!`
     : 'Alles aufgeräumt!';
   {
     const f = fundIn(g);
@@ -8290,9 +8740,11 @@ function finish() {
                     ? ' Das Haus ist fertig. Aber war der Garten wirklich schon zu Ende?'
                     : save.deco === 80
                       ? ' Der Teich ist fertig. Unter der alten Eiche ist noch Platz!'
-                      : save.deco === ENDE
-                        ? ' Alles eingerichtet! Jetzt wechseln sich alle Räume ab.'
-                        : '')
+                      : save.deco === 90
+                        ? ' Der große Garten ist fertig. Und im Haus steht noch eine Tür offen!'
+                        : save.deco === ENDE
+                          ? ' Alles eingerichtet! Jetzt wechseln sich alle Räume ab.'
+                          : '')
     : s === 3
       ? 'Ganz ohne Zurücklegen, stark!'
       : 'Ohne Zurücklegen gibt es drei Sterne.';
@@ -8684,6 +9136,7 @@ window.testing = {
     return licht;
   },
   spielSzene,
+  at,
   get szene() {
     return szene;
   },
