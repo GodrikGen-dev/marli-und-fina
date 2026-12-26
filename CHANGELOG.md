@@ -2,6 +2,12 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 6.8 (23) – 26. Dezember 2026
+
+- Geburtstage: Fina feiert am 14. Februar, Marli am 29. März. Beide bekommen eine eigene Torte und dürfen probieren
+- Ostern: Marli und Fina tragen Hasenohren, und in den Zimmern sind bunte Eier versteckt. Wer alle findet, bekommt ein goldenes
+- 1. April: Marli und Fina haben die Plätze getauscht
+
 ## 6.7 (22) – 26. Dezember 2026
 
 - Silvester und Neujahr: Hütchen, Luftschlangen, eine Uhr mit der echten Zeit und um null Uhr ein leises Glöckchen. Ein Feuerwerk gibt es nicht, das erschreckt Katzen

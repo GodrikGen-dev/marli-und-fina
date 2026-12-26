@@ -2353,6 +2353,31 @@ h2,
     grid-column: 1/-1;
   }
 }
+.fst.kopf {
+  transform: rotate(180deg);
+}
+.fst.kopf.wipp {
+  animation: none;
+  transform: rotate(186deg);
+}
+.fst.ei.weg {
+  transition:
+    transform 0.55s,
+    opacity 0.55s;
+  transform: translateY(-46px) scale(1.7);
+  opacity: 0;
+  animation: none;
+}
+.nei {
+  position: absolute;
+  width: 23%;
+  aspect-ratio: 1;
+  translate: -50% -60%;
+  background-repeat: no-repeat;
+}
+.nei.gold {
+  width: 32%;
+}
 </style></head><body><div id="app">
 
 <main id="home"><div id="htop"><button id="st" class="sn" aria-label="Sterne, zum Einrichten"></button><button id="gear" aria-label="Optionen"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor"><circle cx="12" cy="12" r="6" stroke-width="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.200 4.200l2.900 2.900M16.900 16.900l2.900 2.900M4.200 19.800l2.900-2.900M16.900 7.100l2.900-2.900" stroke-width="3.400" stroke-linecap="round"/></g></svg></button></div><h1>Marli &amp; Fina<br>räumen auf</h1>
@@ -2365,7 +2390,7 @@ h2,
 <details class="fo" id="ftage"><summary>Eure Tage</summary><div><p>Marli und Fina denken gern an eure besonderen Tage.</p><div id="etage"></div><p id="etm" role="status"></p><p class="klein">Die Daten bleiben nur auf diesem Gerät. Nach einem Handywechsel bitte neu eintragen.</p></div></details>
 <details class="fo" id="fcode"><summary>Handy wechseln</summary><div><p>Mit diesem Code geht es auf einem anderen Gerät weiter:</p><b id="code"></b><button id="cp">Code kopieren</button><div id="mv"><input id="in" maxlength="120" autocomplete="off" autocapitalize="characters" placeholder="Code eingeben" aria-label="Spielstand-Code"><button id="ok" class="gold">Laden</button></div><p id="cm" role="status"></p></div></details>
 <details class="fo" id="fres"><summary>Neu anfangen</summary><div><p id="rt"></p><button id="rs1" class="red">Alles löschen …</button><div id="rs2" hidden><button id="rno">Abbrechen</button><button id="ryes" class="red"></button></div></div></details>
-<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 6.7</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
+<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 6.8</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
 
 <main id="album" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Sammelalbum</h2><b id="ac"></b></div><div id="ap"></div></main>
 <main id="deko" hidden><div id="dtop"><button id="dback" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Einrichten</h2><b class="sn" id="bal"></b></div><div id="view" tabindex="0" aria-label="Vorschau des Zimmers"><div id="vr"></div></div><div id="drooms"></div><div id="dtabs"></div><div id="cards"></div><button id="buy" class="gold"></button></main>
@@ -3627,6 +3652,7 @@ let save = {
     spg: [],
     pause: true,
     tage: {}, // eigene Tage: g Geburtstag, h Hochzeitstag, als 'MMTT'
+    eier: null, // Eiersuche an Ostern: Jahr und gefundene Eier
     tkarte: {}, // Glückwunschkarten: in welchem Jahr zuletzt gezeigt
   },
   g = null,
@@ -4013,6 +4039,8 @@ function home() {
   $('hrow').className = $('alb').hidden ? '' : 'drei';
   $('merk').hidden = n < 20 || (!!save.merk && n - save.merk < 25);
   $('hi').hidden = !$('merk').hidden;
+  const namen = (baustein() || {}).tausch ? ['Fina', 'Marli'] : ['Marli', 'Fina'];
+  $('home').querySelector('h1').innerHTML = `${namen[0]} &amp; ${namen[1]}<br>räumen auf`;
   look(0);
   tagKarte();
   if (typeof askUpdate === 'function') askUpdate();
@@ -4050,6 +4078,11 @@ function look(dir) {
   if (!old || dir) {
     pets.marli.mode = Math.random() < 0.6 ? 'eat' : 'cave';
     pets.fina.mode = Math.random() < 0.5 ? 'lie' : 'sit';
+  }
+  if ((baustein() || {}).tausch) {
+    // am 1. April sitzen beide am Platz der anderen
+    pets.marli.mode = 'eat';
+    pets.fina.mode = 'sit';
   }
   nextMood = Date.now() + 7000;
   visit();
@@ -4767,6 +4800,7 @@ function drawCats() {
     h.eat = [cx - 1.55, 0, 1.0];
     h.bowl = [cx - 0.75, 0, 2.0];
     if (pets.fina.mode === 'sit') hf = [cx + 1.65, 0, 1.3];
+    if ((baustein() || {}).tausch) [h.eat, hf] = [hf, h.eat];
   }
   if (noah && cuddle && g.side === 'G') {
     const [nx, , nz] = noahAt();
@@ -5083,7 +5117,7 @@ setInterval(() => {
     else if (x < 0.36 && who === 'marli' && pets.marli.mode === 'eat') act2(who, EAT);
     else if (x < 0.38 && who === 'fina' && pets.fina.mode === 'sit') act2(who, SWAT);
   }
-  if (now > nextMood && !save.calm && !cuddle) {
+  if (now > nextMood && !save.calm && !cuddle && !(g.home && (baustein() || {}).tausch)) {
     nextMood = now + 14000 + Math.random() * 12000;
     const who = Math.random() < 0.5 ? 'marli' : 'fina';
     if (free(who))
@@ -5180,7 +5214,8 @@ async function szenenlauf(wer, spruch, fn) {
   return true;
 }
 const mitteX = () => ({ L: -5.05, R: 5, K: 0, G: 0, B: 0, S: 0, D: 0, W: -5.05 })[g.side];
-const platz = who => {
+const platz = wer => {
+  const who = g.home && (baustein() || {}).tausch ? (wer === 'marli' ? 'fina' : 'marli') : wer;
   const q = HOME[g.side === 'W' ? (who === 'marli' ? 'L' : 'R') : g.side],
     c = mitteX();
   return who === 'marli'
@@ -5440,13 +5475,16 @@ const jetzt = () => new Date(Date.now() + zeitVersatz),
   tagText = d => zwei(d.getMonth() + 1) + zwei(d.getDate());
 // eigene Tage als 'MMTT'; der 29. Februar wird in anderen Jahren am 28. gefeiert
 const gilt = (mmtt, d) =>
-  !!mmtt &&
-  (tagText(d) === mmtt || (mmtt === '0229' && tagText(d) === '0228' && new Date(d.getFullYear(), 1, 29).getMonth() === 2));
-const tagAm = d => Object.keys(TAGE).find(k => gilt(TAGE[k].am(), d)) || null,
+  Array.isArray(mmtt)
+    ? mmtt.includes(tagText(d))
+    : !!mmtt &&
+      (tagText(d) === mmtt || (mmtt === '0229' && tagText(d) === '0228' && new Date(d.getFullYear(), 1, 29).getMonth() === 2));
+const tagAm = d => Object.keys(TAGE).find(k => gilt(TAGE[k].am(d), d)) || null,
   tagHeute = () => tagAm(jetzt());
 const baustein = () => TAGE[tagHeute()];
+// 0 bis 11 liegen in feste.webp, ab 12 geht es in fruehling.webp weiter
 const festBild = i =>
-  `background-image:url(feste.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6) * 100}%`;
+  `background-image:url(${i < 12 ? 'feste' : 'fruehling'}.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor((i % 12) / 6) * 100}%`;
 
 // Hütchen: Mitte der Stirn, Neigung und Größe je Pose, in Bruchteilen des Katzenbilds
 const HUT = {
@@ -5480,14 +5518,15 @@ const HUT = {
 function hut(e, wer, pose) {
   // setzt der Figur ihr Hütchen auf oder nimmt es wieder ab
   const p = HUT[pose],
-    da = e.querySelector('.hut');
-  if (!p || !g || g.sp || !(baustein() || {}).huetchen) {
+    da = e.querySelector('.hut'),
+    t = baustein() || {};
+  if (!p || !g || g.sp || !(t.huetchen || t.ohren)) {
     if (da) da.remove();
     return;
   }
   const h = da || document.createElement('i');
-  h.className = 'hut' + (wer === 'noah' ? ' gruen' : '');
-  h.style.cssText = `${festBild(wer === 'fina' ? 1 : 0)};left:${p[0] * 100}%;top:${p[1] * 100}%;width:${(p[3] || 1) * 36}%;rotate:${p[2]}deg`;
+  h.className = 'hut' + (wer === 'noah' && t.huetchen ? ' gruen' : '');
+  h.style.cssText = `${festBild((t.ohren ? 12 : 0) + (wer === 'fina' ? 1 : 0))};left:${p[0] * 100}%;top:${p[1] * 100}%;width:${(p[3] || 1) * 36}%;rotate:${p[2]}deg`;
   if (!da) e.append(h);
 }
 // Platz ganz vorne in der Mitte; liegt dort Noah, rückt das Ding nach hinten
@@ -5506,27 +5545,30 @@ function schmuck() {
       f.append(e);
     }
   if (!g.home) return;
-  const c = mitteX();
-  for (const s of t.sachen()) {
-    const q = at([c + s.ort[0], s.ort[1], s.ort[2]]),
-      w = s.ort[3] * q.s,
-      e = document.createElement('div');
-    e.className = 'fst' + (s.klasse ? ' ' + s.klasse : '');
-    e.id = 'fst_' + s.name;
-    e.style.cssText = festBild(s.bild);
-    e.innerHTML = s.innen ? s.innen() : '';
-    f.append(e);
-    put(e, q.x, q.y - w * 0.38, w, w, s.z || (s.ort[2] > 2 ? 8 : 5));
-    e.tipp = s.tipp;
-  }
+  t.sachen().forEach(stelle);
+  eiVerstecken();
+}
+// stellt ein Ding ins Zimmer; ort: x, y, z im Raum und Breite
+function stelle(s) {
+  const q = at([mitteX() + s.ort[0], s.ort[1], s.ort[2]]),
+    w = s.ort[3] * q.s,
+    e = document.createElement('div');
+  e.className = 'fst' + (s.klasse ? ' ' + s.klasse : '');
+  e.id = 'fst_' + s.name;
+  e.style.cssText = festBild(s.bild);
+  e.innerHTML = s.innen ? s.innen() : '';
+  $('field').append(e);
+  put(e, q.x, q.y - w * 0.38, w, w, s.z || (s.ort[2] > 2 ? 8 : 5));
+  e.tipp = s.tipp;
 }
 // Tippen auf Uhr, Torte und Klee; true, wenn etwas getroffen wurde
 function schmuckTipp(x, y) {
   if (!g || !g.home) return false;
-  for (const e of [...document.querySelectorAll('.fst')].reverse()) {
-    const w = e.offsetWidth,
-      dx = x - e.offsetLeft - w / 2,
-      dy = y - e.offsetTop - w / 2;
+  // Eier zuerst, sie sind klein und liegen gern neben etwas Großem
+  for (const e of [...document.querySelectorAll('.fst.ei'), ...[...document.querySelectorAll('.fst:not(.ei)')].reverse()]) {
+    const w = e.offsetWidth * (e.classList.contains('ei') ? 1.35 : 1),
+      dx = x - e.offsetLeft - e.offsetWidth / 2,
+      dy = y - e.offsetTop - e.offsetWidth / 2;
     if (!e.tipp || Math.abs(dx) > w * 0.36 || Math.abs(dy) > w * 0.42) continue;
     e.classList.remove('wipp');
     void e.offsetWidth;
@@ -5553,6 +5595,30 @@ function faelligeKarte() {
 let kartenUhr = 0,
   probeKarten = {};
 const kartenMerker = () => (zeitVersatz ? probeKarten : save.tkarte);
+let kartenFolge = null;
+function karteFuellen(k) {
+  $('fpic').style.cssText = festBild(k.bild);
+  $('fcard').classList.add('neu');
+  $('fh').textContent = k.oben;
+  $('fn').textContent = k.titel;
+  $('ft').textContent = k.text;
+  $('fl').textContent = '';
+  $('fok').textContent = k.knopf || 'Danke!';
+  $('fcard').hidden = false;
+  $('fok').focus({ preventScroll: true });
+}
+// manche Karten haben eine zweite Seite
+$('fcard').addEventListener('click', () => {
+  if (!kartenFolge) return;
+  setTimeout(() => {
+    if (!kartenFolge || !$('fcard').hidden) return;
+    const k = kartenFolge;
+    kartenFolge = null;
+    karteFuellen(k);
+    SFX.win();
+    papierregen();
+  }, 260);
+});
 function tagKarte(warten = 900) {
   clearTimeout(kartenUhr);
   if (!faelligeKarte()) return;
@@ -5567,16 +5633,9 @@ function tagKarte(warten = 900) {
     if (!t) return;
     kartenMerker()[f.k] = f.jahr;
     store();
-    $('fpic').style.cssText = festBild(t.karte.bild);
-    $('fcard').classList.add('neu');
-    $('fh').textContent = f.spaet ? 'Nachträglich' : t.karte.oben;
-    $('fn').textContent = t.karte.titel;
-    $('ft').textContent = f.spaet ? t.spaet : t.karte.text;
-    $('fl').textContent = '';
-    $('fok').textContent = t.karte.knopf || 'Danke!';
-    $('fcard').hidden = false;
-    $('fok').focus({ preventScroll: true });
-    if (!f.spaet) {
+    kartenFolge = f.spaet ? null : t.karte.folge;
+    karteFuellen(f.spaet ? { ...t.karte, oben: 'Nachträglich', text: t.spaet, knopf: '' } : t.karte);
+    if (!f.spaet && !kartenFolge) {
       SFX.win();
       papierregen();
     }
@@ -5618,13 +5677,21 @@ function tagPruefen() {
 setInterval(tagPruefen, 1000);
 // Testhilfe über das Code-Feld: „TAG 31.12. 23:59“ stellt die Uhr des Spiels
 function probeTag(text) {
-  const m = /^\s*TAG\s+(\d{1,2})\.(\d{1,2})\.?(?:\s+(\d{1,2}):(\d{2}))?\s*$/i.exec(text);
+  const m = /^\s*TAG\s+(\d{1,2})\.(\d{1,2})\.?(20\d\d)?(?:\s+(\d{1,2}):(\d{2}))?\s*$/i.exec(text);
   if (!m) return false;
   const h = new Date(),
-    z = new Date(h.getFullYear(), m[2] - 1, +m[1], m[3] ? +m[3] : h.getHours(), m[4] ? +m[4] : h.getMinutes(), m[3] ? 45 : 0);
+    z = new Date(
+      m[3] ? +m[3] : h.getFullYear(),
+      m[2] - 1,
+      +m[1],
+      m[4] ? +m[4] : h.getHours(),
+      m[5] ? +m[5] : h.getMinutes(),
+      m[4] ? 45 : 0,
+    );
   if (z.getMonth() !== m[2] - 1) return false;
   zeitVersatz = z - h;
   probeKarten = {};
+  probeEier = null;
   tagWar = tagText(jetzt());
   return true;
 }
@@ -5795,6 +5862,320 @@ $('etage').onchange = ev => {
   store();
   $('etm').textContent = neu ? 'Gemerkt.' : 'Gelöscht.';
   if (neu) SFX.in();
+};
+
+// ---------- tage/katzengeburtstage.js ----------
+// Finas und Marlis Geburtstag: jede mit eigener Torte, und die Geburtstagskatze darf probieren
+const kostprobe = (wer, spruch, danach) => () =>
+  szenenlauf([wer], zufall(spruch), async (S, z) => {
+    const h = platz(wer),
+      ziel = [mitteX() + (noah && g.side === 'G' ? -1.1 : -0.75), 0, noah && g.side === 'G' ? 0.4 : 3.5],
+      kaut = wer === 'marli' ? ['dip', 'eat'] : ['swat1', 'left'];
+    await S.lauf(wer, h, ziel);
+    S.pose(wer, 'up', ziel);
+    await S.ms(700);
+    for (let i = 0; i < 3; i++) {
+      // Fina prüft die Maus auf der Torte mit der Pfote, Marli nimmt gleich den Mund
+      S.pose(wer, kaut[0], ziel, 1);
+      await S.ms(380);
+      S.pose(wer, kaut[1], ziel, wer === 'marli');
+      if (wer === 'marli') crunch();
+      await S.ms(520);
+    }
+    S.pose(wer, 'happy', ziel);
+    z.spruch = danach;
+    sagt(danach);
+    purr();
+    await S.ms(1900);
+    await S.lauf(wer, ziel, h);
+  });
+const katzentorte = (bild, danach) => ({
+  name: 'torte',
+  bild,
+  ort: vorne(104),
+  klasse: 'kerzen',
+  innen: () => flammen([[50, 23.5]]),
+  tipp: e => auspusten(e, danach),
+});
+const katzenpaket = texte => ({
+  name: 'geschenke',
+  bild: 6,
+  ort: [2.85, 0, 2.5, 100],
+  z: 7,
+  tipp: () => {
+    SFX.box();
+    sagt(zufall(texte));
+  },
+});
+const katzenballons = { name: 'ballons', bild: 9, ort: [0.1, 0, -0.9, 168], z: 4, klasse: 'schweb' };
+TAGE.fina = {
+  am: () => '0214',
+  huetchen: true,
+  girlande: 1,
+  szene: kostprobe(
+    'fina',
+    ['Auf der Torte sitzt eine Maus. Schnodder ist zuständig.', 'Fina nähert sich der Torte. Unauffällig, findet sie.'],
+    'Die Maus ist aus Marzipan. Schnodder ist empört.',
+  ),
+  sachen: () => [
+    katzenballons,
+    katzentorte(15, 'Fina hat sich etwas gewünscht. Es fällt gleich vom Tisch.'),
+    katzenpaket([
+      'Ein Ball, ein Karton, noch ein Karton. Fina nimmt die Kartons.',
+      'Schnodder bekommt eine Stoffmaus. Die alte hatte keine Chance.',
+      'Von Marli: ein halbes Leckerli. Eine große Geste.',
+    ]),
+  ],
+  sprueche: () => [
+    'Fina hat heute Geburtstag und weiß es ganz genau.',
+    'Geburtstagskatzen dürfen heute alles herunterwerfen. Sagt Fina.',
+    'Marli hat Fina ein Leckerli geschenkt. Es war schon angebissen.',
+    'Schnodder nimmt Glückwünsche entgegen. Bitte mit Streicheln.',
+    'Fina wird heute gefeiert. Und schläft trotzdem um drei.',
+  ],
+  karte: {
+    bild: 15,
+    oben: '14. Februar',
+    titel: 'Fina hat Geburtstag!',
+    text: 'Schnodder erwartet heute doppelte Streicheleinheiten. Auf der Torte sitzt eine Maus. Wie lange noch, ist unklar.',
+    knopf: 'Alles Gute, Fina!',
+  },
+  spaet: 'Fina hatte Geburtstag! Die Maus von der Torte wurde nie wieder gesehen. Nachträgliches Streicheln wird angenommen.',
+};
+TAGE.marli = {
+  am: () => '0329',
+  huetchen: true,
+  girlande: 1,
+  szene: kostprobe(
+    'marli',
+    ['Marli prüft die Torte. Rein beruflich.', 'Der kleine Muck hat die Torte gerochen. Aus dem Tiefschlaf.'],
+    'Der kleine Muck sagt: sehr gut. Es fehlt nur eine zweite Torte.',
+  ),
+  sachen: () => [
+    katzenballons,
+    katzentorte(14, 'Marli hat sich etwas gewünscht. Es hat mit Essen zu tun.'),
+    katzenpaket([
+      'Drei Pakete, dreimal Leckerlis. Marli ist überwältigt.',
+      'Marli frisst zuerst die Schleife. Halt, nein!',
+      'Von Fina: ein leerer Karton. Marli sitzt schon drin.',
+    ]),
+  ],
+  sprueche: () => [
+    'Marli hat heute Geburtstag. Ihr Magen auch.',
+    'Der kleine Muck wird gefeiert. Sie nennt es: Buffet.',
+    'Fina hat Marli heute vorgelassen. Einmal. Am Napf.',
+    'Marli wünscht sich nichts Großes. Nur Thunfisch.',
+    'Geburtstagsfrühstück, Geburtstagsmittagessen, Geburtstagskaffee. Marli hat einen Plan.',
+  ],
+  karte: {
+    bild: 14,
+    oben: '29. März',
+    titel: 'Marli hat Geburtstag!',
+    text: 'Der kleine Muck feiert heute mit Torte, Leckerlis und noch mehr Leckerlis. Gratulieren darf man mit beiden Händen.',
+    knopf: 'Alles Gute, Marli!',
+  },
+  spaet: 'Marli hatte Geburtstag! Von der Torte ist nichts übrig. Sie würde aber noch einmal feiern.',
+};
+
+// ---------- tage/fruehling.js ----------
+// Ostern mit Eiersuche und der 1. April
+function osterSonntag(jahr) {
+  // Gaußsche Osterformel in der Fassung von Butcher
+  const a = jahr % 19,
+    b = Math.floor(jahr / 100),
+    c = jahr % 100,
+    d = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30,
+    e = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - d - (c % 4)) % 7,
+    m = Math.floor((a + 11 * d + 22 * e) / 451),
+    n = d + e - 7 * m + 114;
+  return new Date(jahr, Math.floor(n / 31) - 1, (n % 31) + 1, 12);
+}
+// Karsamstag bis Ostermontag
+const osterTage = d => {
+  const s = osterSonntag(d.getFullYear());
+  return [-1, 0, 1].map(i => tagText(new Date(s.getFullYear(), s.getMonth(), s.getDate() + i, 12)));
+};
+const istOstern = () => gilt(osterTage(jetzt()), jetzt());
+
+// Eiersuche: in jedem Zimmer liegt ein Ei, bei wenigen Zimmern zwei. Auch wenn Marli am Ostermontag Geburtstag hat.
+const EIERPLATZ = [
+    [-2.75, 0, 3.7],
+    [2.6, 0, 4.7],
+    [-0.15, 0, -1.0],
+    [-2.9, 0, 1.1],
+    [-0.4, 0, 5.4],
+  ],
+  // je Zimmer erster und zweiter Platz, nie hinter Fina oder unter Noah
+  EIERFOLGE = { L: [0, 1], R: [2, 0], K: [1, 3], G: [4, 4], B: [3, 3], S: [0, 0], D: [2, 2] };
+let probeEier = null;
+function eier() {
+  const jahr = jetzt().getFullYear();
+  if (zeitVersatz) return (probeEier = probeEier || { jahr, da: [] });
+  if (!save.eier || save.eier.jahr !== jahr) save.eier = { jahr, da: [] };
+  return save.eier;
+}
+const alleEier = () => {
+  const v = VIEWS(),
+    doppelt = v.length < 4;
+  return v.flatMap((q, i) =>
+    (doppelt ? [q + 0, q + 1] : [q + 0]).map((id, k) => ({ id, raum: q, platz: EIERFOLGE[q][k], bild: 18 + ((i + k) % 4) })),
+  );
+};
+const eierFertig = () => alleEier().every(e => eier().da.includes(e.id));
+function eiVerstecken() {
+  if (!g.home || !istOstern()) return;
+  for (const o of alleEier().filter(o => o.raum === g.side && !eier().da.includes(o.id))) {
+    const [x, , z] = EIERPLATZ[o.platz];
+    // Noah schläft vorne im Garten, dort bliebe ein Ei unter ihm verborgen
+    stelle({ name: 'ei_' + o.id, bild: o.bild, klasse: 'ei', ort: [x, 0, z, 34], z: z > 2 ? 9 : 5, tipp: e => eiGefunden(o, e) });
+  }
+}
+function eiGefunden(o, e) {
+  if (eier().da.includes(o.id)) return;
+  eier().da.push(o.id);
+  store();
+  e.tipp = null;
+  e.classList.add('weg');
+  setTimeout(() => {
+    e.remove();
+    nestFuellen();
+  }, 550);
+  const da = alleEier().filter(q => eier().da.includes(q.id)).length,
+    n = alleEier().length;
+  note(784, 0, 0.08, 0.5);
+  note(1175, 0.09, 0.08, 0.7);
+  for (const w of ['marli', 'fina'])
+    if (free(w)) act2(w, [[calmFace(w) === 'cavein' ? 'cavehappy' : calmFace(w) === 'lie' ? 'liehappy' : 'happy', 1500]]);
+  if (da < n) {
+    sagt(
+      `Gefunden! ${da} von ${n} Eiern.` +
+        (alleEier().some(q => q.raum === g.side && !eier().da.includes(q.id))
+          ? ' Hier ist noch eins.'
+          : ' Schau auch in die anderen Zimmer.'),
+    );
+    return;
+  }
+  setTimeout(() => {
+    SFX.win();
+    papierregen(60);
+    sagt('Alle Eier gefunden! Im Nest liegt jetzt ein goldenes.');
+  }, 600);
+}
+const NESTPLATZ = [
+  [33, 36],
+  [51, 33],
+  [68, 37],
+  [40, 46],
+  [60, 47],
+  [27, 45],
+  [74, 46],
+];
+const nestInhalt = () =>
+  alleEier()
+    .filter(o => eier().da.includes(o.id))
+    .slice(0, 7)
+    .map(
+      (o, i) =>
+        `<i class="nei" style="left:${NESTPLATZ[i][0]}%;top:${NESTPLATZ[i][1]}%;z-index:${NESTPLATZ[i][1]};${festBild(o.bild)}"></i>`,
+    )
+    .join('') + (eierFertig() ? `<i class="nei gold" style="left:50%;top:39%;z-index:60;${festBild(22)}"></i>` : '');
+function nestFuellen() {
+  const n = $('fst_nest');
+  if (n) n.innerHTML = nestInhalt();
+}
+TAGE.ostern = {
+  am: osterTage,
+  ohren: true,
+  girlande: 1,
+  sachen: () => [
+    {
+      name: 'nest',
+      bild: 16,
+      ort: vorne(116),
+      innen: nestInhalt,
+      tipp: () => {
+        const da = alleEier().filter(o => eier().da.includes(o.id)).length,
+          n = alleEier().length;
+        note(659, 0, 0.07, 0.5);
+        sagt(
+          eierFertig()
+            ? 'Ein volles Nest! Fina möchte sich hineinlegen.'
+            : da
+              ? `${da} von ${n} Eiern liegen im Nest. Der Rest ist gut versteckt.`
+              : `${n} Eier sind in den Zimmern versteckt. Tippe sie an, wenn du sie siehst.`,
+        );
+      },
+    },
+    {
+      name: 'osterglocken',
+      bild: 17,
+      ort: [2.85, 0, 2.3, 104],
+      z: 7,
+      tipp: () => {
+        note(988, 0, 0.05, 0.9);
+        note(1319, 0.12, 0.05, 0.9);
+        sagt('Die Osterglocken sind aus Papier. Fina hat es überprüft.');
+      },
+    },
+  ],
+  sprueche: () => [
+    'Marli mit Hasenohren. Sie möchte nicht darüber sprechen.',
+    'Fina hat die Eier versteckt. Und dann vergessen, wo.',
+    'Schnodder hat ein Ei gerollt. Es rollt immer noch.',
+    'Der Osterhase ist da. Er hat Schnurrhaare und will Leckerlis.',
+    ...(eierFertig()
+      ? ['Alle Eier gefunden. Marli fragt, ob man sie essen kann.']
+      : ['Irgendwo hier liegt noch ein Ei. Marli hat nichts gesehen.']),
+  ],
+  karte: {
+    bild: 16,
+    oben: 'Ostern',
+    titel: 'Frohe Ostern!',
+    text: 'Fina hat in den Zimmern bunte Eier versteckt. Findest du alle? Tippe sie an, dann wandern sie ins Nest.',
+    knopf: 'Ich suche!',
+  },
+};
+
+// 1. April: Marli und Fina haben die Plätze getauscht
+TAGE.april = {
+  am: () => '0401',
+  tausch: true,
+  sachen: () => [
+    {
+      name: 'strauss',
+      bild: 8,
+      ort: [2.85, 0, 2.6, 100],
+      klasse: 'kopf',
+      z: 7,
+      tipp: () => {
+        note(988, 0, 0.07, 0.4);
+        note(659, 0.12, 0.07, 0.4);
+        sagt('Die Vase steht richtig herum. Das Zimmer nicht.');
+      },
+    },
+  ],
+  sprueche: () => [
+    'Fina hat heute Hunger. Marli ist heute sportlich. Irgendetwas stimmt nicht.',
+    'Marli hat heute nichts gegessen. April, April!',
+    'Fina hat heute nichts heruntergeworfen. April, April!',
+    'Heute heißt Marli Fina und Fina heißt Marli. Beide hören auf keinen der Namen.',
+    'Schnodder bewacht den Napf. Der kleine Muck bewacht Schnodder.',
+    'Die Katzen haben beschlossen, ab heute selbst aufzuräumen. April, April!',
+  ],
+  karte: {
+    bild: 2,
+    oben: 'Neu',
+    titel: 'Das Riesenlevel',
+    text: 'Es hat 4000 Körbe, einen einzigen Ablageplatz und dauert ungefähr bis Donnerstag in drei Wochen. Bereit?',
+    knopf: 'Oh nein!',
+    folge: {
+      bild: 11,
+      oben: '1. April',
+      titel: 'April, April!',
+      text: 'Alles bleibt gemütlich. Nur Marli und Fina haben heute die Plätze getauscht. Und die Namen.',
+      knopf: 'Puh!',
+    },
+  },
 };
 
 // ---------- tage/silvester.js ----------
