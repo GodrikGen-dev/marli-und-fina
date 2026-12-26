@@ -78,8 +78,11 @@ Sterne sind die einzige Währung und nur erspielbar. Gekauftes bleibt, das Wechs
 | Sonnenschirm, Balkonschrank | Stück vorhanden | 12, 14 je Farbe |
 | Bettdecke, Schlafzimmer-Tapete | Stück vorhanden | 16, 18 je Farbe |
 | Waschtisch, Fliesen | Stück vorhanden | 14, 18 je Farbe |
+| Hundehütte, Gartenteppich | Stück vorhanden | 16, 12 je Farbe |
+| Baumhaus, Steinplatz | Stück vorhanden | 18, 12 je Farbe |
+| Drehstuhl, Pixelteppich | Stück vorhanden | 14, 12 je Farbe |
 
-Alles zusammen kostet 468 Sterne, das sind mindestens 156 Levels.
+Alles zusammen kostet 636 Sterne, das sind mindestens 212 Levels.
 
 ## Sammelalbum
 

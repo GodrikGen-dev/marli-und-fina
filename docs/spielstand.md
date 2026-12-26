@@ -55,9 +55,10 @@ Der Code besteht aus Vierergruppen. Verwendet werden 32 Zeichen: `23456789ABCDEF
 | 29–36 | Farben in Balkon, Schlafzimmer und Badezimmer, zwei Gruppen | wenn dort etwas gekauft ist oder ein weiterer Teil folgt |
 | 37–40 | Andenken der ersten sieben Räume | wenn es mindestens eines gibt oder ein weiterer Teil folgt |
 | 41–44 | Fundstücke und Andenken im großen Garten | wenn es dort welche gibt oder ein weiterer Teil folgt |
-| 45–48 | Spielzimmer: Stücke über 90, Fundstücke, Andenken und Highscore | wenn dort etwas geschafft ist |
+| 45–48 | Spielzimmer: Stücke über 90, Fundstücke, Andenken und Highscore | wenn dort etwas geschafft ist oder ein weiterer Teil folgt |
+| 49–56 | Farben in Teich, Baumhaus und Spielzimmer, zwei Gruppen | wenn dort etwas gekauft ist |
 
-Jeder Teil enthält 8 Prüfbits, ab dem zweiten auch über alles davor. Ältere Codes mit 8, 12, 16, 20, 24, 28, 36, 40 oder 44 Zeichen bleiben gültig.
+Jeder Teil enthält 8 Prüfbits, ab dem zweiten auch über alles davor. Ältere Codes mit 8, 12, 16, 20, 24, 28, 36, 40, 44 oder 48 Zeichen bleiben gültig.
 
 Neue Teile kommen immer ans Ende. Beim Verlängern auch die `maxlength` des Eingabefelds prüfen, sonst schneidet es den Code still ab.
 

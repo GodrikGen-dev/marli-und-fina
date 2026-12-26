@@ -2503,7 +2503,7 @@ h2,
 <details class="fo" id="ftage"><summary>Eure Tage</summary><div><p>Marli und Fina denken gern an eure besonderen Tage.</p><div id="etage"></div><p id="etm" role="status"></p><p class="klein">Die Daten bleiben nur auf diesem Gerät. Nach einem Handywechsel bitte neu eintragen.</p></div></details>
 <details class="fo" id="fcode"><summary>Handy wechseln</summary><div><p>Mit diesem Code geht es auf einem anderen Gerät weiter:</p><b id="code"></b><button id="cp">Code kopieren</button><div id="mv"><input id="in" maxlength="120" autocomplete="off" autocapitalize="characters" placeholder="Code eingeben" aria-label="Spielstand-Code"><button id="ok" class="gold">Laden</button></div><p id="cm" role="status"></p></div></details>
 <details class="fo" id="fres"><summary>Neu anfangen</summary><div><p id="rt"></p><button id="rs1" class="red">Alles löschen …</button><div id="rs2" hidden><button id="rno">Abbrechen</button><button id="ryes" class="red"></button></div></div></details>
-<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.0</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
+<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.1</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
 
 <main id="album" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Sammelalbum</h2><b id="ac"></b></div><div id="ap"></div></main>
 <main id="deko" hidden><div id="dtop"><button id="dback" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Einrichten</h2><b class="sn" id="bal"></b></div><div id="view" tabindex="0" aria-label="Vorschau des Zimmers"><div id="vr"></div></div><div id="drooms"></div><div id="dtabs"></div><div id="cards"></div><button id="buy" class="gold"></button></main>
@@ -3423,12 +3423,23 @@ const DECO = {
   n: { room: 'S', name: 'Tapete', from: 50, cost: 18, kinds: ['Fliederlila', 'Nachtblau', 'Tannengrün'] },
   y: { room: 'D', name: 'Waschtisch', from: 60, cost: 14, kinds: ['Vanillegelb', 'Himmelblau', 'Korallenrot'] },
   z: { room: 'D', name: 'Fliesen', from: 60, cost: 18, kinds: ['Meergrün', 'Rosé', 'Sonnengelb'] },
+  o: { room: 'T', name: 'Hundehütte', from: 73, cost: 16, kinds: ['Petrol', 'Sonnengelb', 'Himbeer'] },
+  r: { room: 'T', name: 'Teppich', from: 71, cost: 12, kinds: ['Kunterbunt', 'Sonnenblume', 'Flieder'] },
+  m: { room: 'H', name: 'Baumhaus', from: 82, cost: 18, kinds: ['Sonnengelb', 'Himmelblau', 'Rosarot'] },
+  j: { room: 'H', name: 'Steinplatz', from: 81, cost: 12, kinds: ['Sandstein', 'Terrakotta', 'Schiefer'] },
+  d: { room: 'C', name: 'Drehstuhl', from: 93, cost: 14, kinds: ['Sonnengelb', 'Himbeer', 'Himmelblau'] },
+  e: { room: 'C', name: 'Pixelteppich', from: 91, cost: 12, kinds: ['Piniengrün', 'Sonnengelb', 'Nachtlila'] },
 };
 const WZ = ['s', 't', 'w'],
   NEUE = ['k', 'f', 'p', 'h'],
   OBEN = [
     ['u', 'c', 'b'],
     ['n', 'y', 'z'],
+  ],
+  // seit 7.1, Codeteile ganz am Ende
+  DRAUSSEN = [
+    ['o', 'r', 'm'],
+    ['j', 'd', 'e'],
   ],
   leer = () => Object.fromEntries(Object.keys(DECO).map(k => [k, []])),
   grund = () => Object.fromEntries(Object.keys(DECO).map(k => [k, 0]));
@@ -3455,6 +3466,15 @@ function toCode(done, stars, deco) {
 }
 function fromCode(t) {
   t = t.toUpperCase().replace(/[^0-9A-Z]/g, '');
+  if (t.length === 56) {
+    if (![...t].every(c => ABC.includes(c))) return null;
+    const r = fromCode(t.slice(0, 48)),
+      p = r && readColors(t.slice(0, 48), t.slice(48, 52), DRAUSSEN[0]),
+      q = p && readColors(t.slice(0, 52), t.slice(52), DRAUSSEN[1]);
+    if (!q) return null;
+    const own = { ...r.own, ...p.own, ...q.own };
+    return spent(own, r.slots, r.gift) <= r.stars ? { ...r, own, look: { ...r.look, ...p.look, ...q.look } } : null;
+  }
   if (t.length === 48) {
     if (![...t].every(c => ABC.includes(c))) return null;
     const r = fromCode(t.slice(0, 44)),
@@ -3675,7 +3695,8 @@ function readSpiel(first, t) {
 function ganzerCode(done, stars, s) {
   const hat = l => l.some(k => (s.own[k] || []).length),
     alb = Object.values(s.alb).some(x => x),
-    spiel = !!(s.deco > 90 || s.alb.C || (s.mem || {}).C),
+    neu = hat(DRAUSSEN.flat()),
+    spiel = neu || !!(s.deco > 90 || s.alb.C || (s.mem || {}).C),
     teich = spiel || !!(s.alb.T || (s.mem || {}).T),
     hatMem = teich || Object.values(s.mem || {}).some(x => x),
     oben = hatMem || hat(OBEN.flat());
@@ -3689,6 +3710,7 @@ function ganzerCode(done, stars, s) {
   if (hatMem) c += memCode(c, s.mem);
   if (teich) c += teichCode(c, s);
   if (spiel) c += spielCode(c, s);
+  if (neu) for (const l of DRAUSSEN) c += packe(c, l, s.own, s.look);
   return c;
 }
 
@@ -8842,6 +8864,9 @@ const RAUM = {
     B: ['Balkon', 40],
     S: ['Schlafzimmer', 50],
     D: ['Bad', 60],
+    T: ['Teich', 71],
+    H: ['Baumhaus', 81],
+    C: ['Spielzimmer', 91],
     a: ['Ablage', 0],
   },
   raumOf = k => (k === 'a' ? 'a' : DECO[k].room || 'L'),
@@ -8876,6 +8901,36 @@ const SW = {
     c =>
       `repeating-linear-gradient(90deg,transparent 0 20px,rgba(255,255,255,.75) 20px 22px),repeating-linear-gradient(transparent 0 12px,rgba(255,255,255,.75) 12px 14px),${c}`,
   ),
+  // Dach oben, Wand unten
+  o: [
+    ['#d9634c', '#5fa0ab'],
+    ['#4d93a0', '#f0bb3a'],
+    ['#8d6fae', '#dd7f95'],
+  ].map(([d, w]) => `linear-gradient(${d} 44%,${w} 44%)`),
+  m: [
+    ['#4d93a0', '#f0bb3a'],
+    ['#cf5a47', '#79b2dc'],
+    ['#7f6cb8', '#ea94ab'],
+  ].map(([d, w]) => `linear-gradient(${d} 44%,${w} 44%)`),
+  r: [
+    ['#4d93a0', '#fbeed2', '#f0bb3a', '#cf5a47'],
+    ['#8a5a35', '#fff3cf', '#f7b03a', '#e98a3a'],
+    ['#7d6bc0', '#f4eefc', '#b9a2ea', '#6fb0d8'],
+  ].map(([a, b, c, d]) => `radial-gradient(circle,${a} 18%,${b} 20% 34%,${d} 36% 50%,${b} 52% 64%,${c} 66%)`),
+  j: [
+    ['#4d93a0', '#e6dcc9', '#c4b8a3'],
+    ['#9a4c38', '#f6e0c0', '#cc8a63'],
+    ['#f0bb3a', '#e2eaf1', '#8297ae'],
+  ].map(([a, b, c]) => `radial-gradient(circle,${a} 22%,${b} 24% 48%,${c} 50%)`),
+  d: ['#f3bd3c', '#dd6683', '#5aa9d6'],
+  e: [
+    ['#f3bd3c', '#33644e', '#3f785e'],
+    ['#3a6e56', '#dd9a28', '#eab044'],
+    ['#f08fa6', '#51447f', '#6456a0'],
+  ].map(
+    ([r, a, b]) =>
+      `linear-gradient(${r} 0 16%,transparent 16% 84%,${r} 84%),repeating-conic-gradient(${a} 0 25%,${b} 0 50%) 0 0/16px 16px`,
+  ),
   s: ['#c9834f', '#f0c23a', '#b75a7e'],
   t: [
     'radial-gradient(circle,#df6a50 34%,#fbf0d2 36% 58%,#df6a50 60%)',
@@ -8892,7 +8947,7 @@ function shop(from) {
   back = from;
   g = null;
   show('deko');
-  const zuletzt = at0 in RAUM ? at0 : at0 in AB ? 'G' : 'L'; // Teich und Baumhaus gehören zum Garten
+  const zuletzt = at0 in RAUM ? at0 : 'L';
   if (tab !== 'a' && raumOf(tab) !== zuletzt) tab = ersteIn(zuletzt);
   if (tab !== 'a' && save.deco < DECO[tab].from) tab = 'w';
   pick = save.look[tab] || 0;

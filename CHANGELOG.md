@@ -2,6 +2,11 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 7.1 (26) – 27. Dezember 2026
+
+- Neue Farben für Teich, Baumhaus und Spielzimmer: Hundehütte, Gartenteppich, Baumhaus mit Schaukel, Steinplatz, Drehstuhl und Pixelteppich in je zwei weiteren Farben
+- Der Code für den Handywechsel nimmt die neuen Farben mit. Alle bisherigen Codes bleiben gültig
+
 ## 7.0 (25) – 26. Dezember 2026
 
 - Neuer Raum: das Spielzimmer in Piniengrün mit zehn Einrichtungsstücken
