@@ -35,16 +35,16 @@ Jede Version beschreibt den vollständigen Stand. Von jeder älteren Version geh
 `update.txt` ist eine einfache Textdatei. `update.sig` ist ihre Signatur (SHA-256 mit RSA, 2048 Bit).
 
 ```text
-v 19                          laufende Nummer, steigt mit jedem Update
+v 20                          laufende Nummer, steigt mit jedem Update
 min 10                        kleinste App-Nummer, die damit umgehen kann
-name 6.4                      Versionsname
+name 6.5                      Versionsname
 note Neu: ...                 ein Satz für die Nachfrage in der App
 f <sha256> <größe> <datei>    eine Zeile je Datei
 ```
 
 Erlaubt sind nur Dateinamen aus Buchstaben, Ziffern und Unterstrich mit der Endung `.html` oder `.webp`, höchstens 4 MiB je Datei und 60 MiB insgesamt.
 
-GitHub begrenzt, wie viele Abrufe in kurzer Zeit erlaubt sind. Bricht ein Update deswegen ab, beginnt es beim nächsten Mal von vorn. Darum sind die Raumbilder gebündelt: Die Zahl der Dateien soll klein bleiben, zurzeit sind es 46.
+GitHub begrenzt, wie viele Abrufe in kurzer Zeit erlaubt sind. Bricht ein Update deswegen ab, beginnt es beim nächsten Mal von vorn. Darum sind die Raumbilder gebündelt: Die Zahl der Dateien soll klein bleiben, zurzeit sind es 48.
 
 ## Schutz
 

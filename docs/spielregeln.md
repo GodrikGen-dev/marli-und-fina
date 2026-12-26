@@ -87,6 +87,19 @@ Alles zusammen kostet 468 Sterne, das sind mindestens 156 Levels.
 - **Nachholen:** Ein altes Level ab Level 3 birgt sicher ein Fundstück, solange in seinem Raum etwas fehlt und in diesem Level noch keines gefunden wurde (`kannFund`). Die Übersicht markiert solche Levels.
 - **Geheimes Extra:** Jonis Controller zählt nicht zu den 42. Sobald 24 Levels geschafft sind, liegt er in Wohnzimmer-Levels mit 12 % Wahrscheinlichkeit anstelle des normalen Fundstücks, auch beim Wiederholen.
 
+## Sonderlevels
+
+| Raum | Name | Besonderheit | Andenken normal / golden |
+| --- | --- | --- | --- |
+| Küche | Jonis Kartoffelgratin | Der erste Korb ist die Auflaufform mit fester Reihenfolge (`rez`), daneben laufen zwei normale Körbe | Gratin / mit Goldkruste |
+| Garten | Noah kommt zu Besuch | 4 oder 6 Sachen liegen versteckt wie Fundstücke. Das Level endet erst, wenn alle gefunden sind | Ball / goldener Ball |
+| Schlafzimmer | Pssst! | Dunkel bis auf ein Licht am Finger. Aufheben geht nur im Licht | Mond / Mond mit Schlafkatze |
+
+- 3 Fundstücke eines Raums öffnen die normale Variante, 6 die goldene (`offenAb`).
+- `makeSonder` baut das Level und prüft es wie alle anderen mit dem Testspieler und 6 Ablageplätzen. Jeder Start mischt neu.
+- Es gibt keine Sterne, damit Farben und Ablageplätze ausgewogen bleiben.
+- Ein angefangenes Sonderlevel wird getrennt vom normalen Level gespeichert.
+
 ## Alte Levels wiederholen
 
 - `decoVon` errechnet, wie viele Stücke es beim ersten Spielen gab. Daraus folgen Raum und Aufbau von damals. Die Kulisse ist trotzdem fertig eingerichtet.

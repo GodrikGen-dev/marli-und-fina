@@ -2,6 +2,15 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 6.5 (20) – 26. Dezember 2026
+
+- Drei Sonderlevels, die sich mit 3 Fundstücken eines Raums im Album öffnen
+  - „Jonis Kartoffelgratin“: Zutaten kommen der Reihe nach in die Auflaufform
+  - „Noah kommt zu Besuch“: seine Sachen unter dem Durcheinander finden
+  - „Pssst!“: Aufräumen im Dunkeln mit einem Licht, das dem Finger folgt
+- Mit allen 6 Fundstücken gibt es je eine goldene Variante
+- Zur Belohnung steht ein Andenken im Raum. Es wird im Spielstand-Code übertragen
+
 ## 6.4 (19) – 26. Dezember 2026
 
 - Level-Übersicht zeigt jeden Raum mit Farbe und Zeichen, dazu Filter je Raum. Unbekannte Räume bleiben geheim

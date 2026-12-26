@@ -39,6 +39,7 @@ Beim Bauen werden zwei Quelldateien zu einer Seite zusammengefügt. Der Code ist
 | `plan(n, deco)` | Eckwerte für Level `n`: Raum, Zahl der Körbe, Sorten, Katzen, Kisten |
 | `build(p, seed)` | erzeugt aus Plan und Startwert ein konkretes Level |
 | `makeLevel(n, deco)` | probiert Startwerte, bis der Testspieler das Level gut schafft |
+| `makeSonder(q, gold, deco, salz)` | baut ein Sonderlevel, siehe [Spielregeln](spielregeln.md) |
 | `versteck(g, t)` | legt ein Fundstück unter den Haufen |
 | `tap(g, id)` | führt einen Tipp aus und liefert die Ereignisse zum Animieren |
 | `hint(g)` | bester nächster Zug, genutzt vom Tipp-Knopf und vom Testspieler |

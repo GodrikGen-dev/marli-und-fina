@@ -23,6 +23,9 @@ Beim Start gewinnt die Kopie mit dem neueren Zeitstempel `at`.
 | `park` | angefangenes neues Level, während ein altes wiederholt wird, sonst `null` |
 | `own`, `look` | gekaufte und gewählte Farben je Möbelstück |
 | `slots`, `gift` | zusätzliche Ablageplätze, davon geschenkte |
+| `sp` | angefangenes Sonderlevel oder `null` |
+| `mem` | Andenken je Raum: 1 normal, 2 golden |
+| `spg` | im Album schon gesehene Sonderlevels |
 | `alb`, `fn` | Fundstücke je Raum (`X`: geheimes Extra, 0 oder 1) und Level des Funds |
 | `seen`, `big`, `albneu` | schon gezeigte Hinweise |
 | `sound`, `voice`, `vib`, `calm`, `light`, `pause` | Einstellungen |
@@ -42,10 +45,11 @@ Der Code besteht aus Vierergruppen. Verwendet werden 32 Zeichen: `23456789ABCDEF
 | 13–16 | Ablageplätze, Stücke über 30 | immer |
 | 17–20 | Farben in Küche und Garten | wenn dort etwas gekauft ist oder ein weiterer Teil folgt |
 | 21–24 | Album: Wohnzimmer, Kaminecke, Küche, Garten | wenn das Album nicht leer ist oder ein weiterer Teil folgt |
-| 25–28 | Album: Extra-Fundstück, Balkon, Schlafzimmer, Badezimmer | wenn dort etwas gefunden oder gekauft ist |
-| 29–36 | Farben in Balkon, Schlafzimmer und Badezimmer, zwei Gruppen | wenn dort etwas gekauft ist |
+| 25–28 | Album: Extra-Fundstück, Balkon, Schlafzimmer, Badezimmer | wenn dort etwas gefunden oder gekauft ist oder ein weiterer Teil folgt |
+| 29–36 | Farben in Balkon, Schlafzimmer und Badezimmer, zwei Gruppen | wenn dort etwas gekauft ist oder ein weiterer Teil folgt |
+| 37–40 | Andenken aller sieben Räume | wenn es mindestens eines gibt |
 
-Jeder Teil enthält 8 Prüfbits, ab dem zweiten auch über alles davor. Ältere Codes mit 8, 12, 16, 20, 24 oder 28 Zeichen bleiben gültig.
+Jeder Teil enthält 8 Prüfbits, ab dem zweiten auch über alles davor. Ältere Codes mit 8, 12, 16, 20, 24, 28 oder 36 Zeichen bleiben gültig.
 
 Neue Teile kommen immer ans Ende. Beim Verlängern auch die `maxlength` des Eingabefelds prüfen, sonst schneidet es den Code still ab.
 
@@ -55,7 +59,7 @@ Beim Laden gilt:
 
 - Ein Code mit weniger geschafften Levels als auf dem Gerät wird abgelehnt.
 - Die Einkäufe dürfen nicht mehr kosten, als Sterne vorhanden sind.
-- Fundstücke werden zusammengeführt, der höhere Stand je Raum gewinnt.
+- Fundstücke werden zusammengeführt, der höhere Stand je Raum gewinnt. Das gilt auch für Andenken.
 - Ein angefangenes Level wird verworfen. Die Sterne werden gleichmäßig auf die Levels verteilt.
 
 Die Prüfbits schützen vor Tippfehlern, nicht vor Schummeln. Das ist Absicht, denn es gibt nichts zu gewinnen.
