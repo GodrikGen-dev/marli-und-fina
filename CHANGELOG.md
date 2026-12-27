@@ -2,6 +2,13 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 7.2 (27) – 27. Dezember 2026
+
+- Geheimnisse auf der Startseite: Kühlschrank, Kamin, Schlafzimmerfenster und der Frosch am Teich lassen sich antippen, jeweils mit einer kleinen Geschichte. Mit dem Knochenmeister sind es fünf
+- Das Album zeigt unten ein Rätsel je Geheimnis. Gefundene lassen sich dort noch einmal ansehen
+- Ist eine Albumseite voll, geben manche Fundstücke einen Hinweis
+- Entdeckte Geheimnisse stehen auch im Code für den Handywechsel. Alle bisherigen Codes bleiben gültig
+
 ## 7.1 (26) – 27. Dezember 2026
 
 - Neue Farben für Teich, Baumhaus und Spielzimmer: Hundehütte, Gartenteppich, Baumhaus mit Schaukel, Steinplatz, Drehstuhl und Pixelteppich in je zwei weiteren Farben

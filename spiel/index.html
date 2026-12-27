@@ -2491,6 +2491,246 @@ h2,
 .nei.gold {
   width: 32%;
 }
+#home h1 {
+  transition: opacity 0.6s;
+}
+#home.geheim h1 {
+  opacity: 0;
+}
+#home #field {
+  transition: translate 0.8s;
+}
+#hoehle {
+  transition: translate 0.8s;
+}
+.gehb {
+  animation: gehauf 0.35s;
+}
+@keyframes gehauf {
+  from {
+    opacity: 0;
+  }
+}
+.kalt {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(225, 246, 255, 0.55), rgba(225, 246, 255, 0.18) 45%, transparent 70%);
+}
+.nestd {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.nestd i {
+  position: absolute;
+  inset: -5px -7px -3px;
+  background-repeat: no-repeat;
+  filter: brightness(1.28) saturate(1.1);
+  transform: translateY(105%);
+  transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+.nestd.da i {
+  transform: none;
+}
+.rauch {
+  position: absolute;
+  pointer-events: none;
+  border: 6px solid rgba(248, 245, 242, 0.88);
+  border-radius: 50%;
+  filter: blur(0.7px);
+  box-shadow: 0 0 5px rgba(90, 70, 70, 0.35);
+}
+.rauch.puff {
+  transition:
+    transform 0.6s,
+    opacity 0.6s;
+  transform: scale(1.7);
+  opacity: 0;
+}
+.himmel {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.himmel i {
+  position: absolute;
+  right: -46px;
+  top: 14px;
+  width: 44px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #fff, rgba(255, 233, 166, 0.7) 30%, transparent);
+  transform: rotate(-24deg);
+  animation: schnuppe 1.9s ease-in forwards;
+}
+.himmel i::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fffbe0;
+  box-shadow: 0 0 10px 5px #ffe9a6;
+}
+.himmel i.gross {
+  height: 3px;
+  width: 58px;
+}
+@keyframes schnuppe {
+  to {
+    transform: translate(-175px, 74px) rotate(-24deg);
+  }
+}
+.wunschb {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  background: #fff6e6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  animation: gehauf 0.4s;
+}
+.wunschb::before,
+.wunschb::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: #fff6e6;
+}
+.wunschb::before {
+  left: 2px;
+  bottom: -9px;
+  width: 12px;
+  height: 11px;
+}
+.wunschb::after {
+  left: -7px;
+  bottom: -17px;
+  width: 7px;
+  height: 7px;
+}
+.wunschb i {
+  position: absolute;
+  inset: 3px 7px;
+  background-repeat: no-repeat;
+}
+.welle,
+.spritz,
+.tropf {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+.welle {
+  width: 14px;
+  height: 7px;
+  margin: -3px 0 0 -7px;
+  border: 2px solid rgba(235, 250, 255, 0.9);
+  border-radius: 50%;
+  opacity: 0;
+  animation: welle 1.2s ease-out;
+}
+@keyframes welle {
+  0% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(4.6);
+  }
+}
+.spritz,
+.tropf {
+  width: 6px;
+  height: 8px;
+  border-radius: 60% 60% 50% 50%;
+  background: #c9efff;
+  box-shadow: inset -1px -1px 0 #7cc3dc;
+}
+.spritz {
+  opacity: 0;
+  z-index: 8;
+  animation: spritz 0.8s ease-out;
+}
+@keyframes spritz {
+  0% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+    transform: translate(calc(var(--x) * 0.7), var(--y));
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--x), 8px);
+  }
+}
+.tropf {
+  opacity: 0;
+  z-index: 8;
+  animation: tropf 1.6s ease-in infinite;
+}
+@keyframes tropf {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0.4;
+    transform: translateY(46px);
+  }
+}
+#ap .gehs .gehe {
+  color: #8a5426;
+  margin: 4px 4px 10px;
+  font-size: 15px;
+  text-align: center;
+}
+#ap .geh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: #fffaf0;
+}
+#ap .geh i {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  background-repeat: no-repeat;
+}
+#ap .geh.zu i {
+  filter: brightness(0);
+  opacity: 0.22;
+}
+#ap .geh p {
+  color: var(--ink);
+  flex: 1;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.3;
+}
+#ap .geh b {
+  display: block;
+  font-size: 16px;
+}
+#ap .geh button {
+  flex: none;
+  width: auto;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--gold);
+  font-size: 15px;
+}
 </style></head><body><div id="app">
 
 <main id="home"><div id="htop"><button id="st" class="sn" aria-label="Sterne, zum Einrichten"></button><button id="gear" aria-label="Optionen"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor"><circle cx="12" cy="12" r="6" stroke-width="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.200 4.200l2.900 2.900M16.900 16.900l2.900 2.900M4.200 19.800l2.900-2.900M16.900 7.100l2.900-2.900" stroke-width="3.400" stroke-linecap="round"/></g></svg></button></div><h1>Marli &amp; Fina<br>räumen auf</h1>
@@ -2503,7 +2743,7 @@ h2,
 <details class="fo" id="ftage"><summary>Eure Tage</summary><div><p>Marli und Fina denken gern an eure besonderen Tage.</p><div id="etage"></div><p id="etm" role="status"></p><p class="klein">Die Daten bleiben nur auf diesem Gerät. Nach einem Handywechsel bitte neu eintragen.</p></div></details>
 <details class="fo" id="fcode"><summary>Handy wechseln</summary><div><p>Mit diesem Code geht es auf einem anderen Gerät weiter:</p><b id="code"></b><button id="cp">Code kopieren</button><div id="mv"><input id="in" maxlength="120" autocomplete="off" autocapitalize="characters" placeholder="Code eingeben" aria-label="Spielstand-Code"><button id="ok" class="gold">Laden</button></div><p id="cm" role="status"></p></div></details>
 <details class="fo" id="fres"><summary>Neu anfangen</summary><div><p id="rt"></p><button id="rs1" class="red">Alles löschen …</button><div id="rs2" hidden><button id="rno">Abbrechen</button><button id="ryes" class="red"></button></div></div></details>
-<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.1</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
+<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.2</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
 
 <main id="album" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Sammelalbum</h2><b id="ac"></b></div><div id="ap"></div></main>
 <main id="deko" hidden><div id="dtop"><button id="dback" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Einrichten</h2><b class="sn" id="bal"></b></div><div id="view" tabindex="0" aria-label="Vorschau des Zimmers"><div id="vr"></div></div><div id="drooms"></div><div id="dtabs"></div><div id="cards"></div><button id="buy" class="gold"></button></main>
@@ -3492,7 +3732,7 @@ function fromCode(t) {
     if (![...t].every(c => ABC.includes(c))) return null;
     const r = fromCode(t.slice(0, 40)),
       q = r && readTeich(t.slice(0, 40), t.slice(40));
-    return q ? { ...r, alb: { ...r.alb, T: q[0] }, mem: { ...r.mem, ...(q[1] ? { T: q[1] } : {}) } } : null;
+    return q ? { ...r, geh: q[2], alb: { ...r.alb, T: q[0] }, mem: { ...r.mem, ...(q[1] ? { T: q[1] } : {}) } } : null;
   }
   if (t.length === 40) {
     if (![...t].every(c => ABC.includes(c))) return null;
@@ -3668,15 +3908,24 @@ function readMem(first, t) {
   }
   return mem;
 }
-// Codeteil für Fundstücke und Andenken aus dem großen Garten
+// Geheimnisse der Startseite, Reihenfolge im Code; neue nur hinten anfügen
+const GEHEIMR = 'KRSTC',
+  geheimBits = s => [...GEHEIMR].reduce((v, q, i) => v + ((s.geh || {})[q] ? 1 << i : 0), 0);
+// Codeteil für Fundstücke und Andenken aus dem großen Garten, dazu die entdeckten Geheimnisse
 const teichCode = (first, s) => {
-  const v = s.alb.T * 3 + (s.mem.T || 0);
+  const v = geheimBits(s) * 21 + s.alb.T * 3 + (s.mem.T || 0);
   return '-' + enc4(v * 256 + check(first.replace(/-/g, ''), v));
 };
 function readTeich(first, t) {
   const a = [...t].reduce((v, c) => v * 32 + ABC.indexOf(c), 0),
     v = a >> 8;
-  return (a & 255) === check(first, v) && v < 21 ? [Math.floor(v / 3), v % 3] : null;
+  return (a & 255) === check(first, v) && v < 21 << GEHEIMR.length
+    ? [
+        Math.floor((v % 21) / 3),
+        v % 3,
+        Object.fromEntries([...GEHEIMR].filter((_, i) => (Math.floor(v / 21) >> i) & 1).map(q => [q, 1])),
+      ]
+    : null;
 }
 // Codeteil fürs Spielzimmer: Einrichtungsstücke über 90, Fundstücke, Andenken und Highscore
 const spielCode = (first, s) => {
@@ -3697,7 +3946,7 @@ function ganzerCode(done, stars, s) {
     alb = Object.values(s.alb).some(x => x),
     neu = hat(DRAUSSEN.flat()),
     spiel = neu || !!(s.deco > 90 || s.alb.C || (s.mem || {}).C),
-    teich = spiel || !!(s.alb.T || (s.mem || {}).T),
+    teich = spiel || geheimBits(s) > 0 || !!(s.alb.T || (s.mem || {}).T),
     hatMem = teich || Object.values(s.mem || {}).some(x => x),
     oben = hatMem || hat(OBEN.flat());
   let c = toCode(done, stars, Math.min(30, s.deco));
@@ -4006,6 +4255,7 @@ let save = {
     tage: {}, // eigene Tage: g Geburtstag, h Hochzeitstag, als 'MMTT'
     vor: 0, // Levels ohne neues Stück vor dem großen Garten, siehe damals
     vor2: 0, // dasselbe vor dem Spielzimmer
+    geh: {}, // entdeckte Geheimnisse der Startseite
     hs: 0, // Highscore: so viele Sprünge schaffte die Pixelkatze
     eier: null, // Eiersuche an Ostern: Jahr und gefundene Eier
     tkarte: {}, // Glückwunschkarten: in welchem Jahr zuletzt gezeigt
@@ -4040,6 +4290,7 @@ save.look = { ...grund(), ...save.look };
 save.alb = { ...keinAlbum(), ...save.alb };
 save.fn = save.fn || {};
 save.mem = save.mem || {};
+save.geh = save.geh || {};
 save.spg = save.spg || [];
 save.tage = save.tage || {};
 save.tkarte = save.tkarte || {};
@@ -4448,6 +4699,7 @@ function look(dir) {
     top: 0,
   };
   szene = null;
+  geheimAus();
   nextSzene = Date.now() + 8000 + Math.random() * 6000;
   busy = 0;
   for (const w of ['marli', 'fina']) {
@@ -4907,6 +5159,7 @@ $('ok').onclick = () => {
   save.gift = r.gift || 0;
   if (r.alb) for (const q in r.alb) save.alb[q] = Math.max(save.alb[q], r.alb[q]);
   if (r.mem) for (const q in r.mem) save.mem[q] = Math.max(save.mem[q] || 0, r.mem[q]);
+  save.geh = { ...save.geh, ...r.geh };
   save.hs = Math.max(save.hs || 0, r.hs || 0);
   save.merk = r.done + 1;
   save.cur = save.park = save.sp = null;
@@ -4934,6 +5187,7 @@ $('snd').onclick = () => {
 // ---------- spiel/level.js ----------
 function start(n, old) {
   szene = null;
+  geheimAus();
   nextSzene = Date.now() + 35000;
   const next = nextLevel(),
     wdh = !old && !!save.stars[n];
@@ -5898,9 +6152,8 @@ function spielSzene(n) {
 }
 
 // ---------- spiel/spielzimmer.js ----------
-// Kleine Geheimnisse im Spielzimmer: Jonis Controller und der Knochenmeister im Regal
-const KNOCHENPLATZ = [3.86, 4.72, -5.6],
-  CONTROLLERPLATZ = [-1.3, 1.87, -4.75];
+// Jonis Controller hat im Spielzimmer einen festen Platz, sobald er gefunden ist
+const CONTROLLERPLATZ = [-1.3, 1.87, -4.75];
 function spielzimmerDinge() {
   document.querySelectorAll('.szd').forEach(e => e.remove());
   if (!g.home || g.side !== 'C' || !save.alb.X) return;
@@ -5919,10 +6172,6 @@ function spielzimmerTipp(x, y) {
     const q = at(p);
     return Math.abs(q.x - x) < w && Math.abs(q.y - hoch - y) < w;
   };
-  if (save.deco >= AB.C + 7 && nah(KNOCHENPLATZ, 23, 0)) {
-    knochenmeister();
-    return true;
-  }
   if (save.alb.X && nah(CONTROLLERPLATZ, 21, 12)) {
     note(523, 0, 0.1, 0.12);
     note(784, 0.09, 0.1, 0.25);
@@ -5931,9 +6180,438 @@ function spielzimmerTipp(x, y) {
   }
   return false;
 }
-async function knochenmeister() {
-  [196, 233, 294, 392].forEach((f, i) => note(f, i * 0.13, 0.1, 0.6));
-  const lief = await szenenlauf(['marli', 'fina'], 'Der Knochenmeister hebt seinen Stab. Es klappert.', async S => {
+
+// ---------- geheim/gemeinsam.js ----------
+// Geheimnisse: In manchen Räumen passiert auf der Startseite etwas, wenn man die richtige Stelle antippt.
+// Jedes ist ein Baustein GEHEIM.X in quelle/geheim/. Was hineingehört, steht in docs/geheimnisse.md.
+const GEHEIM = {};
+const geheimDa = q => !!GEHEIM[q] && save.deco >= GEHEIM[q].ab,
+  geheimZahl = () => [...GEHEIMR].filter(q => save.geh[q]).length;
+let geheimNr = 0;
+// alles zurück an seinen Platz, auch wenn mitten in der Szene das Zimmer gewechselt wird
+function geheimAus() {
+  geheimNr++;
+  $('home').classList.remove('geheim');
+  $('field').style.translate = '';
+  const h = $('hoehle');
+  if (h) h.style.translate = '';
+}
+function geheimTipp(x, y) {
+  if (!g.home || !geheimDa(g.side)) return false;
+  const [p, w, h] = GEHEIM[g.side].wo,
+    q = at(p);
+  if (Math.abs(q.x - x) > w || Math.abs(q.y - y) > h) return false;
+  geheimnis(g.side);
+  return true;
+}
+async function geheimnis(q) {
+  const s = GEHEIM[q];
+  if (szene && szene.geheim) return;
+  if (cuddle) {
+    sagt('Psst. Erst wird zu Ende gekuschelt.');
+    return;
+  }
+  szeneAus();
+  const neu = !save.geh[q];
+  save.geh[q] = 1;
+  if (neu) save.albneu = 1;
+  store();
+  const fund = `Geheimnis entdeckt! ${geheimZahl()} von ${GEHEIMR.length}. Mehr dazu steht im Album.`;
+  geheimAus();
+  const nr = geheimNr;
+  const lief = await szenenlauf(['marli', 'fina'], s.start, async (S, z) => {
+    z.geheim = 1;
+    $('home').classList.add('geheim');
+    await s.szene(S, z);
+    if (neu) {
+      $('alb').classList.add('new');
+      sagt(fund);
+      note(523, 0, 0.1, 0.2);
+      note(784, 0.12, 0.1, 0.4);
+      await S.ms(3000);
+    }
+  });
+  if (nr === geheimNr) geheimAus();
+  if (!lief) sagt(neu ? fund : s.ruhig);
+}
+// Bild über dem ganzen Zimmer, zum Beispiel ein geöffneter Kühlschrank
+function geheimBild(id, datei) {
+  const m = new Image();
+  m.id = id;
+  m.alt = '';
+  m.className = 'im sz gehb';
+  m.style.zIndex = 3;
+  setBild(m, datei);
+  $('field').append(m);
+  return m;
+}
+// kleines Ding fliegt im Bogen von a nach b
+async function geheimWurf(S, e, a, b, w, hoch = 40, n = 18) {
+  for (let i = 0; i <= n; i++) {
+    const t = i / n,
+      q = at(a.map((v, k) => v + (b[k] - v) * t));
+    put(e, q.x, q.y - Math.sin(t * Math.PI) * hoch, w * q.s, w * q.s, 8);
+    await S.ms(30);
+  }
+}
+const geheimTeil = (id, klasse, stil = '') => {
+  const e = mk(id, klasse + ' sz');
+  if (stil) e.style.cssText = stil;
+  return e;
+};
+// unter dem Album: gefundene Geheimnisse noch einmal ansehen, für die übrigen gibt es ein Rätsel
+function geheimAlbum() {
+  const da = [...GEHEIMR].filter(geheimDa);
+  if (!da.length) return '';
+  const zeile = q => {
+    const s = GEHEIM[q],
+      auf = save.geh[q];
+    return `<div class="geh${auf ? '' : ' zu'}"><i style="${s.bild()}"></i><p>${auf ? `<b>${s.name}</b>${ROOM[q]}` : s.raetsel}</p>${auf ? `<button data-geh="${q}">Ansehen</button>` : ''}</div>`;
+  };
+  const rest = GEHEIMR.length - da.length;
+  return `<section class="gehs"><h3>Geheimnisse<span>${geheimZahl()} von ${GEHEIMR.length}</span></h3><p class="gehe">Auf der Startseite gibt es etwas zu entdecken. Antippen hilft.</p>${da.map(zeile).join('')}${rest ? `<p class="gehe">${rest === 1 ? 'Eines wartet' : rest + ' warten'} noch in einem anderen Raum.</p>` : ''}</section>`;
+}
+function geheimZeigen(q) {
+  at0 = q;
+  home();
+  const lv = g;
+  setTimeout(() => {
+    if (g === lv) geheimnis(q);
+  }, 700);
+}
+// Ist eine Albumseite voll, weiß eines der Fundstücke noch etwas
+const HINWEIS = {
+  f_sardine: 'Ihre Schwestern wohnen im Kühlschrank. Sagt Marli.',
+  f_drache: 'Manchmal zieht er wieder in den Kamin.',
+  f_sternglas: 'Ein Stern fehlt. Er kommt bestimmt noch am Fenster vorbei.',
+  f_fischglas: 'Der Frosch am Ufer springt manchmal zu Besuch ins Wasser.',
+  f_geist: 'Er behauptet, eine Figur im Regal habe ihn angeblinzelt.',
+};
+
+// ---------- geheim/K-kuehlschrank.js ----------
+GEHEIM.K = {
+  name: 'Das Licht im Kühlschrank',
+  raetsel: 'Manchmal brennt dort Licht, wo es kalt ist. Jemand hat Hunger.',
+  bild: () => pic('kaese'),
+  ab: 22,
+  wo: [[-4.1, 3.2, -4.4], 34, 62],
+  start: 'Im Kühlschrank rumpelt es.',
+  ruhig: 'Im Kühlschrank sitzt Marli. Tür wieder zu, sie möchte nicht gestört werden.',
+  async szene(S) {
+    const m = mitteX(1.3),
+      F = [m + 1.65, 0, 1.3],
+      drin = (f, s = 0.63) => {
+        const q = at([-4.32, 0.42, -4.75]);
+        zeige(S.el('marli'), 'marli', f, q.x, q.y, s);
+      };
+    S.pose('fina', 'sit', F);
+    // Die Höhle macht Platz, und auf schmalen Bildschirmen rückt das Zimmer nach rechts
+    $('hoehle').style.translate = '-150px 0';
+    $('field').style.translate = `${Math.max(0, (360 * scale - $('stage').clientWidth) / 2)}px 0`;
+    for (let i = 0; i < 3; i++) {
+      note(82 + i * 9, 0, 0.16, 0.16);
+      await S.ms(330);
+    }
+    S.pose('fina', 'left', F);
+    await S.ms(300);
+    SFX.box();
+    const l = at([-4.1, 1.9, -5.0]),
+      tuer = geheimBild('sz_kuehl', `kuehl${save.look.k || 0}.webp`);
+    drin('eat');
+    put(geheimTeil('sz_kalt', 'kalt'), l.x, l.y, 120, 130, 4);
+    crunch();
+    await S.ms(900);
+    sagt('Marli sitzt drin. Sie weiß auch nicht, wie das passiert ist.');
+    for (const f of ['dip', 'eat', 'dip', 'sit', 'blink', 'sit']) {
+      drin(f);
+      if (f === 'eat') crunch();
+      await S.ms(f === 'blink' ? 260 : 620);
+    }
+    sagt('Schön kühl hier, sagt der kleine Muck. Und so übersichtlich.');
+    await S.ms(1300);
+    const vor = [-0.55, 0, -1.2];
+    await S.lauf('fina', F, vor, 0.9);
+    S.pose('fina', 'left', vor);
+    sagt('Schnodder möchte bitte auch einmal hineinschauen.');
+    await S.ms(1900);
+    drin('right');
+    await S.ms(500);
+    drin('happy');
+    const k = geheimTeil('sz_kaese', 'szd', pic('kaese'));
+    SFX.plop();
+    await geheimWurf(S, k, [-3.6, 1.2, -4.4], [-1.2, 0.25, -0.9], 40);
+    S.pose('fina', 'happy', vor);
+    sagt('Ein Stück Käse fürs Schweigen. Abgemacht.');
+    await S.ms(1000);
+    crunch();
+    k.remove();
+    await S.ms(1500);
+    await S.lauf('fina', vor, F, 1.2);
+    S.pose('fina', 'left', F);
+    const M = [mitteX(1) - 1.55, 0, 1.0];
+    await S.lauf('marli', [-3.5, 0, -3.2], M, 1.1);
+    S.pose('marli', 'sit', M);
+    tuer.remove();
+    $('sz_kalt').remove();
+    SFX.box();
+    $('field').style.translate = '';
+    await S.ms(200);
+    $('hoehle').style.translate = '';
+    S.pose('fina', 'sit', F);
+    sagt('Kühlschrank zu. Es fehlt ein Stück Käse. Nur eins.');
+    await S.ms(2600);
+  },
+};
+
+// ---------- geheim/R-kamindrache.js ----------
+GEHEIM.R = {
+  name: 'Der Kamindrache',
+  raetsel: 'Wo es knistert, wohnt jemand Kleines mit warmem Atem.',
+  bild: () => pic('f_drache'),
+  ab: 11,
+  wo: [[5.3, 0.95, -5.2], 32, 34],
+  start: 'Im Kamin knistert es. Und kichert es da auch?',
+  ruhig: 'Aus dem Kamin schaut kurz jemand Grünes heraus.',
+  async szene(S) {
+    const m = mitteX(1),
+      M = [m - 2.55, 0, 0.9],
+      F = [m + 2.15, 0, 1.2];
+    S.pose('marli', 'sit', M);
+    S.pose('fina', 'sit', F);
+    await S.ms(700);
+    const o = at([5.3, 0.3, -5.15]),
+      nest = geheimTeil('sz_nest', 'nestd');
+    nest.innerHTML = `<i style="${pic('f_drache')}"></i>`;
+    put(nest, o.x, o.y - 31, 62, 64, 3);
+    await S.ms(60);
+    nest.classList.add('da');
+    [330, 415, 494].forEach((f, i) => note(f, i * 0.1, 0.08, 0.2));
+    S.pose('marli', 'right', M);
+    S.pose('fina', 'left', F);
+    await S.ms(1300);
+    sagt('Der kleine Kamindrache ist zu Hause. Und er kann Rauchringe!');
+    await S.ms(1300);
+    const maul = [5.3, 1.25, -5.0],
+      ring = async (nr, ziel, gross) => {
+        const e = geheimTeil('sz_ring' + nr, 'rauch'),
+          n = 34;
+        for (let k = 0; k < 3; k++) note(150 - k * 12, k * 0.05, 0.05, 0.3);
+        for (let i = 0; i <= n; i++) {
+          const t = i / n,
+            q = at(maul.map((v, k) => v + (ziel[k] - v) * t)),
+            w = (9 + (gross - 9) * t) * (1 + Math.sin(i * 0.5) * 0.05);
+          put(e, q.x + Math.sin(i * 0.3) * 4, q.y, w, w * 0.62, 8);
+          await S.ms(36);
+        }
+        return e;
+      };
+    for (let i = 0; i < 2; i++) {
+      S.pose('fina', 'up', F);
+      const e = await ring(i, [F[0] - 0.85, 2.5 - i * 0.3, 1.2], 40);
+      S.pose('fina', 'swat1', F);
+      await S.ms(180);
+      S.pose('fina', 'swat2', F);
+      e.classList.add('puff');
+      note(620 + i * 90, 0, 0.05, 0.12);
+      await S.ms(420);
+      if (!i) sagt('Fina will einen fangen. Gefangen hat sie: Luft.');
+      S.pose('fina', i ? 'right' : 'blink', F);
+      await S.ms(700);
+    }
+    S.pose('marli', 'up', M);
+    S.pose('fina', 'left', F);
+    const kopf = at([M[0], 0, M[2]]),
+      e = await ring(2, [M[0] - 0.1, 3.15, 1.0], 58);
+    // der dritte bleibt über Marlis Ohren hängen
+    put(e, kopf.x - 4, kopf.y - 98 * kopf.s * 1.05, 58, 26, 8);
+    S.pose('marli', 'blink', M);
+    await S.ms(300);
+    S.pose('marli', 'happy', M);
+    sagt('Der kleine Muck trägt jetzt Rauch. Steht ihr ausgezeichnet.');
+    await S.ms(2700);
+    e.classList.add('puff');
+    nest.classList.remove('da');
+    note(220, 0, 0.06, 0.4);
+    S.pose('marli', 'sit', M);
+    await S.ms(900);
+    sagt('Ein Drache? Welcher Drache? Das Feuer knistert ganz unschuldig.');
+    await S.ms(2600);
+  },
+};
+
+// ---------- geheim/S-sternschnuppe.js ----------
+GEHEIM.S = {
+  name: 'Die Sternschnuppe',
+  raetsel: 'Wer dort nachts hinausschaut, darf sich etwas wünschen.',
+  bild: () => pic('f_stern'),
+  ab: 50,
+  wo: [[-1.25, 4.4, -5.9], 42, 46],
+  start: 'Vor dem Fenster funkelt etwas.',
+  ruhig: 'Eine Sternschnuppe! Marli wünscht sich Abendessen.',
+  async szene(S) {
+    const M = [mitteX(1) - 1.85, 0, 1.0],
+      F = [mitteX(1.3) + 1.6, 0, 1.3];
+    // Fensterausschnitt zwischen den Vorhängen, in Bildpunkten des Zimmers
+    const h = geheimTeil('sz_himmel', 'himmel');
+    put(h, 136, 104, 77, 86, 3);
+    S.pose('marli', 'right', M);
+    S.pose('fina', 'left', F);
+    await S.ms(900);
+    const schnuppe = gross => {
+      const e = document.createElement('i');
+      e.className = gross ? 'gross' : '';
+      h.append(e);
+      [1568, 1318, 1046, 784].forEach((f, i) => note(f, i * 0.09, gross ? 0.06 : 0.03, 0.5));
+      setTimeout(() => e.remove(), 2200);
+    };
+    S.pose('marli', 'up', M);
+    S.pose('fina', 'up', F);
+    schnuppe(1);
+    await S.ms(1500);
+    sagt('Eine Sternschnuppe! Augen zu und schnell etwas wünschen.');
+    S.pose('marli', 'blink', M);
+    S.pose('fina', 'blink', F);
+    await S.ms(1900);
+    const wunsch3 = (id, p, t) => {
+      const q = at(p),
+        e = geheimTeil(id, 'wunschb');
+      e.innerHTML = `<i style="${pic(t)}"></i>`;
+      put(e, q.x + 34, q.y - 138, 62, 54, 9);
+    };
+    wunsch3('sz_w1', M, 'f_sardine');
+    note(660, 0, 0.07, 0.3);
+    sagt('Marli wünscht sich Abendessen. Wie jeden Abend.');
+    await S.ms(2600);
+    wunsch3('sz_w2', F, 'f_maus');
+    note(740, 0, 0.07, 0.3);
+    sagt('Schnodder wünscht sich eine Maus, die freiwillig wiederkommt.');
+    await S.ms(2800);
+    $('sz_w1').remove();
+    $('sz_w2').remove();
+    S.pose('marli', 'up', M);
+    S.pose('fina', 'up', F);
+    schnuppe(0);
+    await S.ms(700);
+    schnuppe(0);
+    await S.ms(900);
+    S.pose('marli', 'happy', M);
+    S.pose('fina', 'happy', F);
+    sagt('Wünsche darf man nicht verraten. Ihr habt nichts gehört.');
+    await S.ms(2600);
+  },
+};
+
+// ---------- geheim/T-frosch.js ----------
+GEHEIM.T = {
+  name: 'Der Frosch am Ufer',
+  raetsel: 'Er sitzt bei den Steinen und tut, als wäre er einer.',
+  bild: () => sonderBild(30),
+  ab: 79,
+  wo: [[-0.35, 0.3, -2.05], 20, 18],
+  start: 'Am Ufer räuspert sich jemand.',
+  ruhig: 'Platsch! Der Frosch ist baden gegangen.',
+  async szene(S) {
+    const M = [2.45, 0, 1.4],
+      F = [-2.95, 0, 1.3],
+      platzF = [-0.35, 0.13, -2.05],
+      teich = [-1.75, 0.1, -3.0],
+      steg = [-2.05, 0.42, -2.3];
+    S.pose('marli', 'sit', M);
+    S.pose('fina', 'sit', F);
+    geheimBild('sz_ufer', 'ohnefrosch.webp');
+    const f = geheimTeil('sz_frosch', 'frosch');
+    f.innerHTML = `<i style="${sonderBild(30)}"></i><i style="${sonderBild(31)}"></i>`;
+    const setz = p => {
+        const q = at(p);
+        put(f, q.x, q.y - 12 * q.s, 50 * q.s, 50 * q.s, 5);
+      },
+      quakt = async n => {
+        for (let i = 0; i < n; i++) {
+          f.classList.add('quakt');
+          quak(i % 2, 0.8);
+          await S.ms(340);
+          f.classList.remove('quakt');
+          await S.ms(190);
+        }
+      },
+      huepf = async (a, b, hoch) => {
+        for (let i = 0; i <= 16; i++) {
+          const t = i / 16;
+          setz(a.map((v, k) => v + (b[k] - v) * t + (k === 1 ? Math.sin(t * Math.PI) * hoch : 0)));
+          await S.ms(28);
+        }
+      },
+      platsch = (p, n = 7) => {
+        const q = at(p);
+        SFX.plop();
+        for (let i = 0; i < n + 3; i++) {
+          const e = document.createElement('div');
+          e.className = (i < 3 ? 'welle' : 'spritz') + ' sz';
+          e.style.cssText = `left:${q.x}px;top:${q.y}px;--x:${(i - 3 - (n - 1) / 2) * 9}px;--y:${-26 - ((i * 13) % 22)}px;animation-delay:${i < 3 ? i * 0.22 : 0}s`;
+          $('field').append(e);
+          setTimeout(() => e.remove(), 1700);
+        }
+      };
+    setz(platzF);
+    await S.ms(600);
+    await quakt(2);
+    S.pose('fina', 'right', F);
+    S.pose('marli', 'left', M);
+    await S.ms(300);
+    await huepf(platzF, teich, 1.3);
+    f.hidden = true;
+    platsch(teich);
+    sagt('Platsch! Der Frosch ist baden gegangen.');
+    S.pose('fina', 'up', F);
+    await S.ms(1300);
+    const ufer = [0.3, 0, -1.35];
+    await S.lauf('fina', F, ufer, 0.8);
+    S.pose('fina', 'left', ufer);
+    sagt('Fina schaut nach, wo er geblieben ist. Ganz nah.');
+    await S.ms(1300);
+    S.pose('fina', 'duck', ufer);
+    await S.ms(1100);
+    platsch([-0.75, 0.1, -2.5], 9);
+    S.pose('fina', 'dusel', ufer);
+    await S.ms(700);
+    S.pose('fina', 'blink', ufer);
+    {
+      const q = at(ufer),
+        k = q.s * gross();
+      for (let i = 0; i < 3; i++) {
+        const e = document.createElement('div');
+        e.className = 'tropf sz';
+        e.style.cssText = `left:${q.x - 2}px;top:${q.y - 62 * k}px;animation-delay:${i * 0.55}s`;
+        $('field').append(e);
+      }
+    }
+    sagt('Nase nass. Schnodder macht ihrem Namen alle Ehre.');
+    await S.ms(2500);
+    document.querySelectorAll('.tropf').forEach(e => e.remove());
+    f.hidden = false;
+    await huepf(teich, steg, 0.9);
+    S.pose('fina', 'left', ufer);
+    await quakt(3);
+    S.pose('marli', 'happy', M);
+    sagt('Der Frosch sitzt auf dem Steg. Marli hat alles gesehen und lacht nur innerlich.');
+    await S.ms(2300);
+    await huepf(steg, platzF, 1.1);
+    S.pose('fina', 'happy', ufer);
+    await S.ms(1000);
+  },
+};
+
+// ---------- geheim/C-knochenmeister.js ----------
+GEHEIM.C = {
+  name: 'Der Knochenmeister',
+  raetsel: 'Jemand im Regal ist gar kein Spielzeug.',
+  bild: () => sonderBild(43),
+  ab: 97,
+  wo: [[3.86, 4.72, -5.6], 23, 23],
+  start: 'Der Knochenmeister hebt seinen Stab. Es klappert.',
+  ruhig: 'Der Knochenmeister blinzelt. Oder doch nicht?',
+  async szene(S) {
+    [196, 233, 294, 392].forEach((f, i) => note(f, i * 0.13, 0.1, 0.6));
     const l = at([3.51, 4.32, -5.38]),
       licht = mk('sz_licht', 'knl sz');
     put(licht, l.x, l.y, 90, 90, 4);
@@ -5995,9 +6673,8 @@ async function knochenmeister() {
     S.pose('fina', 'happy', [mitteX(1.3) + 1.65, 0, 1.3]);
     if (g.home) $('hi').textContent = 'Der Knochenmeister guckt wieder, als wäre nichts gewesen.';
     await S.ms(2200);
-  });
-  if (!lief) sagt('Der Knochenmeister blinzelt. Oder doch nicht?');
-}
+  },
+};
 
 // ---------- tage/kalender.js ----------
 // Besondere Tage: Welcher Tag ist heute, was steht im Zimmer, was sagt die Glückwunschkarte?
@@ -7059,7 +7736,7 @@ function run(ev, from) {
   }, t + 80);
 }
 function petAt(x, y, r) {
-  if (schmuckTipp(x, y) || spielzimmerTipp(x, y)) return;
+  if (schmuckTipp(x, y)) return;
   if (szene && szene.schlaf) {
     const q = szene.schlaf.getBoundingClientRect(),
       a = (q.left + q.width / 2 - r.left) / scale,
@@ -7090,6 +7767,7 @@ function petAt(x, y, r) {
       return;
     }
   }
+  if (g.home && !spielzimmerTipp(x, y)) geheimTipp(x, y);
 }
 let swipe = null,
   swiped = 0;
@@ -8536,7 +9214,7 @@ function karte(t, neu) {
   $('fcard').classList.toggle('neu', !!neu);
   $('fh').textContent = q === 'X' ? 'Geheimes Extra-Fundstück!' : neu ? 'Fundstück entdeckt!' : ROOM[q];
   $('fn').textContent = FT[t][0];
-  $('ft').textContent = FT[t][1];
+  $('ft').textContent = FT[t][1] + (!neu && HINWEIS[t] && save.alb[q] === FUND[q].length && geheimDa(q) ? ' ' + HINWEIS[t] : '');
   const frei = neu && SONDERLEVEL[q] && [3, 6].includes(save.alb[q]);
   $('fl').textContent = frei
     ? save.alb[q] === 3
@@ -8621,6 +9299,7 @@ function album() {
     (save.alb.X
       ? `<section class="voll"><h3>Geheimfund<span>Pssst!</span></h3><div><button data-t="${EXTRA}"><i style="${pic(EXTRA)}"></i>${FT[EXTRA][0]}</button></div></section>`
       : '') +
+    geheimAlbum() +
     `<p class="fuss">${anzahl() === FUNDE.length ? 'Alles gefunden! Marli und Fina sind mächtig stolz.' : anzahl() ? 'Was du übersiehst, taucht später wieder auf.' : 'In manchen Levels liegt etwas Glitzerndes unter dem Durcheinander. Hier wird es gesammelt.'}</p>`;
   $('album').scrollTop = 0;
 }
@@ -8640,6 +9319,11 @@ $('mj').onclick = () => {
 };
 $('alb').onclick = album;
 $('ap').onclick = ev => {
+  const gq = ev.target.closest('[data-geh]');
+  if (gq) {
+    geheimZeigen(gq.dataset.geh);
+    return;
+  }
   const sq = ev.target.closest('[data-sp]');
   if (sq) {
     sonder(sq.dataset.sp[0], sq.dataset.sp[1] === '2');
@@ -9191,6 +9875,7 @@ window.testing = {
     return licht;
   },
   spielSzene,
+  geheimnis,
   at,
   get szene() {
     return szene;

@@ -119,3 +119,7 @@ Alles zusammen kostet 636 Sterne, das sind mindestens 212 Levels.
 - Nach einem Handywechsel mit abweichendem Stand ist das eine Näherung.
 - Wiederholen bringt keine neuen Stücke, kann aber die Sterne verbessern.
 - Ein angefangenes neues Level wird solange in `park` aufgehoben.
+
+## Geheimnisse
+
+Auf der Startseite lösen fünf Stellen eine kleine Geschichte aus: Kühlschrank (`K`), Kamin (`R`), Fenster im Schlafzimmer (`S`), Frosch am Teich (`T`) und der Knochenmeister (`C`). Sie sind Bausteine `GEHEIM.X`. Das Album zeigt für unentdeckte ein Rätsel, sobald es das nötige Einrichtungsstück gibt. In Levels gibt es keine Geheimnisse.

@@ -33,6 +33,7 @@ Beim Start gewinnt die Kopie mit dem neueren Zeitstempel `at`.
 | `tage` | eigene Tage als Monat und Tag, `g` Geburtstag, `h` Hochzeitstag. Nur auf dem Gerät, nie im Code |
 | `vor` | Levels ohne neues Stück, die vor dem großen Garten gespielt wurden |
 | `vor2` | dasselbe für die Zeit vor dem Spielzimmer |
+| `geh` | entdeckte Geheimnisse der Startseite |
 | `hs` | Highscore: meiste erfüllte Wünsche in einem Durchgang |
 | `eier` | Eiersuche an Ostern: Jahr und gefundene Eier |
 | `tkarte` | in welchem Jahr die Glückwunschkarte eines Tages zuletzt kam |
@@ -54,7 +55,7 @@ Der Code besteht aus Vierergruppen. Verwendet werden 32 Zeichen: `23456789ABCDEF
 | 25–28 | Album: Extra-Fundstück, Balkon, Schlafzimmer, Badezimmer | wenn dort etwas gefunden oder gekauft ist oder ein weiterer Teil folgt |
 | 29–36 | Farben in Balkon, Schlafzimmer und Badezimmer, zwei Gruppen | wenn dort etwas gekauft ist oder ein weiterer Teil folgt |
 | 37–40 | Andenken der ersten sieben Räume | wenn es mindestens eines gibt oder ein weiterer Teil folgt |
-| 41–44 | Fundstücke und Andenken im großen Garten | wenn es dort welche gibt oder ein weiterer Teil folgt |
+| 41–44 | Fundstücke und Andenken im großen Garten, entdeckte Geheimnisse | wenn es davon welche gibt oder ein weiterer Teil folgt |
 | 45–48 | Spielzimmer: Stücke über 90, Fundstücke, Andenken und Highscore | wenn dort etwas geschafft ist oder ein weiterer Teil folgt |
 | 49–56 | Farben in Teich, Baumhaus und Spielzimmer, zwei Gruppen | wenn dort etwas gekauft ist |
 

@@ -1,7 +1,7 @@
-v 26
+v 27
 min 10
-name 7.1
-note Neu: Teich, Baumhaus und Spielzimmer lassen sich jetzt verschönern, mit zwölf neuen Farben für eure Sterne. Und falls ihr es noch nicht gesehen habt: Im Haus steht seit Kurzem eine neue Tür offen!
+name 7.2
+note Neu: Auf der Startseite passieren jetzt kleine Dinge, wenn man die richtigen Stellen antippt. Wo? Das Album weiß mehr. Dazu gibt es neue Farben für Teich, Baumhaus und Spielzimmer.
 f f156cf1e21ab0f7a373f225067527325ed78e0ae10dc95b8685de566b86ce74b 209754 bad.webp
 f 8ad985cb7815a2bbfef3c390c47dffbc6d90e8adb6e85743fecc17c7cd5d467c 230992 balkon.webp
 f 1799e03e087a18b9fc873735806aca513bcec87651be902797739b0eee16c230 23292 basket.webp
@@ -17,15 +17,19 @@ f 070ae6a500a60987f78ad4ae04c43116759dca15d8e6a5d58ac7567b1af0a656 15976 fundx.w
 f 4bf5f27bf9e0c695f8832010d807018251cef24a55f985586e01fd7fa653018f 177962 garten.webp
 f d0b30da816b1e8b1ae04becf892c05e15efaf1ff4e3d2ffc5e4323bb7e35224b 75896 girlanden.webp
 f 7f4b6cfe25bd82affb96a0f2ba8b8d5c104c86748743b2c3380010a331d11269 106258 gratin.webp
-f e9d7c3b4b1b9fd4c7217282ffc0d7e2043d502fa1bad67751f706024361caacc 339650 index.html
+f 32f26d2a7093ecfc1efbcbefdef6e218cb054a3d6367d35ffdac0ba017970067 359371 index.html
 f 28e0b5d6f9d1688d9b874c8ddc826490221f0449545b929aadf38897cc85bf41 13780 karton.webp
 f 3fd5a35aca37ddadd5df1e3acc29e31f5bd316877f323156fe3a2dade2945875 164352 kueche.webp
+f 5e7045d6c6d74337972b70064df9b38e507b0bc7a97082c7fbfe695e447cec38 18424 kuehl0.webp
+f 84c23f96bc270e88f05fda3596d6b3a8b9906e9c76d22c54ab9251147d353bb8 17712 kuehl1.webp
+f 3850549c4d861a50c4730f22be773ddab823ab32a2a898363d8f6e71f8651be8 18848 kuehl2.webp
 f b3003de5c19b6f040e586d9697007d74e8528d07351e5f63438c6fbda7bfb7bd 25116 marli_nap.webp
 f 86975b17ab7782f14800159f827dd95ed60fdb27b5707754671a93c6f98f2dc2 147106 marli_neu.webp
 f 4e7b327fc275ddf8cd8eb806b714e04ca64bd45261a988307199172c38892748 34384 marli_portrait.webp
 f 21c5579ba476fcd81df74f274335d4dfa29af4646fa7cc927bb287def6a51240 172922 marli_posen.webp
 f 380541c6efee0cd8517249a57388574d70aafb322106c3d6caf3aaf47da700ec 6662 napf.webp
 f e91880dab12094dcc18f2f3a11149dd8cd239e887637ed05c8ffbfbc44ced7bd 83364 noah.webp
+f c0852857199f15d372a76d1d51f467a9751471485223222b3320a6e7cb08670a 8422 ohnefrosch.webp
 f 96a4fb1bd0dc699046350349e21c4158d4627e282341024ebc7925edc7be6247 1474317 paket_B.html
 f 43f043729bfdb5c1ac07e0f2bc9f97370458bb4daf1b6043fb0fbe129c3e6e72 240611 paket_B_c.html
 f 11588aac3d6c9e41ff45ca5438aa3170617160eab76241c5a3eb336f50c78740 264449 paket_B_u.html
