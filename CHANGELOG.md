@@ -2,6 +2,13 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 7.3 (29) – 27. Dezember 2026
+
+- Auf einem frischen Handy führt ein Knopf auf der Startseite gleich zum Spielstand-Code
+- Neue App-Datei 7.3: echter Ladebalken mit Prozent und Größe beim Update
+- Mit der neuen App-Datei liegen die Spielinhalte außerhalb von Androids Sicherung. Der Spielstand passt dadurch wieder hinein
+- Die bisherige App-Datei 5.0 bekommt weiterhin alle Updates
+
 ## 7.2.1 (28) – 27. Dezember 2026
 
 - Der Hinweis vor dem Update verrät keine Räume mehr

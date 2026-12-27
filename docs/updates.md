@@ -44,7 +44,7 @@ f <sha256> <größe> <datei>    eine Zeile je Datei
 
 Erlaubt sind nur Dateinamen aus Buchstaben, Ziffern und Unterstrich mit der Endung `.html` oder `.webp`, höchstens 4 MiB je Datei und 60 MiB insgesamt.
 
-GitHub begrenzt, wie viele Abrufe in kurzer Zeit erlaubt sind. Bricht ein Update deswegen ab, beginnt es beim nächsten Mal von vorn. Darum sind die Raumbilder gebündelt: Die Zahl der Dateien soll klein bleiben, zurzeit sind es 49.
+GitHub begrenzt, wie viele Abrufe in kurzer Zeit erlaubt sind. Bricht ein Update deswegen ab, beginnt es beim nächsten Mal von vorn. Darum sind die Raumbilder gebündelt: Die Zahl der Dateien soll klein bleiben, zurzeit sind es 69.
 
 ## Schutz
 
@@ -59,7 +59,7 @@ GitHub begrenzt, wie viele Abrufe in kurzer Zeit erlaubt sind. Bricht ein Update
 
 ## Grenzen
 
-- **Kein Fortschritt in Prozent.** Die App lädt im Hintergrund und meldet der Seite nur das Ergebnis. Die Seite zeigt deshalb nur einen laufenden Balken, wenn die Suche länger als 2,5 Sekunden dauert.
+- **Fortschritt in Prozent erst ab App 7.3.** Sie ruft `updateProgress(prozent, byte)` in der Seite auf, gerechnet über alle Dateien, die wirklich fehlen. Die ältere App 5.0 meldet nur das Ergebnis, dort läuft ein einfacher Balken, wenn die Suche länger als 2,5 Sekunden dauert.
 - **Der Update-Schlüssel ist fest in der App.** Geht er verloren oder in falsche Hände, hilft nur eine neue App-Datei.
 - **Kein Zurück auf ältere Nummern.** Einen Fehler behebt man mit einer neuen, höheren Version.
 - **Rückfall auf die mitgelieferte Version:** Der Spielstand bleibt erhalten. Ein angefangenes Level in einem Raum, den diese Version noch nicht kennt, lässt sich dort nicht öffnen. Auf der Seite „Levels“ kann man es neu beginnen.
@@ -68,3 +68,7 @@ GitHub begrenzt, wie viele Abrufe in kurzer Zeit erlaubt sind. Bricht ein Update
 ## Datenschutz
 
 Die App überträgt keine Spielstände und keine Nutzungsdaten. Beim Suchen nach Updates sieht GitHub wie bei jedem Seitenaufruf die IP-Adresse.
+
+## Ablage auf dem Handy
+
+Ab App 7.3 liegen geladene Versionen in `getNoBackupFilesDir()/inhalt`. Androids automatische Sicherung nimmt höchstens 25 MB je App auf, das Spiel ist größer. Gesichert wird deshalb nur, was klein ist, vor allem der Spielstand. Beim Umstieg von App 5.0 wird der alte Ordner gelöscht, die neue App bringt selbst eine neuere Version mit.

@@ -336,6 +336,19 @@ h2,
     left: 62%;
   }
 }
+/* echter Fortschritt beim Laden */
+.lb.echt::after {
+  animation: none;
+  width: var(--p);
+  transition: width 0.3s;
+}
+#neuh {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+  box-shadow: none;
+  background: rgba(255, 241, 216, 0.94);
+}
 #ups + .lb {
   width: 100%;
   height: 9px;
@@ -2734,7 +2747,7 @@ h2,
 </style></head><body><div id="app">
 
 <main id="home"><div id="htop"><button id="st" class="sn" aria-label="Sterne, zum Einrichten"></button><button id="gear" aria-label="Optionen"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor"><circle cx="12" cy="12" r="6" stroke-width="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.200 4.200l2.900 2.900M16.900 16.900l2.900 2.900M4.200 19.800l2.900-2.900M16.900 7.100l2.900-2.900" stroke-width="3.400" stroke-linecap="round"/></g></svg></button></div><h1>Marli &amp; Fina<br>räumen auf</h1>
-<div id="hbot"><p id="hi" role="status"></p><div id="sucht" hidden><i class="lb"></i>Ich schaue nach Updates …</div><div id="merk" hidden><button id="mj">Tipp: Notiert euch euren Spielstand-Code</button><button id="mn" aria-label="Später">Später</button></div><div id="dots"></div><button class="big gold" id="play"></button><div id="hrow"><button id="shop">Einrichten</button><button id="alb">Album</button><button id="lvb">Levels</button></div></div></main>
+<div id="hbot"><p id="hi" role="status"></p><div id="sucht" hidden><i class="lb"></i><span>Ich schaue nach Updates …</span></div><div id="merk" hidden><button id="mj">Tipp: Notiert euch euren Spielstand-Code</button><button id="mn" aria-label="Später">Später</button></div><button id="neuh" hidden>Neues Handy? Spielstand-Code eingeben</button><div id="dots"></div><button class="big gold" id="play"></button><div id="hrow"><button id="shop">Einrichten</button><button id="alb">Album</button><button id="lvb">Levels</button></div></div></main>
 
 <main id="levels" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Levels</h2></div><p id="dt"></p><div id="bar2"><i id="dp"></i></div><div id="lf"></div><p id="lh" hidden></p><div id="lv"></div><button id="mlv">Mehr anzeigen</button></main>
 
@@ -2743,7 +2756,7 @@ h2,
 <details class="fo" id="ftage"><summary>Eure Tage</summary><div><p>Marli und Fina denken gern an eure besonderen Tage.</p><div id="etage"></div><p id="etm" role="status"></p><p class="klein">Die Daten bleiben nur auf diesem Gerät. Nach einem Handywechsel bitte neu eintragen.</p></div></details>
 <details class="fo" id="fcode"><summary>Handy wechseln</summary><div><p>Mit diesem Code geht es auf einem anderen Gerät weiter:</p><b id="code"></b><button id="cp">Code kopieren</button><div id="mv"><input id="in" maxlength="120" autocomplete="off" autocapitalize="characters" placeholder="Code eingeben" aria-label="Spielstand-Code"><button id="ok" class="gold">Laden</button></div><p id="cm" role="status"></p></div></details>
 <details class="fo" id="fres"><summary>Neu anfangen</summary><div><p id="rt"></p><button id="rs1" class="red">Alles löschen …</button><div id="rs2" hidden><button id="rno">Abbrechen</button><button id="ryes" class="red"></button></div></div></details>
-<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.2.1</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
+<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.3</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
 
 <main id="album" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Sammelalbum</h2><b id="ac"></b></div><div id="ap"></div></main>
 <main id="deko" hidden><div id="dtop"><button id="dback" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Einrichten</h2><b class="sn" id="bal"></b></div><div id="view" tabindex="0" aria-label="Vorschau des Zimmers"><div id="vr"></div></div><div id="drooms"></div><div id="dtabs"></div><div id="cards"></div><button id="buy" class="gold"></button></main>
@@ -4669,6 +4682,8 @@ function home() {
   $('hrow').className = $('alb').hidden ? '' : 'drei';
   $('merk').hidden = n < 20 || (!!save.merk && n - save.merk < 25);
   $('hi').hidden = !$('merk').hidden;
+  // auf einem frischen Handy führt ein Knopf gleich zum Code
+  $('neuh').hidden = !APPL || n > 1 || !!offen();
   const namen = (baustein() || {}).tausch ? ['Fina', 'Marli'] : ['Marli', 'Fina'];
   $('home').querySelector('h1').innerHTML = `${namen[0]} &amp; ${namen[1]}<br>räumen auf`;
   look(0);
@@ -9310,12 +9325,19 @@ const gemerkt = () => {
   $('hi').hidden = false;
 };
 $('mn').onclick = gemerkt;
-$('mj').onclick = () => {
-  gemerkt();
+const zumCode = () => {
   options();
   const e = $('code').closest('details');
   e.open = true;
   e.scrollIntoView({ block: 'center' });
+};
+$('mj').onclick = () => {
+  gemerkt();
+  zumCode();
+};
+$('neuh').onclick = () => {
+  zumCode();
+  $('in').focus({ preventScroll: true });
 };
 $('alb').onclick = album;
 $('ap').onclick = ev => {
@@ -9785,6 +9807,19 @@ function askUpdate() {
   $('udn').textContent = n || 'Eine neue Version ist bereit. Euer Spielstand bleibt erhalten.';
   $('updlg').hidden = false;
 }
+// ab App 7.3: echter Fortschritt beim Laden, in Prozent und Gesamtgröße in Byte
+window.updateProgress = (p, alles) => {
+  gemeldet = 1;
+  const mb = alles / 1048576,
+    text = `Update wird geladen: ${p} %${mb >= 1 ? ` von ${Math.round(mb)} MB` : ''}`;
+  $('sucht').querySelector('span').textContent = text;
+  $('ups').textContent = text;
+  for (const e of [$('sucht').querySelector('.lb'), $('upb')]) {
+    e.classList.add('echt');
+    e.style.setProperty('--p', p + '%');
+  }
+  $('sucht').hidden = $('upb').hidden = false;
+};
 window.updateState = s => {
   gemeldet = 1;
   $('sucht').hidden = $('upb').hidden = true;
@@ -9798,6 +9833,9 @@ window.updateState = s => {
         offline: 'Gerade nicht erreichbar. Das Spiel läuft trotzdem.',
         app: 'Für das nächste Update braucht ihr einmal eine neue App-Datei.',
       }[s] || '';
+  else if ($('ups').textContent.startsWith('Update wird')) $('ups').textContent = '';
+  for (const e of [$('sucht').querySelector('.lb'), $('upb')]) e.classList.remove('echt');
+  $('sucht').querySelector('span').textContent = 'Ich schaue nach Updates …';
   asked = 0;
   askUpdate();
 };
