@@ -2,6 +2,10 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 7.2.1 (28) – 27. Dezember 2026
+
+- Der Hinweis vor dem Update verrät keine Räume mehr
+
 ## 7.2 (27) – 27. Dezember 2026
 
 - Geheimnisse auf der Startseite: Kühlschrank, Kamin, Schlafzimmerfenster und der Frosch am Teich lassen sich antippen, jeweils mit einer kleinen Geschichte. Mit dem Knochenmeister sind es fünf
