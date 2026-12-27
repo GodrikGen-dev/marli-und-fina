@@ -82,7 +82,18 @@ Sterne sind die einzige Währung und nur erspielbar. Gekauftes bleibt, das Wechs
 | Baumhaus, Steinplatz | Stück vorhanden | 18, 12 je Farbe |
 | Drehstuhl, Pixelteppich | Stück vorhanden | 14, 12 je Farbe |
 
-Alles zusammen kostet 636 Sterne, das sind mindestens 212 Levels.
+### Accessoires
+
+| Am Hals | Sterne | Am Kopf | Sterne |
+| --- | --- | --- | --- |
+| Glöckchen | 10 | Schleife | 10 |
+| Halstuch | 12 | Brille | 14 |
+| Fliege | 12 | Blumenkranz | 16 |
+| Strickschal | 14 | Krone | 20 |
+
+Ein gekauftes Teil gehört beiden Katzen, An- und Ausziehen ist kostenlos. Tragen Marli und Fina an einem besonderen Tag Hütchen oder Hasenohren, pausiert das Kopfteil solange.
+
+Alles zusammen kostet 744 Sterne, das sind mindestens 248 Levels: 636 für Ablageplätze und Farben, 108 für Accessoires.
 
 ## Sammelalbum
 

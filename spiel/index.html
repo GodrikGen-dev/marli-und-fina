@@ -1844,6 +1844,45 @@ h2,
   box-shadow: none;
   cursor: default;
 }
+/* Katzen anziehen */
+.klk {
+  position: absolute;
+  bottom: 2%;
+  left: 3%;
+  height: min(88%, 48vw);
+  max-height: 230px;
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+  transition: transform 0.3s;
+  transform-origin: 50% 100%;
+}
+.klk + .klk {
+  left: auto;
+  right: 1%;
+}
+.klk.still {
+  transform: scale(0.8);
+}
+#cards.kl {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#cards.kl::-webkit-scrollbar {
+  display: none;
+}
+#cards.kl button {
+  flex: 0 0 114px;
+}
+#cards.kl i {
+  width: 76px;
+  height: 56px;
+  margin: 0 auto 6px;
+  background-color: #8fa0c8;
+  background-repeat: no-repeat;
+}
 #game {
   height: 100%;
   display: flex;
@@ -2756,7 +2795,7 @@ h2,
 <details class="fo" id="ftage"><summary>Eure Tage</summary><div><p>Marli und Fina denken gern an eure besonderen Tage.</p><div id="etage"></div><p id="etm" role="status"></p><p class="klein">Die Daten bleiben nur auf diesem Gerät. Nach einem Handywechsel bitte neu eintragen.</p></div></details>
 <details class="fo" id="fcode"><summary>Handy wechseln</summary><div><p>Mit diesem Code geht es auf einem anderen Gerät weiter:</p><b id="code"></b><button id="cp">Code kopieren</button><div id="mv"><input id="in" maxlength="120" autocomplete="off" autocapitalize="characters" placeholder="Code eingeben" aria-label="Spielstand-Code"><button id="ok" class="gold">Laden</button></div><p id="cm" role="status"></p></div></details>
 <details class="fo" id="fres"><summary>Neu anfangen</summary><div><p id="rt"></p><button id="rs1" class="red">Alles löschen …</button><div id="rs2" hidden><button id="rno">Abbrechen</button><button id="ryes" class="red"></button></div></div></details>
-<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.3</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
+<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.5</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
 
 <main id="album" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Sammelalbum</h2><b id="ac"></b></div><div id="ap"></div></main>
 <main id="deko" hidden><div id="dtop"><button id="dback" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Einrichten</h2><b class="sn" id="bal"></b></div><div id="view" tabindex="0" aria-label="Vorschau des Zimmers"><div id="vr"></div></div><div id="drooms"></div><div id="dtabs"></div><div id="cards"></div><button id="buy" class="gold"></button></main>
@@ -3696,6 +3735,21 @@ const WZ = ['s', 't', 'w'],
   ],
   leer = () => Object.fromEntries(Object.keys(DECO).map(k => [k, []])),
   grund = () => Object.fromEntries(Object.keys(DECO).map(k => [k, 0]));
+// Accessoires: einmal gekauft, dürfen beide Katzen sie tragen. Jede trägt höchstens ein Teil am Hals und eins am Kopf.
+// Die Reihenfolge steckt im Spielstand-Code; Platz ist dort für genau diese acht.
+const TEILE = {
+    halstuch: { ort: 'hals', name: 'Halstuch', cost: 12 },
+    schal: { ort: 'hals', name: 'Strickschal', cost: 14 },
+    gloeckchen: { ort: 'hals', name: 'Glöckchen', cost: 10 },
+    fliege: { ort: 'hals', name: 'Fliege', cost: 12 },
+    schleife: { ort: 'kopf', name: 'Schleife', cost: 10 },
+    blumen: { ort: 'kopf', name: 'Blumenkranz', cost: 16 },
+    krone: { ort: 'kopf', name: 'Krone', cost: 20 },
+    brille: { ort: 'kopf', name: 'Brille', cost: 14 },
+  },
+  teileAm = ort => Object.keys(TEILE).filter(t => TEILE[t].ort === ort),
+  nackt = () => ({ own: [], marli: { hals: '', kopf: '' }, fina: { hals: '', kopf: '' } }),
+  klPreis = kl => ((kl || {}).own || []).reduce((a, t) => a + TEILE[t].cost, 0);
 const spentDeco = own => Object.keys(DECO).reduce((a, k) => a + (own[k] || []).length * DECO[k].cost, 0);
 const spent = (own, have = 0, gift = 0) => spentDeco(own) + slotCost(have, gift);
 
@@ -3719,6 +3773,12 @@ function toCode(done, stars, deco) {
 }
 function fromCode(t) {
   t = t.toUpperCase().replace(/[^0-9A-Z]/g, '');
+  if (t.length === 64) {
+    if (![...t].every(c => ABC.includes(c))) return null;
+    const r = fromCode(t.slice(0, 56)),
+      kl = r && readKleid(t.slice(0, 56), t.slice(56, 60), t.slice(60));
+    return kl && spent(r.own, r.slots, r.gift) + klPreis(kl) <= r.stars ? { ...r, kl } : null;
+  }
   if (t.length === 56) {
     if (![...t].every(c => ABC.includes(c))) return null;
     const r = fromCode(t.slice(0, 48)),
@@ -3953,11 +4013,44 @@ function readSpiel(first, t) {
     ? { stuecke: Math.floor(w / 21), alb: Math.floor(w / 3) % 7, mem: w % 3, hs: v % 17 }
     : null;
 }
+// Codeteile für die Accessoires: gekaufte Teile, dann was wer trägt
+const TRAEGT = [
+    ['marli', 'hals'],
+    ['marli', 'kopf'],
+    ['fina', 'hals'],
+    ['fina', 'kopf'],
+  ],
+  mitPruef = (first, v) => '-' + enc4(v * 256 + check(first.replace(/-/g, ''), v)),
+  kleidCode = (first, kl) => {
+    const a = mitPruef(
+        first,
+        Object.keys(TEILE).reduce((v, t, i) => v + (kl.own.includes(t) ? 1 << i : 0), 0),
+      ),
+      b = TRAEGT.reduce((v, [w, ort]) => v * 5 + teileAm(ort).indexOf(kl[w][ort]) + 1, 0);
+    return a + mitPruef(first + a, b);
+  };
+function readKleid(first, t, u) {
+  const zahl = x => [...x].reduce((v, c) => v * 32 + ABC.indexOf(c), 0),
+    a = zahl(t),
+    b = zahl(u);
+  if ((a & 255) !== check(first, a >> 8) || (b & 255) !== check(first + t, b >> 8) || a >> 8 > 255 || b >> 8 >= 625) return null;
+  const kl = nackt();
+  kl.own = Object.keys(TEILE).filter((_, i) => ((a >> 8) >> i) & 1);
+  let v = b >> 8;
+  for (const [w, ort] of [...TRAEGT].reverse()) {
+    const x = v % 5 ? teileAm(ort)[(v % 5) - 1] : '';
+    if (x && !kl.own.includes(x)) return null;
+    kl[w][ort] = x;
+    v = Math.floor(v / 5);
+  }
+  return kl;
+}
 // der ganze Code aus einem Spielstand; spätere Teile gibt es nur, wenn sie gebraucht werden
 function ganzerCode(done, stars, s) {
   const hat = l => l.some(k => (s.own[k] || []).length),
     alb = Object.values(s.alb).some(x => x),
-    neu = hat(DRAUSSEN.flat()),
+    kleid = !!((s.kl || {}).own || []).length,
+    neu = kleid || hat(DRAUSSEN.flat()),
     spiel = neu || !!(s.deco > 90 || s.alb.C || (s.mem || {}).C),
     teich = spiel || geheimBits(s) > 0 || !!(s.alb.T || (s.mem || {}).T),
     hatMem = teich || Object.values(s.mem || {}).some(x => x),
@@ -3973,6 +4066,7 @@ function ganzerCode(done, stars, s) {
   if (teich) c += teichCode(c, s);
   if (spiel) c += spielCode(c, s);
   if (neu) for (const l of DRAUSSEN) c += packe(c, l, s.own, s.look);
+  if (kleid) c += kleidCode(c, s.kl);
   return c;
 }
 
@@ -4254,6 +4348,7 @@ let save = {
     light: false,
     slots: 0,
     gift: 0,
+    kl: nackt(), // Accessoires: gekauft und was Marli und Fina tragen
     own: leer(),
     look: grund(),
     alb: keinAlbum(),
@@ -4304,11 +4399,13 @@ save.alb = { ...keinAlbum(), ...save.alb };
 save.fn = save.fn || {};
 save.mem = save.mem || {};
 save.geh = save.geh || {};
+save.kl = { ...nackt(), ...save.kl };
 save.spg = save.spg || [];
 save.tage = save.tage || {};
 save.tkarte = save.tkarte || {};
 save.seen = save.seen || [];
-const wallet = () => sum() - spent(save.own, save.slots, save.gift),
+const wallet = () => sum() - spent(save.own, save.slots, save.gift) - klPreis(save.kl),
+  teilInSicht = () => Object.keys(TEILE).some(t => !save.kl.own.includes(t) && wallet() >= TEILE[t].cost),
   nextSlot = () => (save.slots < 4 && nextLevel() >= SLOTS[save.slots].from ? SLOTS[save.slots] : null),
   layers = (p, look = save.look) => {
     const d = +p.slice(1);
@@ -4675,6 +4772,7 @@ function home() {
   $('shop').classList.toggle(
     'new',
     !!(q && wallet() >= q.cost) ||
+      teilInSicht() ||
       Object.keys(DECO).some(k => save.own[k].length < 2 && d >= DECO[k].from && wallet() >= DECO[k].cost),
   );
   $('alb').classList.toggle('new', !!save.albneu || !!neueSonder().length);
@@ -5121,6 +5219,11 @@ $('ryes').onclick = () => {
     park: null,
     sp: null,
     mem: {},
+    geh: {},
+    hs: 0,
+    vor: 0,
+    vor2: 0,
+    kl: nackt(),
     spg: [],
   };
   g = null;
@@ -5154,7 +5257,7 @@ $('ok').onclick = () => {
     r.slots = Math.max(2, save.slots);
     r.gift = Math.max(2, save.gift);
   }
-  if (r.done < nextLevel() - 1 || spent(r.own || save.own, r.slots, r.gift) > r.stars) {
+  if (r.done < nextLevel() - 1 || spent(r.own || save.own, r.slots, r.gift) + klPreis(r.kl || save.kl) > r.stars) {
     $('cm').textContent = `Hier seid ihr schon weiter (Level ${nextLevel()}). Nichts geändert.`;
     return;
   }
@@ -5170,6 +5273,7 @@ $('ok').onclick = () => {
     save.own = { ...leer(), ...r.own };
     save.look = { ...grund(), ...r.look };
   }
+  if (r.kl) save.kl = r.kl;
   save.slots = r.slots || 0;
   save.gift = r.gift || 0;
   if (r.alb) for (const q in r.alb) save.alb[q] = Math.max(save.alb[q], r.alb[q]);
@@ -5477,9 +5581,7 @@ const face = (e, who, f) => {
     i = l.indexOf(f);
   if (e.dataset.f === f) return;
   e.dataset.f = f;
-  e.style.backgroundImage = `url(${who}_posen.webp)`;
-  e.style.backgroundSize = l.length * 100 + '% 100%';
-  e.style.backgroundPosition = (i / (l.length - 1)) * 100 + '% 0';
+  fell(e, who, f, `${who}_posen.webp`, l.length, i);
   hut(e, who, f);
 };
 const at = p => {
@@ -5536,7 +5638,7 @@ function drawCats() {
   if (nap) {
     const [x, y, s] = g.cats[0];
     n = mk('nap', 'cat nap');
-    n.style.backgroundImage = `url(${nap}_nap.webp)`;
+    fell(n, nap, 'nap', nap + '_nap.webp');
     put(n, x, y, 146 * s, 146 * s, 2000);
     hut(n, nap, 'nap');
   } else if (n) n.remove();
@@ -5714,6 +5816,7 @@ function hearts(x, y, box) {
 function pet(who, x, y) {
   haken('gestreichelt', who);
   purr();
+  if (save.kl[who].hals === 'gloeckchen') klingel();
   if (g.home) $('hi').textContent = `${NAMES[who]} schnurrt.`;
   hearts(x, y, $('field'));
   act2(
@@ -5845,9 +5948,7 @@ function zeige(e, who, f, x, y, s, um) {
   if (NEUP.includes(f)) {
     if (e.dataset.f !== f) {
       e.dataset.f = f;
-      e.style.backgroundImage = `url(${who}_neu.webp)`;
-      e.style.backgroundSize = NEUP.length * 100 + '% 100%';
-      e.style.backgroundPosition = (NEUP.indexOf(f) / (NEUP.length - 1)) * 100 + '% 0';
+      fell(e, who, f, `${who}_neu.webp`, NEUP.length, NEUP.indexOf(f));
       hut(e, who, f);
     }
   } else face(e, who, f);
@@ -6102,9 +6203,7 @@ const klettern = who =>
         w = 118 * q.s;
       e.dataset.f = 'nap';
       e.style.transform = '';
-      e.style.backgroundImage = `url(${who}_nap.webp)`;
-      e.style.backgroundSize = '100% 100%';
-      e.style.backgroundPosition = '0 0';
+      fell(e, who, 'nap', `${who}_nap.webp`);
       put(e, q.x, q.y - 16 * q.s, w, w, 5);
       hut(e, who, 'nap');
       e.classList.add('atm');
@@ -6165,6 +6264,138 @@ function spielSzene(n) {
   letzteSzene = n;
   return p();
 }
+
+// ---------- spiel/kleidung.js ----------
+// Accessoires: Jedes Teil ist ein durchsichtiger Bogen, der über dem Katzenbild liegt.
+// Zellen im Bogen: 6 × 7, oben Marli, darunter Fina, Reihenfolge wie in KLZELLE, ganz unten links die schlafende Marli
+const KLZELLE = {
+    marli: ['sit', 'left', 'right', 'up', 'happy', 'dip', 'eat', 'cavein', ...NEUP],
+    fina: ['sit', 'left', 'right', 'up', 'happy', 'swat1', 'swat2', 'lie', ...NEUP],
+  },
+  // gleiche Kopfhaltung, gleiches Bild
+  KLGLEICH = { blink: 'sit', caveblink: 'cavein', cavehappy: 'cavein', lieblink: 'lie', liehappy: 'lie', nap: 'lie' };
+const klZelle = (who, f) => {
+  if (who === 'marli' && f === 'nap') return [0, 6];
+  const i = KLZELLE[who].indexOf(KLGLEICH[f] || f);
+  return i < 0 ? null : [i % 6, Math.floor(i / 6) + (who === 'fina' ? 3 : 0)];
+};
+const mitHut = f => {
+  const t = baustein() || {};
+  return !!HUT[f] && !!g && !g.sp && !!(t.huetchen || t.ohren);
+};
+// zeichnet eine Katze samt Accessoires: datei = Bogen der Katze mit n Bildern, i = welches
+function fell(e, who, f, datei, n = 1, i = 0, trag = save.kl[who]) {
+  const z = klZelle(who, f),
+    da = z ? [mitHut(f) ? '' : trag.kopf, trag.hals].filter(t => t) : [];
+  e.style.backgroundImage = [...da.map(t => `url(kleid_${t}.webp)`), `url(${datei})`].join();
+  e.style.backgroundSize = [...da.map(() => '600% 700%'), `${n * 100}% 100%`].join();
+  e.style.backgroundPosition = [
+    ...da.map(() => `${z[0] * 20}% ${(z[1] / 6) * 100}%`),
+    n > 1 ? `${(i / (n - 1)) * 100}% 0` : '0 0',
+  ].join();
+}
+const teileLaden = () => {
+  for (const w of ['marli', 'fina']) for (const t of Object.values(save.kl[w])) if (t) new Image().src = `kleid_${t}.webp`;
+};
+const klingel = () => [2093, 2637, 2349].forEach((f, i) => note(f, i * 0.09, 0.05, 0.35));
+
+// „Katzen“ auf der Seite Einrichten
+let klWer = 'marli',
+  klTeil = '';
+function kleiderschrank() {
+  const zimmer = (
+      at0 in AB ? roomPics(at0, save.deco) : [at0 === 'R' ? 'R' + Math.min(20, save.deco) : 'L' + Math.min(20, save.deco)]
+    )[0],
+    probe = { ...save.kl[klWer] };
+  if (klTeil) probe[TEILE[klTeil].ort] = klTeil;
+  $('vr').style.cssText = 'width:100%';
+  $('vr').innerHTML =
+    `<div style="left:0;width:100%">${[zimmer + '.webp', ...layers(zimmer)].map(x => `<img alt="" data-n="${x}">`).join('')}` +
+    ['marli', 'fina'].map(w => `<b class="klk${w === klWer ? '' : ' still'}" data-w="${w}"></b>`).join('') +
+    '</div>';
+  $('vr')
+    .querySelectorAll('img')
+    .forEach(e => setBild(e, e.dataset.n));
+  $('vr')
+    .querySelectorAll('.klk')
+    .forEach(e => {
+      const w = e.dataset.w,
+        f = w === klWer ? 'sit' : w === 'marli' ? 'right' : 'left';
+      fell(e, w, f, `${w}_posen.webp`, FR[w].length, FR[w].indexOf(f), w === klWer ? probe : save.kl[w]);
+    });
+  $('dtabs').hidden = false;
+  $('dtabs').style.gridTemplateColumns = '1fr 1fr';
+  $('dtabs').innerHTML = ['marli', 'fina']
+    .map(w => `<button data-k="${w}" aria-pressed="${w === klWer}">${NAMES[w]}</button>`)
+    .join('');
+  const reihe = $('cards').className === 'kl' ? $('cards').scrollLeft : 0;
+  $('cards').className = 'kl';
+  $('cards').innerHTML = Object.keys(TEILE)
+    .map(t => {
+      const o = TEILE[t],
+        mein = save.kl.own.includes(t),
+        an = save.kl[klWer][o.ort] === t;
+      return `<button data-teil="${t}" aria-pressed="${t === klTeil || an}"><i style="${teilBild(t, klWer)}"></i>${o.name}<span>${an ? 'Trägt sie' : mein ? 'Gehört euch' : oneStar + o.cost}</span></button>`;
+    })
+    .join('');
+  $('cards').scrollLeft = reihe;
+  const b = $('buy');
+  if (klTeil) {
+    const miss = TEILE[klTeil].cost - wallet();
+    b.disabled = miss > 0;
+    b.innerHTML = miss > 0 ? `Noch ${miss} ${oneStar} sammeln` : `Freischalten für ${TEILE[klTeil].cost} ${oneStar}`;
+  } else {
+    b.disabled = true;
+    b.textContent = save.kl.own.length ? 'Antippen zieht an und aus' : 'Tippt ein Teil zum Anprobieren an';
+  }
+}
+// Ausschnitt aus dem Bogen: das Teil allein, groß genug für die Karte
+function teilBild(t, who) {
+  const [mx, my, breit] = {
+      brille: [0.49, 0.42, 0.5],
+      krone: [0.49, 0.18, 0.42],
+      blumen: [0.49, 0.25, 0.52],
+      schleife: [who === 'fina' ? 0.42 : 0.57, 0.23, 0.36],
+    }[t] || [0.5, 0.62, t === 'schal' ? 0.6 : 0.52],
+    [x, y] = klZelle(who, 'sit'),
+    zelle = 76 / breit;
+  return `background-image:url(kleid_${t}.webp);background-size:${zelle * 6}px ${zelle * 7}px;background-position:${38 - (x + mx) * zelle}px ${28 - (y + my) * zelle}px`;
+}
+function klWechsel(w) {
+  klWer = w;
+  klTeil = '';
+  deko();
+}
+function teilTipp(t) {
+  const o = TEILE[t],
+    kl = save.kl[klWer];
+  if (save.kl.own.includes(t)) {
+    kl[o.ort] = kl[o.ort] === t ? '' : t;
+    klTeil = '';
+    if (kl[o.ort] === 'gloeckchen') klingel();
+    else SFX.done();
+    store();
+  } else {
+    klTeil = klTeil === t ? '' : t;
+    note(520, 0, 0.08, 0.2);
+  }
+  deko();
+}
+function teilKaufen() {
+  if (!klTeil || save.kl.own.includes(klTeil) || wallet() < TEILE[klTeil].cost) return;
+  save.kl.own.push(klTeil);
+  save.kl[klWer][TEILE[klTeil].ort] = klTeil;
+  if (klTeil === 'gloeckchen') klingel();
+  klTeil = '';
+  SFX.win();
+  burst($('view'));
+  store();
+  deko();
+}
+$('view').addEventListener('click', ev => {
+  const b = ev.target.closest('.klk');
+  if (tab === 'x' && b && b.dataset.w !== klWer) klWechsel(b.dataset.w);
+});
 
 // ---------- spiel/spielzimmer.js ----------
 // Jonis Controller hat im Spielzimmer einen festen Platz, sobald er gefunden ist
@@ -7512,8 +7743,7 @@ async function mitternacht() {
       e = S.el('marli'),
       w = 146 * q.s;
     e.dataset.f = 'nap';
-    e.style.backgroundImage = 'url(marli_nap.webp)';
-    e.style.backgroundSize = '100% 100%';
+    fell(e, 'marli', 'nap', 'marli_nap.webp');
     e.classList.add('atm');
     put(e, q.x, q.y - 26 * q.s, w, w, 7);
     hut(e, 'marli', 'nap');
@@ -9484,6 +9714,7 @@ function finish() {
   }
   $('toshop').hidden =
     !$('toshop').dataset.t &&
+    !teilInSicht() &&
     !Object.keys(DECO).some(k => save.own[k].length < 2 && save.deco >= DECO[k].from && wallet() >= DECO[k].cost);
   setTimeout(
     () => {
@@ -9564,6 +9795,7 @@ let tab = 's',
   pick = 0,
   back = home;
 const RAUM = {
+    x: ['Katzen', 0],
     L: ['Wohnzimmer', 0],
     K: ['Küche', 20],
     G: ['Garten', 30],
@@ -9575,9 +9807,9 @@ const RAUM = {
     C: ['Spielzimmer', 91],
     a: ['Ablage', 0],
   },
-  raumOf = k => (k === 'a' ? 'a' : DECO[k].room || 'L'),
+  raumOf = k => ('ax'.includes(k) ? k : DECO[k].room || 'L'),
   inRaum = q => Object.keys(DECO).filter(k => raumOf(k) === q),
-  ersteIn = q => (q === 'a' ? 'a' : inRaum(q).find(k => save.deco >= DECO[k].from) || inRaum(q)[0]);
+  ersteIn = q => ('ax'.includes(q) ? q : inRaum(q).find(k => save.deco >= DECO[k].from) || inRaum(q)[0]);
 const kariert = (a, b, c) =>
   `repeating-linear-gradient(90deg,${a}99 0 14px,transparent 14px 28px),repeating-linear-gradient(0deg,${a}99 0 12px,transparent 12px 24px),${c}`;
 const SW = {
@@ -9660,7 +9892,22 @@ function shop(from) {
   deko();
   $('view').scrollLeft = 0;
 }
+function zimmerTabs(zi) {
+  const zz = Object.keys(RAUM).filter(q => save.deco >= RAUM[q][1]);
+  $('drooms').innerHTML = zz.map(q => `<button data-r="${q}" aria-pressed="${q === zi}">${RAUM[q][0]}</button>`).join('');
+  {
+    const e = $('drooms').querySelector('[aria-pressed=true]');
+    if (e) $('drooms').scrollLeft = e.offsetLeft - ($('drooms').clientWidth - e.offsetWidth) / 2;
+  }
+}
 function deko() {
+  $('bal').innerHTML = oneStar + wallet();
+  zimmerTabs(raumOf(tab));
+  $('buy').disabled = false;
+  if (tab === 'x') {
+    kleiderschrank();
+    return;
+  }
   const zi = raumOf(tab),
     d = Math.min(20, save.deco),
     look = tab === 'a' ? save.look : { ...save.look, [tab]: pick },
@@ -9677,13 +9924,6 @@ function deko() {
   $('vr')
     .querySelectorAll('img')
     .forEach(e => setBild(e, e.dataset.n));
-  $('bal').innerHTML = oneStar + wallet();
-  const zz = Object.keys(RAUM).filter(q => save.deco >= RAUM[q][1]);
-  $('drooms').innerHTML = zz.map(q => `<button data-r="${q}" aria-pressed="${q === zi}">${RAUM[q][0]}</button>`).join('');
-  {
-    const e = $('drooms').querySelector('[aria-pressed=true]');
-    if (e) $('drooms').scrollLeft = e.offsetLeft - ($('drooms').clientWidth - e.offsetWidth) / 2;
-  }
   $('dtabs').hidden = tab === 'a';
   if (tab !== 'a') {
     const ks = inRaum(zi);
@@ -9745,11 +9985,17 @@ $('drooms').onclick = ev => {
 $('dtabs').onclick = ev => {
   const b = ev.target.closest('[data-k]');
   if (!b || b.disabled) return;
+  if (tab === 'x') {
+    klWechsel(b.dataset.k);
+    return;
+  }
   tab = b.dataset.k;
   pick = save.look[tab] || 0;
   deko();
 };
 $('cards').onclick = ev => {
+  const t = ev.target.closest('[data-teil]');
+  if (t) teilTipp(t.dataset.teil);
   const b = ev.target.closest('[data-i]');
   if (b) {
     pick = +b.dataset.i;
@@ -9758,6 +10004,10 @@ $('cards').onclick = ev => {
   }
 };
 $('buy').onclick = () => {
+  if (tab === 'x') {
+    teilKaufen();
+    return;
+  }
   if (tab === 'a') {
     const q = nextSlot();
     if (!q || wallet() < q.cost) return;
@@ -9914,6 +10164,8 @@ window.testing = {
   },
   spielSzene,
   geheimnis,
+  fell,
+  klZelle,
   at,
   get szene() {
     return szene;
@@ -9961,6 +10213,7 @@ sound();
 applySet();
 home();
 setTimeout(() => ['marli', 'fina'].forEach(w => (new Image().src = w + '_neu.webp')), 2500);
+teileLaden();
 // erst wenn auch Bilder ankommen, gilt der Start als gelungen
 if (APPL) {
   store();

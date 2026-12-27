@@ -2,6 +2,14 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 7.5 (30) – 27. Dezember 2026
+
+- Kleiderschrank für Marli und Fina unter „Einrichten“: Halstuch, Strickschal, Glöckchen, Fliege, Schleife, Blumenkranz, Krone und Brille
+- Jede trägt ein Teil am Hals und eins am Kopf, frei kombinierbar. Einmal freigeschaltet, dürfen es beide tragen, jede in ihrer Farbe
+- Alles bleibt an: beim Rennen, Schlafen und in der Höhle. Wer das Glöckchen trägt, klingelt leise beim Streicheln
+- Der Code für den Handywechsel nimmt die Accessoires mit. Alle bisherigen Codes bleiben gültig
+- Optionen: Beim Zurücksetzen werden jetzt auch Geheimnisse, Highscore und Accessoires geleert
+
 ## 7.3 (29) – 27. Dezember 2026
 
 - Auf einem frischen Handy führt ein Knopf auf der Startseite gleich zum Spielstand-Code
