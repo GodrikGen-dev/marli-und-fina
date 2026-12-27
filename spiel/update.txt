@@ -1,10 +1,11 @@
-v 30
+v 31
 min 10
-name 7.5
-note Neu: Marli und Fina haben jetzt einen Kleiderschrank! Unter Einrichten könnt ihr sie mit euren Sternen ausstatten.
+name 7.6
+note Neu: Im Album wartet ein weiteres Sonderlevel, sobald ihr weit genug seid. Und unter Einrichten gibt es einen Kleiderschrank für Marli und Fina!
 f f156cf1e21ab0f7a373f225067527325ed78e0ae10dc95b8685de566b86ce74b 209754 bad.webp
 f 8ad985cb7815a2bbfef3c390c47dffbc6d90e8adb6e85743fecc17c7cd5d467c 230992 balkon.webp
 f 1799e03e087a18b9fc873735806aca513bcec87651be902797739b0eee16c230 23292 basket.webp
+f 3620f39e138bdff9167e18ba7954e4aaa4e277ad004ce3070251b8ec3d34156b 165302 eichhorn.webp
 f 39d05be65a2088d327d723c70a6985e093e10df9f808f86037bb1d0b4531e9ad 211156 feste.webp
 f af2bb32b72c86adbe02c9825d668b7df782e8c924e2ec746dcf243cb497ebbf2 32996 fina_nap.webp
 f 1ef5d4e48daae0b290646e7dddbc37a6442959512a5ae0bfd7b5a20ee955f0ac 167498 fina_neu.webp
@@ -17,7 +18,7 @@ f 070ae6a500a60987f78ad4ae04c43116759dca15d8e6a5d58ac7567b1af0a656 15976 fundx.w
 f 4bf5f27bf9e0c695f8832010d807018251cef24a55f985586e01fd7fa653018f 177962 garten.webp
 f d0b30da816b1e8b1ae04becf892c05e15efaf1ff4e3d2ffc5e4323bb7e35224b 75896 girlanden.webp
 f 7f4b6cfe25bd82affb96a0f2ba8b8d5c104c86748743b2c3380010a331d11269 106258 gratin.webp
-f 45f2cbe372375a8339999960dec161f23503921ee29642b497a2fa0b95f29294 369734 index.html
+f daf404b9400562b34c049cf93944a2a22ed1aa48bb81d3b709c2bebf29b519c2 378650 index.html
 f 28e0b5d6f9d1688d9b874c8ddc826490221f0449545b929aadf38897cc85bf41 13780 karton.webp
 f 7b7d39490457eb5eb9bd2ef5466c20ac3d4980f8b0128f0b04910133e887eb49 178116 kleid_blumen.webp
 f 037ba3999adf6612512e54aafb3d804043741985a56467503431521dd9c4da3b 136676 kleid_brille.webp

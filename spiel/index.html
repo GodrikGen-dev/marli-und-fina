@@ -1638,6 +1638,114 @@ h2,
     opacity: 0.45;
   }
 }
+
+#postseil,
+#postkorb,
+#horn,
+.gabe {
+  position: absolute;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+#postseil {
+  width: 3px;
+  z-index: 5;
+  border-radius: 2px;
+  background: repeating-linear-gradient(160deg, #f3e2bd 0 3px, #c9a873 3px 5px);
+  box-shadow: 1px 1px 2px rgba(50, 30, 10, 0.35);
+  transition: height 0.7s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+#postkorb {
+  width: 64px;
+  height: 64px;
+  z-index: 6;
+  transition: top 0.7s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+#postkorb i {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+}
+.postlang #postseil,
+.postlang #postkorb {
+  transition-duration: 1.2s;
+  transition-timing-function: ease-in-out;
+}
+#horn {
+  left: 197px;
+  top: 128px;
+  width: 66px;
+  height: 66px;
+  z-index: 4;
+}
+#horn.hopp {
+  animation: froschhopp 0.45s;
+}
+.gabe {
+  width: 38px;
+  height: 38px;
+  z-index: 8;
+  transition:
+    left 0.8s ease-out,
+    top 0.8s cubic-bezier(0.4, -0.7, 0.8, 1);
+}
+/* solange das Eichhörnchen arbeitet, sitzt es nicht zugleich als Andenken da */
+.postda .andk {
+  display: none;
+}
+.quiet #postseil,
+.quiet #postkorb,
+.quiet .gabe {
+  transition: none;
+}
+.post .nx {
+  width: 42px;
+  right: -4px;
+}
+.post .nx i {
+  width: 42px;
+  height: 42px;
+  opacity: 1;
+}
+.post .nx i + i {
+  opacity: 0.7;
+}
+.post .wu {
+  position: absolute;
+  left: 76px;
+  top: -10px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff6e6;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+.post .wu > i {
+  position: absolute;
+  inset: 3px;
+}
+.post .wu .pips {
+  left: 50%;
+  bottom: -9px;
+}
+@media (max-height: 720px) {
+  .post .wu {
+    left: 64px;
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 350px) {
+  .post .fo0 {
+    left: -20px;
+  }
+  .post .wu {
+    left: 46px;
+  }
+  .post .nx i + i {
+    display: none;
+  }
+}
 #deko {
   height: 100%;
   display: flex;
@@ -2795,7 +2903,7 @@ h2,
 <details class="fo" id="ftage"><summary>Eure Tage</summary><div><p>Marli und Fina denken gern an eure besonderen Tage.</p><div id="etage"></div><p id="etm" role="status"></p><p class="klein">Die Daten bleiben nur auf diesem Gerät. Nach einem Handywechsel bitte neu eintragen.</p></div></details>
 <details class="fo" id="fcode"><summary>Handy wechseln</summary><div><p>Mit diesem Code geht es auf einem anderen Gerät weiter:</p><b id="code"></b><button id="cp">Code kopieren</button><div id="mv"><input id="in" maxlength="120" autocomplete="off" autocapitalize="characters" placeholder="Code eingeben" aria-label="Spielstand-Code"><button id="ok" class="gold">Laden</button></div><p id="cm" role="status"></p></div></details>
 <details class="fo" id="fres"><summary>Neu anfangen</summary><div><p id="rt"></p><button id="rs1" class="red">Alles löschen …</button><div id="rs2" hidden><button id="rno">Abbrechen</button><button id="ryes" class="red"></button></div></div></details>
-<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.5</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
+<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.6</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
 
 <main id="album" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Sammelalbum</h2><b id="ac"></b></div><div id="ap"></div></main>
 <main id="deko" hidden><div id="dtop"><button id="dback" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Einrichten</h2><b class="sn" id="bal"></b></div><div id="view" tabindex="0" aria-label="Vorschau des Zimmers"><div id="vr"></div></div><div id="drooms"></div><div id="dtabs"></div><div id="cards"></div><button id="buy" class="gold"></button></main>
@@ -3658,7 +3766,12 @@ function act(g, h) {
 const SONDERLEVEL = {};
 const GRATIN = ['kartoffel', 'knoblauch', 'butter', 'sahne', 'muskat'],
   NOAHS = ['n_decke', 'n_napf', 'n_ball', 'n_keks', 'n_seil', 'n_stock'];
-const offenAb = (q, alb) => (!SONDERLEVEL[q] ? 0 : alb[q] >= 6 ? 2 : alb[q] >= 3 ? 1 : 0);
+const offenAb = (q, alb, deco = ENDE) => {
+    const n = alb[seiteVon(q)];
+    return !SONDERLEVEL[q] || deco < (SONDERLEVEL[q].ab || 0) ? 0 : n >= 6 ? 2 : n >= 3 ? 1 : 0;
+  },
+  // Teich und Baumhaus teilen sich eine Albumseite, dort warten also zwei Sonderlevels
+  sonderAuf = seite => Object.keys(SONDERLEVEL).filter(q => seiteVon(q) === seite);
 function makeSonder(q, gold, deco, salz = 0) {
   const s = SONDERLEVEL[q],
     o = s.koerbe[gold ? 1 : 0],
@@ -3674,7 +3787,7 @@ function makeSonder(q, gold, deco, salz = 0) {
     kinds: Math.min(gold ? 13 : 10, o),
     cat: 1,
     box: DOORS(q) ? 1 : 2,
-    ...(s.plan ? s.plan(gold) : {}),
+    ...(s.plan ? s.plan(gold, salz) : {}),
   };
   let best = null,
     off = 99;
@@ -3805,7 +3918,14 @@ function fromCode(t) {
     if (![...t].every(c => ABC.includes(c))) return null;
     const r = fromCode(t.slice(0, 40)),
       q = r && readTeich(t.slice(0, 40), t.slice(40));
-    return q ? { ...r, geh: q[2], alb: { ...r.alb, T: q[0] }, mem: { ...r.mem, ...(q[1] ? { T: q[1] } : {}) } } : null;
+    return q
+      ? {
+          ...r,
+          geh: q[2],
+          alb: { ...r.alb, T: q[0] },
+          mem: { ...r.mem, ...(q[1] ? { T: q[1] } : {}), ...(q[3] ? { H: q[3] } : {}) },
+        }
+      : null;
   }
   if (t.length === 40) {
     if (![...t].every(c => ABC.includes(c))) return null;
@@ -3984,19 +4104,21 @@ function readMem(first, t) {
 // Geheimnisse der Startseite, Reihenfolge im Code; neue nur hinten anfügen
 const GEHEIMR = 'KRSTC',
   geheimBits = s => [...GEHEIMR].reduce((v, q, i) => v + ((s.geh || {})[q] ? 1 << i : 0), 0);
-// Codeteil für Fundstücke und Andenken aus dem großen Garten, dazu die entdeckten Geheimnisse
+// Codeteil für Fundstücke und Andenken aus dem großen Garten, dazu die entdeckten Geheimnisse. Ganz oben steht das Andenken
+// im Baumhaus, damit ist dieser Teil voll: Ein sechstes Geheimnis braucht einen neuen Platz
 const teichCode = (first, s) => {
-  const v = geheimBits(s) * 21 + s.alb.T * 3 + (s.mem.T || 0);
+  const v = (((s.mem.H || 0) << GEHEIMR.length) + geheimBits(s)) * 21 + s.alb.T * 3 + (s.mem.T || 0);
   return '-' + enc4(v * 256 + check(first.replace(/-/g, ''), v));
 };
 function readTeich(first, t) {
   const a = [...t].reduce((v, c) => v * 32 + ABC.indexOf(c), 0),
     v = a >> 8;
-  return (a & 255) === check(first, v) && v < 21 << GEHEIMR.length
+  return (a & 255) === check(first, v) && v < (3 * 21) << GEHEIMR.length
     ? [
         Math.floor((v % 21) / 3),
         v % 3,
         Object.fromEntries([...GEHEIMR].filter((_, i) => (Math.floor(v / 21) >> i) & 1).map(q => [q, 1])),
+        Math.floor(v / 21) >> GEHEIMR.length,
       ]
     : null;
 }
@@ -4052,7 +4174,7 @@ function ganzerCode(done, stars, s) {
     kleid = !!((s.kl || {}).own || []).length,
     neu = kleid || hat(DRAUSSEN.flat()),
     spiel = neu || !!(s.deco > 90 || s.alb.C || (s.mem || {}).C),
-    teich = spiel || geheimBits(s) > 0 || !!(s.alb.T || (s.mem || {}).T),
+    teich = spiel || geheimBits(s) > 0 || !!(s.alb.T || (s.mem || {}).T || (s.mem || {}).H),
     hatMem = teich || Object.values(s.mem || {}).some(x => x),
     oben = hatMem || hat(OBEN.flat());
   let c = toCode(done, stars, Math.min(30, s.deco));
@@ -4510,13 +4632,15 @@ function setBild(img, n) {
   });
 }
 const sonderBild = i =>
-  i > 41
-    ? `background-image:url(spiele.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 7) * 100}%`
-    : i > 29
-      ? `background-image:url(teich.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 5) * 100}%`
-      : i > 17
-        ? `background-image:url(sonder2.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 3) * 100}%`
-        : `background-image:url(sonder.webp);background-size:600% 300%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6) * 50}%`;
+  i > 53
+    ? `background-image:url(eichhorn.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 9) * 100}%`
+    : i > 41
+      ? `background-image:url(spiele.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 7) * 100}%`
+      : i > 29
+        ? `background-image:url(teich.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 5) * 100}%`
+        : i > 17
+          ? `background-image:url(sonder2.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 3) * 100}%`
+          : `background-image:url(sonder.webp);background-size:600% 300%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6) * 50}%`;
 const ATLAS = [
   [GRATIN, 'gratin'],
   [BALKON, 'balkon'],
@@ -4951,6 +5075,9 @@ function greet(first) {
         'Fina wohnt jetzt oben. Post bitte an die Eiche.',
         'Marli bewacht das Gemüsebeet. Falls dort Thunfisch wächst.',
         'Die Schaukel ist für beide da. Also für Schnodder.',
+        ...(save.mem.H
+          ? ['Das Eichhörnchen zählt seine Nüsse. Fina zählt mit.', 'Post vom Eichhörnchen: eine Nuss, unfrankiert.']
+          : []),
       ],
       C: [
         'Fina drückt alle Knöpfe gleichzeitig. Es funktioniert.',
@@ -8276,7 +8403,8 @@ function sonderEnde() {
   const s = SONDERLEVEL[q];
   $('wt').textContent = s.titel;
   $('wp').textContent =
-    s.texte[gold ? 1 : 0] + (!gold && save.mem[q] < 2 && save.alb[q] >= 6 ? ' Im Album wartet noch die goldene Variante.' : '');
+    s.texte[gold ? 1 : 0] +
+    (!gold && save.mem[q] < 2 && offenAb(q, save.alb) > 1 ? ' Im Album wartet noch die goldene Variante.' : '');
   $('wa').innerHTML = `<i style="${sonderBild(s.andenken.bild[gold ? 1 : 0])}"></i>`;
   if (s.andenken.dampft) dampf($('wa'));
   $('wa').hidden = false;
@@ -9231,6 +9359,141 @@ SONDERLEVEL.T = {
   },
 };
 
+// ---------- sonder/H-eichhoernchen.js ----------
+// Baumhaus: Der erste Korb hängt am Seil. Ein Eichhörnchen wünscht sich der Reihe nach einzelne Dinge (g.rez) und zieht ihn mit jedem höher.
+// Die gewünschten Sorten kommen sonst nirgends vor. g.pakete = wie viele Dinge es insgesamt werden
+const POSTWUNSCH = (gold, salz) => {
+  const sorten = mix(POOL.H, rng(salz * 53 + (gold ? 7 : 3)));
+  return sorten.slice(0, gold ? 7 : 8).map(t => ({ t, m: gold ? 2 : 1 }));
+};
+// Feldpunkte im Raumbild: Kante der Plattform, tiefste und höchste Lage des Korbs
+const POSTSEIL = { x: 250, oben: 181, tief: 240, hoch: 190 };
+const postRest = g => (g.baskets[0] ? need(g.baskets[0]) - g.baskets[0].c : 0) + g.rez.reduce((a, q) => a + need(q), 0);
+let postHoehe = 0; // zuletzt gezeichneter Anteil, damit nur neue Züge gefeiert werden
+function postKorb(anteil, voll) {
+  const y = POSTSEIL.tief - (POSTSEIL.tief - POSTSEIL.hoch) * anteil,
+    s = mk('postseil', ''),
+    k = mk('postkorb', '');
+  s.style.cssText = `left:${POSTSEIL.x - 1}px;top:${POSTSEIL.oben}px;height:${y - POSTSEIL.oben + 3}px`;
+  k.style.cssText = `left:${POSTSEIL.x - 32}px;top:${y - 6}px;${sonderBild(voll ? 57 : 56)}`;
+  const drin = voll || g.fertig ? [] : g.items.filter(i => i.at === 'gone' && g.postSorten.includes(i.t)).slice(-3);
+  k.innerHTML = drin.map((i, n) => `<i style="${pic(i.t)};left:${15 + n * 10}px;top:${14 + (n % 2) * 5}px"></i>`).join('');
+}
+function postHorn(froh) {
+  const e = mk('horn', '');
+  e.style.cssText = sonderBild(froh ? 55 : 54);
+  if (froh && !calm) {
+    e.classList.remove('hopp');
+    void e.offsetWidth;
+    e.classList.add('hopp');
+  }
+}
+const kurbeln = k => [0, 1, 2].forEach(i => note(330 * Math.pow(2, (k + i * 2) / 12), i * 0.09, 0.06, 0.1));
+function postAufkleber(b, s, pop) {
+  const dann = s.rez.slice(0, 2);
+  return `<div class="bk rf post ${pop === 0 ? 'pop' : ''}" role="img" aria-label="${b ? `Das Eichhörnchen wünscht sich ${NAME[b.t]}, ${b.c} von ${need(b)}` : 'Alle Wünsche erfüllt'}"><div class="fo0" style="${sonderBild(58)}"></div>${b ? `<div class="wu"><i style="${pic(b.t)}"></i>${need(b) > 1 ? `<div class="pips">${Array.from({ length: need(b) }, (_, j) => `<i class="${j < b.c ? 'on' : ''}"></i>`).join('')}</div>` : ''}</div>` : ''}${dann.length ? `<div class="nx">dann${dann.map(t => `<i style="${pic(t)}"></i>`).join('')}</div>` : ''}</div>`;
+}
+SONDERLEVEL.H = {
+  name: 'Eichhörnchen-Post',
+  raum: 'das Baumhaus',
+  ab: 82, // erst wenn das Baumhaus steht
+  koerbe: [8, 10], // normal, golden, dazu die Wünsche des Eichhörnchens
+  andenken: { namen: ['Eichhörnchen mit Nuss', 'Eichhörnchen mit goldener Nuss'], bild: [61, 62], ort: [11.3, 2.85, -3.75, 62] },
+  los: 'Das Eichhörnchen packt ein Paket! Gib ihm, was es sich wünscht.',
+  titel: 'Post ist da!',
+  texte: [
+    'Ein Nusskeks für Marli, eine Rasseleichel für Fina. Das Eichhörnchen bleibt gleich im Baumhaus wohnen.',
+    'Alles doppelt geliefert, alles heil geblieben. Zum Dank gibt es Kekse, eine Krone und eine goldene Nuss.',
+  ],
+  plan(gold, salz) {
+    const rez = POSTWUNSCH(gold, salz);
+    return { rez, ohne: rez.map(q => q.t) };
+  },
+  nachBau(g) {
+    g.postSorten = [g.baskets[0], ...g.rez].map(q => q.t);
+    g.pakete = postRest(g);
+    // was am Beet steht, rückt zur Seite, damit der Korb am Seil zu sehen ist
+    for (const i of g.items) if (i.f && Math.abs(i.x - POSTSEIL.x) < 45 && i.y > POSTSEIL.oben) i.x = 322;
+  },
+  aufbau() {
+    $('field').classList.add('postda');
+    postHoehe = 1 - postRest(g) / g.pakete;
+    postKorb(postHoehe);
+    postHorn(0);
+  },
+  ersterKorb: postAufkleber,
+  korbVoll(b) {
+    say(
+      b
+        ? `${zufall(['Danke!', 'Genau das!', 'Wie aufmerksam!', 'Hau ruck!'])} Als Nächstes: ${NAME[b.t]}.`
+        : 'Alle Wünsche erfüllt! Oben wird schon fleißig gepackt …',
+      3000,
+    );
+  },
+  nachZug() {
+    const neu = 1 - postRest(g) / g.pakete;
+    if (neu <= postHoehe) return;
+    postHoehe = neu;
+    dannWenn(() => {
+      postKorb(postHoehe);
+      kurbeln(Math.round(postHoehe * 12));
+      postHorn(1);
+      const jetzt = postHoehe;
+      setTimeout(() => {
+        if (g && g.sp === 'H' && !g.fertig && postHoehe === jetzt) postHorn(0);
+      }, 1100);
+    });
+  },
+  ende(warte, fest) {
+    say('Alles aufgeräumt! Da kommt noch etwas zurück …', 2400);
+    postKorb(1);
+    postHorn(1);
+    warte(1300, () => {
+      postKorb(1, 1);
+      kurbeln(12);
+    });
+    warte(1900, () => {
+      $('field').classList.add('postlang');
+      postKorb(-1.2, 1);
+      kurbeln(5);
+    });
+    // zwei Mitbringsel hüpfen aus dem Korb zu den beiden Katzen
+    warte(3300, () => {
+      pets.marli.mode = 'eat';
+      pets.fina.mode = 'sit';
+      for (const w of ['marli', 'fina']) {
+        pets[w].job++;
+        pets[w].until = Date.now() + 9000;
+      }
+      drawCats();
+      postKorb(-1.2);
+      ['marli', 'fina'].forEach((wer, i) => {
+        const e = mk('gabe' + i, 'gabe'),
+          k = petEl(wer),
+          r = $('field').getBoundingClientRect(),
+          q = k.getBoundingClientRect(),
+          x = (q.left + q.width / 2 - r.left) / scale + (i ? -22 : 62),
+          y = (q.bottom - r.top) / scale - 10;
+        e.style.cssText = `${sonderBild(59 + i)};left:${POSTSEIL.x - 19}px;top:${POSTSEIL.tief + 70}px`;
+        void e.offsetWidth;
+        e.style.left = x - 19 + 'px';
+        e.style.top = y - 19 + 'px';
+      });
+      note(784, 0, 0.12, 0.25);
+      note(1047, 0.12, 0.12, 0.4);
+    });
+    warte(4300, () => {
+      for (const w of ['marli', 'fina']) act2(w, [['happy', 2600]], 'hop');
+      purr();
+      andenken(1);
+      $('horn').remove(); // ab jetzt sitzt es als Andenken da
+      $('field').classList.remove('postda');
+      fest();
+    });
+    return 6600;
+  },
+};
+
 // ---------- sonder/C-highscore.js ----------
 // Spielzimmer: Der Automat wünscht sich einen Korb. Wird genau der als nächster voll, hüpft die Pixelkatze eine Stufe höher.
 // Golden heißt es manchmal andersherum: diesen Korb bitte noch nicht. Ein verpasster Wunsch kostet nichts.
@@ -9460,11 +9723,16 @@ function karte(t, neu) {
   $('fh').textContent = q === 'X' ? 'Geheimes Extra-Fundstück!' : neu ? 'Fundstück entdeckt!' : ROOM[q];
   $('fn').textContent = FT[t][0];
   $('ft').textContent = FT[t][1] + (!neu && HINWEIS[t] && save.alb[q] === FUND[q].length && geheimDa(q) ? ' ' + HINWEIS[t] : '');
-  const frei = neu && SONDERLEVEL[q] && [3, 6].includes(save.alb[q]);
+  const frei =
+    neu &&
+    [3, 6].includes(save.alb[q]) &&
+    sonderAuf(q).filter(s => VIEWS().includes(s) && offenAb(s, save.alb, save.deco)).length;
   $('fl').textContent = frei
     ? save.alb[q] === 3
-      ? 'Sonderlevel freigeschaltet! Es wartet im Album.'
-      : 'Seite komplett! Im Album wartet ein goldenes Sonderlevel.'
+      ? frei > 1
+        ? 'Zwei Sonderlevels freigeschaltet! Sie warten im Album.'
+        : 'Sonderlevel freigeschaltet! Es wartet im Album.'
+      : `Seite komplett! Im Album ${frei > 1 ? 'warten zwei goldene Sonderlevels' : 'wartet ein goldenes Sonderlevel'}.`
     : voll
       ? anzahl() === FUNDE.length
         ? 'Das ganze Album ist voll. Was für eine Sammlung!'
@@ -9508,14 +9776,15 @@ $('fcard').onclick = ev => {
 const spFrei = () =>
     VIEWS()
       .filter(q => SONDERLEVEL[q])
-      .flatMap(q => [1, 2].slice(0, offenAb(q, save.alb)).map(k => q + k)),
+      .flatMap(q => [1, 2].slice(0, offenAb(q, save.alb, save.deco)).map(k => q + k)),
   neueSonder = () => spFrei().filter(k => !save.spg.includes(k) && !((save.mem[k[0]] || 0) >= +k[1]));
 function spKarte(q, neu) {
   const s = SONDERLEVEL[q];
   if (!s) return '';
-  const k = offenAb(q, save.alb),
+  const k = offenAb(q, save.alb, save.deco),
     m = save.mem[q] || 0,
     da = save.sp && save.sp.sp === q ? 1 + save.sp.gold : 0;
+  if (!k && q !== seiteVon(q)) return '';
   if (!k)
     return `<p class="spz">Mit ${3 - save.alb[q] === 1 ? 'einem weiteren Fundstück' : 3 - save.alb[q] + ' weiteren Fundstücken'} öffnet sich ein Sonderlevel.</p>`;
   const kn = i =>
@@ -9538,7 +9807,12 @@ function album() {
           off = !v.includes(q);
         if (off)
           return `<section class="zu"><h3>Noch unentdeckt</h3><p>Diese Seite gehört zu einem Raum, der noch auf euch wartet.</p></section>`;
-        return `<section class="${n === 6 ? 'voll' : ''}"><h3>${ROOM[q]}<span>${n === 6 ? 'Komplett!' : n + ' von 6'}</span></h3><div>${FUND[q].map((t, i) => (i < n ? `<button data-t="f_${t}"><i style="${pic('f_' + t)}"></i>${FT['f_' + t][0]}</button>` : `<div class="leer"><i style="${pic('f_' + t)}"></i>Noch versteckt</div>`)).join('')}</div>${n < 6 && suchbar(q) ? `<button class="such" data-q="${q}">${GLITZER}In alten Levels suchen</button>` : ''}${spKarte(q, spN)}</section>`;
+        return `<section class="${n === 6 ? 'voll' : ''}"><h3>${ROOM[q]}<span>${n === 6 ? 'Komplett!' : n + ' von 6'}</span></h3><div>${FUND[q].map((t, i) => (i < n ? `<button data-t="f_${t}"><i style="${pic('f_' + t)}"></i>${FT['f_' + t][0]}</button>` : `<div class="leer"><i style="${pic('f_' + t)}"></i>Noch versteckt</div>`)).join('')}</div>${n < 6 && suchbar(q) ? `<button class="such" data-q="${q}">${GLITZER}In alten Levels suchen</button>` : ''}${sonderAuf(
+          q,
+        )
+          .filter(s => v.includes(s))
+          .map(s => spKarte(s, spN))
+          .join('')}</section>`;
       })
       .join('') +
     (save.alb.X

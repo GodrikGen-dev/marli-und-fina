@@ -116,6 +116,7 @@ Alles zusammen kostet 744 Sterne, das sind mindestens 248 Levels: 636 für Ablag
 | Schlafzimmer | Pssst! | Dunkel bis auf ein Licht am Finger. Aufheben geht nur im Licht | Mond / Mond mit Schlafkatze |
 | Badezimmer | Schaumbad | Schaum in einem Raster aus 24 × 36 Feldern verdeckt den Haufen und lässt sich wegwischen (`wischen`). Golden wächst er alle 6 Züge nach | Schaumkatze / mit Krone |
 | Teich | Froschkonzert | Auf 3 oder 5 Dingen sitzt ein Frosch. Antippen, und er quakt seinen Ton und hüpft weiter. Am Ende spielen alle zusammen | Frosch-Dirigent |
+| Baumhaus | Eichhörnchen-Post | Der erste Korb hängt am Seil und nimmt nur, was sich das Eichhörnchen gerade wünscht: 8 einzelne Dinge, golden 7 Paare (`rez`). Die nächsten zwei Wünsche sind zu sehen. Gibt es erst mit dem Baumhaus, freigeschaltet über die Teich-Seite | Eichhörnchen mit Nuss / mit goldener Nuss |
 | Spielzimmer | Highscore | Der Automat hebt einen Korb hervor (`wunsch`). Wird genau der als nächster voll, gibt es 100 Punkte und die Pixelkatze hüpft eine Stufe höher. Golden heißt es bei jedem dritten Wunsch „Noch nicht“, dann soll zuerst ein anderer voll werden. Verpasste Wünsche kosten nichts | Pokal / golden mit Pixelkrone |
 
 - 3 Fundstücke eines Raums öffnen die normale Variante, 6 die goldene (`offenAb`).

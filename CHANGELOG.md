@@ -2,6 +2,13 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 7.6 (31) – 27. Dezember 2026
+
+- Neues Sonderlevel „Eichhörnchen-Post“ im Baumhaus: Ein Eichhörnchen wünscht sich ein Ding nach dem anderen und zieht damit seinen Korb am Seil hoch. Zum Dank schickt es Marli und Fina etwas herunter
+- Andenken: Eichhörnchen mit Nuss, golden mit goldener Nuss
+- Die Fundstücke der Teich-Seite schalten jetzt beide Sonderlevels im großen Garten frei
+- Der Code für den Handywechsel nimmt das neue Andenken mit. Alle bisherigen Codes bleiben gültig
+
 ## 7.5 (30) – 27. Dezember 2026
 
 - Kleiderschrank für Marli und Fina unter „Einrichten“: Halstuch, Strickschal, Glöckchen, Fliege, Schleife, Blumenkranz, Krone und Brille
