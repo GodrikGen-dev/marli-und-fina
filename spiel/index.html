@@ -1396,12 +1396,14 @@ h2,
 .quiet #and .fahne {
   animation: none;
 }
-#and {
+#and,
+#koff {
   position: absolute;
   pointer-events: none;
   z-index: 3;
 }
-#and.neu {
+#and.neu,
+#koff.neu {
   animation: da 0.7s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 .nd {
@@ -1745,6 +1747,99 @@ h2,
   .post .nx i + i {
     display: none;
   }
+}
+
+/* Urlaubsreise */
+.bk.kof {
+  background: none;
+}
+.bk.kof::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 114px;
+  height: 114px;
+  translate: -50% -46%;
+  background: url(koffer.webp) 0 0/600% 200%;
+}
+.bk.k1::before {
+  background-position: 20% 0;
+}
+.bk.k2::before {
+  background-position: 40% 0;
+}
+.bk.kof .th {
+  top: 9px;
+  width: 66px;
+  height: 66px;
+  margin-left: -36px;
+}
+.bk.kof .pips {
+  bottom: 0;
+}
+#kofm {
+  position: absolute;
+  z-index: 3;
+  width: 86px;
+  height: 86px;
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+.bx.sand {
+  background: url(koffer.webp) 0 100%/600% 200%;
+}
+.kofg {
+  position: absolute;
+  left: 95px;
+  top: 215px;
+  width: 170px;
+  height: 170px;
+  z-index: 3000;
+  pointer-events: none;
+  animation: kofg 0.7s cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+@keyframes kofg {
+  from {
+    translate: 0 -260px;
+    opacity: 0;
+  }
+}
+.klebt {
+  position: absolute;
+  left: 118px;
+  top: 262px;
+  width: 62px;
+  height: 62px;
+  z-index: 3001;
+  pointer-events: none;
+  animation: klebt 0.6s ease-in;
+}
+.klebt.Y {
+  left: 158px;
+  top: 292px;
+}
+.klebt.A {
+  left: 160px;
+  top: 254px;
+}
+@keyframes klebt {
+  from {
+    scale: 3.4;
+    rotate: -25deg;
+    opacity: 0;
+  }
+}
+#abendsonne {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(rgba(255, 120, 90, 0.5), rgba(255, 170, 90, 0.32) 45%, rgba(120, 60, 120, 0.3));
+  animation: ap 1.6s;
 }
 #deko {
   height: 100%;
@@ -3036,7 +3131,7 @@ h2,
 <details class="fo" id="ftage"><summary>Eure Tage</summary><div><p>Marli und Fina denken gern an eure besonderen Tage.</p><div id="etage"></div><p id="etm" role="status"></p><p class="klein">Die Daten bleiben nur auf diesem Gerät. Nach einem Handywechsel bitte neu eintragen.</p></div></details>
 <details class="fo" id="fcode"><summary>Handy wechseln</summary><div><p>Mit diesem Code geht es auf einem anderen Gerät weiter:</p><b id="code"></b><button id="cp">Code kopieren</button><div id="mv"><input id="in" maxlength="120" autocomplete="off" autocapitalize="characters" placeholder="Code eingeben" aria-label="Spielstand-Code"><button id="ok" class="gold">Laden</button></div><p id="cm" role="status"></p></div></details>
 <details class="fo" id="fres"><summary>Neu anfangen</summary><div><p id="rt"></p><button id="rs1" class="red">Alles löschen …</button><div id="rs2" hidden><button id="rno">Abbrechen</button><button id="ryes" class="red"></button></div></div></details>
-<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.7</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
+<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.8</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
 
 <main id="album" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Sammelalbum</h2><b id="ac"></b></div><div id="ap"></div></main>
 <main id="deko" hidden><div id="dtop"><button id="dback" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Einrichten</h2><b class="sn" id="bal"></b></div><div id="view" tabindex="0" aria-label="Vorschau des Zimmers"><div id="vr"></div></div><div id="drooms"></div><div id="dtabs"></div><div id="cards"></div><button id="buy" class="gold"></button></main>
@@ -3087,7 +3182,53 @@ const KITCHEN = ['topf', 'teekanne', 'kaese', 'moehre', 'banane', 'brot', 'milch
     'zaubertrank',
     'vrbrille',
   ],
+  URLAUB = [
+    'tauchbrille',
+    'schwimmring',
+    'sandform',
+    'strandtasche',
+    'sonnenbrille',
+    'wollmuetze',
+    'wanderschuh',
+    'rucksack',
+    'thermoskanne',
+    'schlitten',
+  ],
   POOL = {
+    // Eimer, Schaufel und Limo gehören am Strand zum Bild, Tassen und Holz in der Hütte
+    Y: [...URLAUB.slice(0, 5), 'eis', 'melone', 'hut', 'flipflop', 'creme', 'ball', 'segelboot', 'kescher', 'windrad', 'drachen'],
+    A: [
+      ...URLAUB.slice(5),
+      'laterne',
+      'strick',
+      'plaid',
+      'brot',
+      'kaese',
+      'waermflasche',
+      'brettspiel',
+      'wolle',
+      'buch',
+      'kerze',
+    ],
+    // was in die Koffer kommt
+    P: [
+      'sonnenbrille',
+      'tauchbrille',
+      'strandtasche',
+      'wollmuetze',
+      'wanderschuh',
+      'thermoskanne',
+      'kamera',
+      'hut',
+      'flipflop',
+      'creme',
+      'buch',
+      'socke',
+      'pyjama',
+      'buerste',
+      'zahnputz',
+      'teddy',
+    ],
     C: [...SPIEL, 'kopfhoerer', 'brettspiel', 'limo', 'keks', 'kissen', 'maus'],
     T: [...TEICH, 'giesskanne', 'schnecke', 'ball', 'laterne', 'ente', 'maus'],
     // kein Kürbis: Im Beet liegen schon welche, die nur Schmuck sind
@@ -3168,7 +3309,8 @@ const mix = (list, r) => {
 };
 function pickKinds(p, r) {
   // frisch dazugekommene Dinge sind sicher dabei, sonst eine bunte Mischung aus Alt und Neu
-  if (p.side in POOL) return mix(p.ohne ? POOL[p.side].filter(t => !p.ohne.includes(t)) : POOL[p.side], r).slice(0, p.kinds);
+  const topf = POOL[p.pool || p.side];
+  if (topf) return mix(p.ohne ? topf.filter(t => !p.ohne.includes(t)) : topf, r).slice(0, p.kinds);
   const got = FRESH.filter(([n, , w]) => n <= p.n && (w === 'B' || p.side === 'W' || w === p.side)),
     hot = got.filter(([n]) => n > p.n - 2).map(q => q[1]);
   const neu = mix(
@@ -3191,6 +3333,8 @@ const PAAR = { W: ['L', 'R'], Z: ['T', 'H'] },
   haelften = side => PAAR[side] || [side],
   // Raummitte im gemeinsamen Koordinatensystem
   MITTE = { L: -5.05, R: 5, H: 10.17 };
+// Urlaubsorte gibt es nur in Sonderlevels, sie lassen sich nicht einrichten
+const ORTE = { Y: 'Strand', A: 'Berghütte' };
 const NP = {
   B: ['bteppich', 'blumen', 'schirm', 'zitrone', 'rattan', 'bistro', 'lampions', 'tomaten', 'windspiel', 'leiter'],
   S: ['steppich', 'bettzeug', 'nachttisch', 'svorhang', 'sterne', 'spiegel', 'bord', 'himmel', 'mobile', 'sitzsack'],
@@ -3213,7 +3357,7 @@ const NP = {
 const KP = ['herd', 'kuehl', 'laeufer', 'regal', 'vorhang', 'hocker', 'lampe', 'kraeuter', 'bild', 'fruehstueck'];
 const GP = ['decke', 'baum', 'sonnenblumen', 'bank', 'weg', 'lichter', 'vogelhaus', 'beet', 'laternen', 'feuer'],
   DOORS = side => side in DRAWER;
-const OFF = g => (g.side === 'R' ? 360 : g.side === 'H' ? 540 : g.side in AB || g.side === 'Z' ? 180 : 0),
+const OFF = g => (g.side === 'R' ? 360 : g.side === 'H' ? 540 : g.side in AB || g.side === 'Z' || g.side in ORTE ? 180 : 0),
   SPAN = side => ({ L: [-9.1, -1], R: [1, 9.1], W: [-9.1, 9.1], H: [6.1, 14.2], Z: [-4.05, 14.2] })[side] || [-4.05, 4.05];
 const LEFT = ['teppich', 'sofa', 'lampe', 'baum', 'regal', 'vorhang', 'kette', 'pflanze', 'kissen', 'kram'];
 const RIGHT = ['kamin', 'teppich2', 'sessel', 'hocker', 'spiele', 'korb', 'bilder', 'tisch', 'kette2', 'sims'];
@@ -3240,6 +3384,17 @@ function proj(x, y, z) {
 }
 // Plätze auf Möbeln: [Raumpunkt der Standfläche, nötiges Möbelstück]
 const SPOTS = {
+  Y: [
+    [1.55, 0.72, -1.45, 'base'],
+    [0.45, 0, -1.95, 'base'],
+    [-0.15, 0.66, -2.95, 'base'],
+    [4.35, 0, -0.35, 'base'],
+  ],
+  A: [
+    [-0.95, 0, -3.05, 'base'],
+    [1.75, 0, -3.0, 'base'],
+    [4.3, 0, -2.0, 'base'],
+  ],
   C: [
     [-1.25, 1.87, -4.7, 'base'],
     [1.2, 0, -2.85, 'base'],
@@ -3324,6 +3479,8 @@ DRAWER.S = [DRAWER.K[0], { ...proj(2.9, 0.5, -2.6), slots: [-0.92, 0, 0.92].map(
 DRAWER.D = [DRAWER.K[0], { ...proj(1.2, 0.7, -4.1), slots: [-0.6, 0, 0.6].map(d => proj(1.2 + d, 1.45, -4.6)) }];
 // Schublade im Konsolenschrank und Schatzkiste
 DRAWER.C = DRAWER.D;
+// Bauerntruhe in der Berghütte
+DRAWER.A = [{ ...proj(0.35, 0.72, -3.95), slots: [-0.74, 0, 0.74].map(d => proj(0.35 + d, 1.5, -4.5)) }];
 // halbe Breite und Höhe der Tippfläche
 const TREFF = {
   K: [
@@ -3348,7 +3505,11 @@ const TREFF = {
   ],
 };
 TREFF.C = TREFF.D;
+TREFF.A = [[50, 27]];
 const HOME = {
+  // im Urlaub ohne Höhle, der Napf fährt mit
+  Y: { ohneHoehle: 1, cave: [-3.8, 0, -1.75], eat: [-3.8, 0, -1.75], bowl: [-4.35, 0, -0.75], fina: () => [3.42, 0.72, -1.35] },
+  A: { ohneHoehle: 1, cave: [-2.95, 0, -2.35], eat: [-2.95, 0, -2.35], bowl: [-2.45, 0, -1.65], fina: () => [-1.83, 1.22, -4.5] },
   C: {
     cave: [-4.45, 0, -2.3],
     eat: [-3.65, 0, -1.9],
@@ -3622,7 +3783,7 @@ function build(p, seed) {
   const floor = items.filter(i => !i.f),
     boxes = [];
   if (DOORS(p.side))
-    for (const d of p.n % 2 ? [0, 1] : [p.n % 4 ? 1 : 0]) {
+    for (const d of (p.n % 2 ? [0, 1] : [p.n % 4 ? 1 : 0]).filter(d => DRAWER[p.side][d])) {
       const c = mix(
         floor.filter(i => i.at === 'room'),
         r,
@@ -3905,13 +4066,17 @@ const offenAb = (q, alb, deco = ENDE) => {
   },
   // Teich und Baumhaus teilen sich eine Albumseite, dort warten also zwei Sonderlevels
   sonderAuf = seite => Object.keys(SONDERLEVEL).filter(q => seiteVon(q) === seite);
+// Die Urlaubsreise: drei Sonderlevels nacheinander, ab dem fertigen Schlafzimmer. Jedes bringt einen Aufkleber auf den Koffer
+const REISE = 'PYA',
+  reiseZahl = mem => [...REISE].filter(q => (mem || {})[q]).length,
+  reiseOffen = (mem, deco) => (deco < 60 ? '' : [...REISE].filter((q, i) => !i || mem[REISE[i - 1]]).join(''));
 function makeSonder(q, gold, deco, salz = 0) {
   const s = SONDERLEVEL[q],
     o = s.koerbe[gold ? 1 : 0],
     hi = gold ? 4 : 3;
   const p = {
     n: 901,
-    side: q,
+    side: s.ort || q,
     deco,
     orders: o,
     four: Math.round(o / 4),
@@ -4023,7 +4188,9 @@ function fromCode(t) {
     if (![...t].every(c => ABC.includes(c))) return null;
     const r = fromCode(t.slice(0, 56)),
       kl = r && readKleid(t.slice(0, 56), t.slice(56, 60), t.slice(60));
-    return kl && spent(r.own, r.slots, r.gift) + klPreis(kl) <= r.stars ? { ...r, kl } : null;
+    return kl && spent(r.own, r.slots, r.gift) + klPreis(kl) <= r.stars
+      ? { ...r, kl, mem: { ...r.mem, ...reiseAus(t.slice(56, 60)) } }
+      : null;
   }
   if (t.length === 56) {
     if (![...t].every(c => ABC.includes(c))) return null;
@@ -4268,7 +4435,7 @@ function readSpiel(first, t) {
     ? { stuecke: Math.floor(w / 21), alb: Math.floor(w / 3) % 7, mem: w % 3, hs: v % 17 }
     : null;
 }
-// Codeteile für die Accessoires: gekaufte Teile, dann was wer trägt
+// Codeteile für die Accessoires: gekaufte Teile, dann was wer trägt. Über den acht Teilen stehen die drei Aufkleber der Urlaubsreise
 const TRAEGT = [
     ['marli', 'hals'],
     ['marli', 'kopf'],
@@ -4276,19 +4443,24 @@ const TRAEGT = [
     ['fina', 'kopf'],
   ],
   mitPruef = (first, v) => '-' + enc4(v * 256 + check(first.replace(/-/g, ''), v)),
-  kleidCode = (first, kl) => {
+  kleidCode = (first, kl, mem = {}) => {
     const a = mitPruef(
         first,
-        Object.keys(TEILE).reduce((v, t, i) => v + (kl.own.includes(t) ? 1 << i : 0), 0),
+        [...REISE].reduce((v, q, i) => v + (mem[q] ? 256 << i : 0), 0) +
+          Object.keys(TEILE).reduce((v, t, i) => v + (kl.own.includes(t) ? 1 << i : 0), 0),
       ),
       b = TRAEGT.reduce((v, [w, ort]) => v * 5 + teileAm(ort).indexOf(kl[w][ort]) + 1, 0);
     return a + mitPruef(first + a, b);
   };
+const reiseAus = t => {
+  const v = [...t].reduce((v, c) => v * 32 + ABC.indexOf(c), 0) >> 16;
+  return Object.fromEntries([...REISE].filter((_, i) => (v >> i) & 1).map(q => [q, 1]));
+};
 function readKleid(first, t, u) {
   const zahl = x => [...x].reduce((v, c) => v * 32 + ABC.indexOf(c), 0),
     a = zahl(t),
     b = zahl(u);
-  if ((a & 255) !== check(first, a >> 8) || (b & 255) !== check(first + t, b >> 8) || a >> 8 > 255 || b >> 8 >= 625) return null;
+  if ((a & 255) !== check(first, a >> 8) || (b & 255) !== check(first + t, b >> 8) || a >> 8 > 2047 || b >> 8 >= 625) return null;
   const kl = nackt();
   kl.own = Object.keys(TEILE).filter((_, i) => ((a >> 8) >> i) & 1);
   let v = b >> 8;
@@ -4304,7 +4476,7 @@ function readKleid(first, t, u) {
 function ganzerCode(done, stars, s) {
   const hat = l => l.some(k => (s.own[k] || []).length),
     alb = Object.values(s.alb).some(x => x),
-    kleid = !!((s.kl || {}).own || []).length,
+    kleid = !!((s.kl || {}).own || []).length || reiseZahl(s.mem) > 0,
     neu = kleid || hat(DRAUSSEN.flat()),
     spiel = neu || !!(s.deco > 90 || s.alb.C || (s.mem || {}).C),
     teich = spiel || geheimBits(s) > 0 || !!(s.alb.T || (s.mem || {}).T || (s.mem || {}).H),
@@ -4321,12 +4493,22 @@ function ganzerCode(done, stars, s) {
   if (teich) c += teichCode(c, s);
   if (spiel) c += spielCode(c, s);
   if (neu) for (const l of DRAUSSEN) c += packe(c, l, s.own, s.look);
-  if (kleid) c += kleidCode(c, s.kl);
+  if (kleid) c += kleidCode(c, s.kl || nackt(), s.mem);
   return c;
 }
 
 // ---------- spiel/texte.js ----------
 const NAME = {
+  tauchbrille: 'Taucherbrille',
+  schwimmring: 'Schwimmring',
+  sandform: 'Sandform',
+  strandtasche: 'Strandtasche',
+  sonnenbrille: 'Sonnenbrille',
+  wollmuetze: 'Wollmütze',
+  wanderschuh: 'Wanderschuh',
+  rucksack: 'Rucksack',
+  thermoskanne: 'Thermoskanne',
+  schlitten: 'Schlitten',
   tasse: 'Tasse',
   buch: 'Buch',
   wolle: 'Wollknäuel',
@@ -4663,6 +4845,7 @@ const wallet = () => sum() - spent(save.own, save.slots, save.gift) - klPreis(sa
   teilInSicht = () => Object.keys(TEILE).some(t => !save.kl.own.includes(t) && wallet() >= TEILE[t].cost),
   nextSlot = () => (save.slots < 4 && nextLevel() >= SLOTS[save.slots].from ? SLOTS[save.slots] : null),
   layers = (p, look = save.look) => {
+    if (p.startsWith('urlaub')) return [];
     const d = +p.slice(1);
     if (p[0] in AB)
       return Object.keys(DECO)
@@ -4765,17 +4948,20 @@ function setBild(img, n) {
   });
 }
 const sonderBild = i =>
-  i > 53
-    ? `background-image:url(eichhorn.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 9) * 100}%`
-    : i > 41
-      ? `background-image:url(spiele.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 7) * 100}%`
-      : i > 29
-        ? `background-image:url(teich.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 5) * 100}%`
-        : i > 17
-          ? `background-image:url(sonder2.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 3) * 100}%`
-          : `background-image:url(sonder.webp);background-size:600% 300%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6) * 50}%`;
+  i > 65
+    ? `background-image:url(koffer.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 11) * 100}%`
+    : i > 53
+      ? `background-image:url(eichhorn.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 9) * 100}%`
+      : i > 41
+        ? `background-image:url(spiele.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 7) * 100}%`
+        : i > 29
+          ? `background-image:url(teich.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 5) * 100}%`
+          : i > 17
+            ? `background-image:url(sonder2.webp);background-size:600% 200%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6 - 3) * 100}%`
+            : `background-image:url(sonder.webp);background-size:600% 300%;background-position:${(i % 6) * 20}% ${Math.floor(i / 6) * 50}%`;
 const ATLAS = [
   [GRATIN, 'gratin'],
+  [URLAUB, 'urlaubdinge'],
   [BALKON, 'balkon'],
   [SCHLAF, 'schlaf'],
   [BAD, 'bad'],
@@ -4808,17 +4994,19 @@ const stars = k =>
     )
     .join('');
 const roomPics = (side, d) =>
-  side === 'Z'
-    ? ['T11', 'H10']
-    : side === 'T' && d >= 90
-      ? ['T11']
-      : side in AB
-        ? [side + Math.max(0, Math.min(10, d - AB[side]))]
-        : side === 'W'
-          ? ['L20', 'R20']
-          : side === 'L'
-            ? ['L' + (d >= 20 ? 20 : Math.min(10, d))]
-            : ['R' + Math.max(10, Math.min(20, d))];
+  side in ORTE
+    ? ['urlaub_' + side]
+    : side === 'Z'
+      ? ['T11', 'H10']
+      : side === 'T' && d >= 90
+        ? ['T11']
+        : side in AB
+          ? [side + Math.max(0, Math.min(10, d - AB[side]))]
+          : side === 'W'
+            ? ['L20', 'R20']
+            : side === 'L'
+              ? ['L' + (d >= 20 ? 20 : Math.min(10, d))]
+              : ['R' + Math.max(10, Math.min(20, d))];
 
 // ---------- spiel/klang.js ----------
 // Klänge: Marimba, Miauen, Schnurren und Knuspern, alles hier berechnet
@@ -5200,7 +5388,16 @@ function greet(first) {
       K: ['In der Küche ist Marli besonders anhänglich.', 'Hat da jemand die Kühlschranktür gehört?'],
       G: ['Fina zählt Schmetterlinge. Bisher: einer.', 'Marli riecht an jeder Blume. Keine schmeckt nach Leckerli.'],
       B: ['Fina behält die Tauben im Auge.', 'Marli sonnt sich von allen Seiten gleichmäßig.'],
-      S: ['Das Bett gehört den Katzen. Ihr dürft am Rand schlafen.', 'Pssst. Hier wird professionell geschlafen.'],
+      S: [
+        'Das Bett gehört den Katzen. Ihr dürft am Rand schlafen.',
+        'Pssst. Hier wird professionell geschlafen.',
+        ...(reiseZahl(save.mem)
+          ? ['Marli hat im Koffer Probe gelegen. Fünf Sterne.', 'Fina findet noch immer Sand im Koffer.'].slice(
+              0,
+              save.mem.Y ? 2 : 1,
+            )
+          : []),
+      ],
       T: [
         'Der Frosch quakt. Marli quakt zurück.',
         'Fina zählt die Fische. Aus rein sportlichem Interesse.',
@@ -5586,9 +5783,9 @@ function start(n, old) {
   seq = seen = busy = pushes = 0;
   nextMood = Date.now() + 9000;
   nextPush = Date.now() + 32000;
-  pets.marli = { mode: g.n % 3 ? 'cave' : 'eat', job: pets.marli.job + 1 };
+  pets.marli = { mode: g.n % 3 && !HOME[haelften(g.side)[0]].ohneHoehle ? 'cave' : 'eat', job: pets.marli.job + 1 };
   pets.fina = { mode: 'lie', job: pets.fina.job + 1 };
-  document.querySelectorAll('.fly').forEach(e => e.remove());
+  document.querySelectorAll('.fly,#kofm').forEach(e => e.remove());
   show('game');
   dock('game');
   g.slots = Math.max(BASE + save.slots, g.shelf.length);
@@ -5800,7 +5997,7 @@ function room() {
   });
   g.boxes.forEach(b => {
     if (b.d === undefined) {
-      put(mk('b' + b.ids[0], 'bx'), b.x, b.y - 4, 104 * b.s, 104 * b.s, 1500);
+      put(mk('b' + b.ids[0], merkmal('sand') ? 'bx sand' : 'bx'), b.x, b.y - 4, 104 * b.s, 104 * b.s, 1500);
       return;
     }
     const e = mk('b' + b.ids[0], 'bx tag');
@@ -5821,7 +6018,7 @@ function room() {
         fi = fk && save.look[fk];
       setBild(
         m,
-        NP[g.side]
+        NP[g.side] || g.side in ORTE
           ? `auf${g.side}${d}${fi ? '_' + fk + fi : ''}.webp`
           : `${g.side === 'K' ? 'lade' : 'tor'}${d}${fi ? '_' + fk + fi : ''}.webp`,
       );
@@ -5875,6 +6072,7 @@ function drawCats() {
   const c = at(h.cave),
     cave = mk('hoehle', 'cat');
   put(cave, c.x, c.y - 40 * c.s, 138 * c.s, 138 * c.s, 4);
+  cave.hidden = !!h.ohneHoehle;
   const spielt = w => szene && szene.wer.includes(w);
   if (nap === 'marli' || pets.marli.mode !== 'cave' || spielt('marli')) face(cave, 'marli', 'cave');
   else if (cave.dataset.f === 'cave' || !cave.dataset.f) face(cave, 'marli', 'cavein');
@@ -6034,7 +6232,7 @@ function act2(who, list, cls) {
 const home2 = who => g && napper() !== who && !(szene && szene.wer.includes(who)),
   free = who => home2(who) && Date.now() > (pets[who].until || 0);
 function mood(who, mode) {
-  if (pets[who].mode === mode) return;
+  if (pets[who].mode === mode || (mode === 'cave' && HOME[haelften(g.side)[0]].ohneHoehle)) return;
   pets[who].job++;
   pets[who].mode = mode;
   drawCats();
@@ -8683,7 +8881,7 @@ function top(s, pop = -1) {
     $('wish').innerHTML = s.baskets
       .map((b, i) => {
         if (g.rez && !i) return haken('ersterKorb', b, s, pop);
-        if (!b) return `<div class="bk none ${i === pop ? 'pop' : ''}"></div>`;
+        if (!b) return `<div class="bk none ${i === pop ? 'pop' : ''} ${merkmal('koffer') ? 'kof k' + i : ''}"></div>`;
         const eigen = haken('korb', b, i) || {},
           punkte = Array.from({ length: need(b) }, (_, n) => `<i class="${n < b.c ? 'on' : ''}"></i>`).join('');
         return `<div class="bk ${i === pop ? 'pop' : ''} ${eigen.klasse || ''}" style="${eigen.stil || ''}" role="img" aria-label="Korb: ${eigen.name || NAME[b.t]}, ${b.c} von ${need(b)}"><div class="th" style="${pic(b.t)}"></div><div class="pips ${need(b) > 3 ? 'big' : ''}">${punkte}</div></div>`;
@@ -8764,7 +8962,7 @@ function run(ev, from) {
   }, t + 80);
 }
 function petAt(x, y, r) {
-  if (schmuckTipp(x, y) || (g.home && kzTipp(x, y))) return;
+  if (schmuckTipp(x, y) || (g.home && (kzTipp(x, y) || kofferTipp(x, y)))) return;
   if (szene && szene.schlaf) {
     const q = szene.schlaf.getBoundingClientRect(),
       a = (q.left + q.width / 2 - r.left) / scale,
@@ -8864,9 +9062,10 @@ $('field').addEventListener('click', ev => {
   );
   if (bi >= 0) {
     const e = $('b' + g.boxes[bi].ids[0]);
-    if (g.boxes[bi].d === undefined) burst(e);
+    const eigen = g.boxes[bi].d === undefined && haken('kiste', e);
+    if (g.boxes[bi].d === undefined && !eigen) burst(e);
     openBox(g, bi);
-    SFX.box();
+    if (!eigen) SFX.box();
     room();
     store();
     return;
@@ -8894,7 +9093,9 @@ $('field').addEventListener('click', ev => {
       e[0].cat
         ? 'Da liegt eine Katze drauf. Weck sie auf!'
         : e[0].box >= 0
-          ? 'Da steht eine Kiste drauf.'
+          ? merkmal('sand')
+            ? 'Das ist noch vergraben. Tippe auf den Sandhaufen.'
+            : 'Da steht eine Kiste drauf.'
           : 'Da liegt noch etwas drauf.',
       1600,
     );
@@ -8976,10 +9177,11 @@ function sonder(q, gold, neu) {
 function andenken(neu) {
   const f = $('field');
   f.querySelectorAll('.andk,.dpf').forEach(e => e.remove());
+  kofferStellen(neu);
   for (const q0 of haelften(g.side)) {
     const m = save.mem[q0],
       a = SONDERLEVEL[q0] && SONDERLEVEL[q0].andenken;
-    if (!m || !a) continue;
+    if (!m || !a || !a.ort) continue; // Aufkleber der Reise stehen nicht im Raum
     const q = at(a.ort),
       w = a.ort[3] * q.s,
       e = document.createElement('div'),
@@ -9062,8 +9264,9 @@ function sonderEnde() {
   $('wt').textContent = s.titel;
   $('wp').textContent =
     s.texte[gold ? 1 : 0] +
-    (!gold && save.mem[q] < 2 && offenAb(q, save.alb) > 1 ? ' Im Album wartet noch die goldene Variante.' : '');
-  $('wa').innerHTML = `<i style="${sonderBild(s.andenken.bild[gold ? 1 : 0])}"></i>`;
+    (!gold && save.mem[q] < 2 && offenAb(q, save.alb) > 1 ? ' Im Album wartet noch die goldene Variante.' : '') +
+    (s.reise && reiseZahl(save.mem) < 3 ? ' Im Album geht die Reise weiter.' : '');
+  $('wa').innerHTML = `<i style="${s.reise ? kofferBild() : sonderBild(s.andenken.bild[gold ? 1 : 0])}"></i>`;
   if (s.andenken.dampft) dampf($('wa'));
   $('wa').hidden = false;
   $('ws').hidden = $('wf').hidden = $('toshop').hidden = true;
@@ -10312,6 +10515,237 @@ SONDERLEVEL.C = {
   },
 };
 
+// ---------- sonder/reise.js ----------
+// Gemeinsames der Urlaubsreise: der Koffer mit seinen Aufklebern, die Albumseite und die Schlussszene
+const kofferBild = (n = reiseZahl(save.mem)) => sonderBild(68 + Math.max(1, n)),
+  KOFFERORT = [0.35, 0, -2.35, 78];
+// Nach der ersten Etappe steht der Koffer im Schlafzimmer
+function kofferStellen(neu) {
+  if (g.side !== 'S' || !reiseZahl(save.mem) || g.sp === 'P') return;
+  const q = at(KOFFERORT),
+    w = KOFFERORT[3] * q.s,
+    e = document.createElement('div');
+  e.id = 'koff';
+  e.className = 'andk' + (neu ? ' neu' : '');
+  e.style.cssText = kofferBild();
+  $('field').append(e);
+  put(e, q.x, q.y - w * 0.36, w, w, 5);
+}
+// Der Koffer steht hinter den Katzen, deshalb zählt nur seine Mitte
+function kofferTipp(x, y) {
+  const e = $('koff');
+  if (!e) return false;
+  const w = parseFloat(e.style.width);
+  if (Math.abs(parseFloat(e.style.left) + w / 2 - x) > w * 0.3 || Math.abs(parseFloat(e.style.top) + w / 2 - y) > w * 0.3)
+    return false;
+  SFX.box();
+  album();
+  document.querySelector('#ap .reise').scrollIntoView({ block: 'center' });
+  return true;
+}
+function reiseAlbum(neu) {
+  const offen = reiseOffen(save.mem, save.deco),
+    n = reiseZahl(save.mem);
+  if (!offen) return '';
+  return `<section class="reise ${n === 3 ? 'voll' : ''}"><h3>Urlaub<span>${n === 3 ? 'Weit gereist!' : n + ' von 3 Aufklebern'}</span></h3>${[
+    ...offen,
+  ]
+    .map(q => {
+      const s = SONDERLEVEL[q],
+        da = save.mem[q],
+        weiter = save.sp && save.sp.sp === q;
+      return `<div class="spk"><i class="${da ? '' : 'dk'}" style="${sonderBild(s.andenken.bild[0])}"></i><div><b>${s.name}${neu.includes(q + 1) ? '<em class="neuP">Neu</em>' : ''}</b><small>${da ? s.andenken.namen[0] : s.ziel}</small><span><button data-sp="${q}1" class="${da ? '' : 'gold'}">${weiter ? 'Weiter' : da ? 'Nochmal' : 'Los geht’s'}</button></span></div></div>`;
+    })
+    .join('')}${offen.length < 3 ? '<p class="spz">Danach geht die Reise weiter.</p>' : ''}</section>`;
+}
+// der Koffer plumpst ins Bild, der neue Aufkleber kommt darauf
+function kofferSzene(q, warte, fest, ab = 0) {
+  warte(ab, () => {
+    const e = mk('kofg', 'kofg'),
+      vor = [...REISE].filter(k => save.mem[k] && k !== q).length;
+    e.style.cssText = kofferBild(vor);
+    SFX.plop();
+  });
+  warte(ab + 900, () => {
+    const e = mk('klebt', 'klebt ' + q);
+    e.style.cssText = sonderBild(SONDERLEVEL[q].andenken.bild[0]);
+  });
+  warte(ab + 1500, () => {
+    $('klebt').remove();
+    $('kofg').style.cssText = kofferBild();
+    SFX.shelf();
+    for (const w of ['marli', 'fina']) act2(w, [[calmFace(w) === 'lie' ? 'liehappy' : 'happy', 2200]]);
+    purr();
+    fest();
+  });
+  return ab + 3700;
+}
+
+// ---------- sonder/P-koffer.js ----------
+// Koffer packen: Offene Koffer ersetzen die Körbe. Marli liegt in einem davon und zieht um, sobald man sie weckt oder etwas hineinpackt.
+// g.kof = in welchem Koffer sie liegt (-1 = in keinem), g.umzug = wie oft sie schon umgezogen ist
+function kofferMarli() {
+  let e = $('kofm');
+  const ziel = g.kof >= 0 && $('wish').children[g.kof];
+  if (!ziel || g.fertig) {
+    if (e) e.remove();
+    return;
+  }
+  if (!e) {
+    e = document.createElement('button');
+    e.id = 'kofm';
+    e.setAttribute('aria-label', 'Marli aus dem Koffer locken');
+    e.onclick = () => {
+      if (!g || g.sp !== 'P' || isDone(g)) return;
+      meow(0.92);
+      marliZieht();
+      store();
+    };
+    $('game').append(e);
+  }
+  fell(e, 'marli', 'nap', 'marli_nap.webp');
+  const a = ziel.getBoundingClientRect(),
+    b = $('app').getBoundingClientRect();
+  e.style.left = a.left - b.left + a.width / 2 - 43 + 'px';
+  e.style.top = a.top - b.top + 4 + 'px';
+}
+function marliZieht() {
+  const frei = [0, 1, 2].filter(i => i !== g.kof && g.baskets[i]);
+  g.umzug++;
+  g.kof = g.umzug > 3 || !frei.length ? -1 : frei[g.umzug % frei.length];
+  kofferMarli();
+  drawCats();
+  say(
+    g.kof < 0
+      ? 'Marli gibt auf. Sie passt von der Höhle aus auf, dass nichts vergessen wird.'
+      : zufall([
+          'Marli zieht um. Ein Koffer weiter ist es genauso weich.',
+          'Der kleine Muck möchte unbedingt mit.',
+          'Marli prüft, ob sie auch in diesen Koffer passt. Sie passt.',
+        ]),
+    2800,
+  );
+}
+SONDERLEVEL.P = {
+  name: 'Koffer packen',
+  raum: 'das Schlafzimmer',
+  ziel: 'Bald geht es los. Wer hilft packen?',
+  reise: 1,
+  ort: 'S',
+  koerbe: [11, 11],
+  andenken: { namen: ['Aufkleber mit Pfote'], bild: [73, 73] },
+  los: 'Drei Koffer, eine Katze darin. Tippe Marli an oder pack einfach weiter.',
+  titel: 'Alles gepackt!',
+  texte: Array(2).fill(
+    'Nichts vergessen, Deckel zu, erster Aufkleber drauf. Marli ist wieder draußen. Zur Sicherheit wurde zweimal nachgezählt.',
+  ),
+  koffer: true,
+  keineSzenen: true,
+  stilleKatzen: true,
+  plan: () => ({ n: 902, pool: 'P' }),
+  nachBau(g) {
+    g.kof = 1;
+    g.umzug = 0;
+  },
+  aufbau() {
+    kofferMarli();
+    requestAnimationFrame(() => g && g.sp === 'P' && kofferMarli());
+  },
+  korb: (b, i) => ({ klasse: 'kof k' + i }),
+  nachKatzen() {
+    if (g.kof >= 0 && !g.fertig) {
+      face($('hoehle'), 'marli', 'cave');
+      $('marli').hidden = true;
+    } else if (pets.marli.mode === 'cave' && $('hoehle').dataset.f === 'cave') face($('hoehle'), 'marli', 'cavein');
+  },
+  nachZug(ev) {
+    if (g.kof < 0) return;
+    if (!g.baskets[g.kof] || ev.some(e => e.b === g.kof && e.k !== 'done'))
+      dannWenn(() => {
+        marliZieht();
+        store();
+      });
+  },
+  katzeBeschaeftigt: () => g.kof >= 0,
+  ende(warte, fest) {
+    kofferMarli();
+    drawCats();
+    say('Deckel zu, Gurte fest!', 2200);
+    return kofferSzene('P', warte, fest, 700);
+  },
+};
+
+// ---------- sonder/Y-strand.js ----------
+// Strandtag: Statt Kisten liegen Sandhaufen da. Antippen gräbt aus, was darunter steckt.
+function buddeln(e) {
+  if (audio()) [0, 0.12, 0.24].forEach(a => noise(a, 0.1, 0.08, 'bandpass', 900, 0.7));
+  if (quiet() || !e) return;
+  const a = $('app').getBoundingClientRect(),
+    r = e.getBoundingClientRect();
+  for (let i = 0; i < 34; i++) {
+    const w = -Math.PI * Math.random(),
+      v = 2 + Math.random() * 4;
+    bits.push({
+      x: r.left - a.left + r.width * (0.25 + Math.random() * 0.5),
+      y: r.top - a.top + r.height * 0.6,
+      u: Math.cos(w) * v,
+      v: Math.sin(w) * v - 1.5,
+      a: w,
+      l: 42,
+      c: ['#f3d7a4', '#e6c18a', '#d9ab69', '#f8e3bb'][i % 4],
+    });
+  }
+  schnipsel();
+}
+SONDERLEVEL.Y = {
+  name: 'Strandtag',
+  raum: 'den Strand',
+  ziel: 'Sonne, Meer und sehr viel Katzenstreu.',
+  reise: 2,
+  sand: true,
+  koerbe: [11, 11],
+  andenken: { namen: ['Postkarte vom Strand'], bild: [74, 74] },
+  los: 'Fina hat fleißig gebuddelt. Tippe auf die Sandhaufen und grab alles aus.',
+  titel: 'Was für ein Strandtag!',
+  texte: Array(2).fill('Der Strand ist aufgeräumt, die Sonne geht unter. Marli hält das hier für das größte Katzenklo der Welt.'),
+  plan: () => ({ box: 4 }),
+  kiste(e) {
+    buddeln(e);
+    say(
+      zufall(['Da war ja noch etwas!', 'Fina wusste genau, wo es liegt.', 'Sand in den Pfoten, Sand im Fell, Sand überall.']),
+      2000,
+    );
+    return true;
+  },
+  ende(warte, fest) {
+    mk('abendsonne', '');
+    say('Die Sonne geht unter. Zeit, den Koffer zu holen.', 2600);
+    return kofferSzene('Y', warte, fest, 1700);
+  },
+};
+
+// ---------- sonder/A-berghuette.js ----------
+// Berghütte: In der Bauerntruhe steckt noch etwas. Zum Schluss meldet sich der Kuckuck, dann geht es nach Hause.
+const kuckuck = () => [0, 0.95].forEach(a => [659, 523].forEach((f, i) => note(f, a + i * 0.32, 0.09, 0.3)));
+SONDERLEVEL.A = {
+  name: 'Berghütte',
+  raum: 'die Berghütte',
+  ziel: 'Kachelofen, Fondue und Schnee auf den Gipfeln.',
+  reise: 3,
+  koerbe: [12, 12],
+  andenken: { namen: ['Wimpel vom Gipfel'], bild: [75, 75] },
+  los: 'Letzte Station: Alles einsammeln! In der bemalten Truhe steckt auch noch etwas.',
+  titel: 'Kuckuck, ab nach Hause!',
+  texte: Array(2).fill(
+    'Der dritte Aufkleber klebt. Der Koffer steht jetzt im Schlafzimmer und träumt schon von der nächsten Reise.',
+  ),
+  ende(warte, fest) {
+    kuckuck();
+    say('Kuckuck! Zeit für die Heimreise.', 2600);
+    return kofferSzene('A', warte, fest, 1900);
+  },
+};
+
 // ---------- spiel/album.js ----------
 const FT = {
   f_controller: ['Jonis verlorener Controller', 'Er lag die ganze Zeit unter dem Sofa. Fina wusste Bescheid.'],
@@ -10434,7 +10868,8 @@ $('fcard').onclick = ev => {
 const spFrei = () =>
     VIEWS()
       .filter(q => SONDERLEVEL[q])
-      .flatMap(q => [1, 2].slice(0, offenAb(q, save.alb, save.deco)).map(k => q + k)),
+      .flatMap(q => [1, 2].slice(0, offenAb(q, save.alb, save.deco)).map(k => q + k))
+      .concat([...reiseOffen(save.mem, save.deco)].map(q => q + 1)),
   neueSonder = () => spFrei().filter(k => !save.spg.includes(k) && !((save.mem[k[0]] || 0) >= +k[1]));
 function spKarte(q, neu) {
   const s = SONDERLEVEL[q];
@@ -10458,7 +10893,10 @@ function album() {
   store();
   const v = VIEWS();
   $('ac').textContent = `${anzahl()} von ${FUNDE.length}`;
+  const urlaub = reiseAlbum(spN),
+    fertig = reiseZahl(save.mem) === 3;
   $('ap').innerHTML =
+    (fertig ? '' : urlaub) +
     Object.keys(FUND)
       .map(q => {
         const n = save.alb[q],
@@ -10476,6 +10914,7 @@ function album() {
     (save.alb.X
       ? `<section class="voll"><h3>Geheimfund<span>Pssst!</span></h3><div><button data-t="${EXTRA}"><i style="${pic(EXTRA)}"></i>${FT[EXTRA][0]}</button></div></section>`
       : '') +
+    (fertig ? urlaub : '') +
     geheimAlbum() +
     `<p class="fuss">${anzahl() === FUNDE.length ? 'Alles gefunden! Marli und Fina sind mächtig stolz.' : anzahl() ? 'Was du übersiehst, taucht später wieder auf.' : 'In manchen Levels liegt etwas Glitzerndes unter dem Durcheinander. Hier wird es gesammelt.'}</p>`;
   $('album').scrollTop = 0;
@@ -10660,7 +11099,7 @@ function finish() {
 }
 $('next').onclick = () =>
   g && g.sp
-    ? (haken('ansehen'), (at0 = g.sp), (g = null), home())
+    ? (haken('ansehen'), (at0 = SONDERLEVEL[g.sp].reise ? 'S' : g.sp), (g = null), home())
     : start(nextLevel(), save.park && save.park.n === nextLevel() ? save.park : undefined);
 $('again').onclick = () => (g.sp ? sonder(g.sp, g.gold, 1) : start(g.n));
 $('back').onclick = () => {

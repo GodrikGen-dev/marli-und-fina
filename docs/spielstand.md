@@ -24,7 +24,7 @@ Beim Start gewinnt die Kopie mit dem neueren Zeitstempel `at`.
 | `own`, `look` | gekaufte und gewählte Farben je Möbelstück |
 | `slots`, `gift` | zusätzliche Ablageplätze, davon geschenkte |
 | `sp` | angefangenes Sonderlevel oder `null` |
-| `mem` | Andenken je Raum: 1 normal, 2 golden |
+| `mem` | Andenken je Raum: 1 normal, 2 golden. `P`, `Y` und `A` sind die Aufkleber der Urlaubsreise |
 | `spg` | im Album schon gesehene Sonderlevels |
 | `alb`, `fn` | Fundstücke je Raum (`X`: geheimes Extra, 0 oder 1) und Level des Funds |
 | `seen`, `big`, `albneu` | schon gezeigte Hinweise |
@@ -60,7 +60,7 @@ Der Code besteht aus Vierergruppen. Verwendet werden 32 Zeichen: `23456789ABCDEF
 | 41–44 | Fundstücke und beide Andenken im großen Garten, entdeckte Geheimnisse | wenn es davon welche gibt oder ein weiterer Teil folgt |
 | 45–48 | Spielzimmer: Stücke über 90, Fundstücke, Andenken und Highscore | wenn dort etwas geschafft ist oder ein weiterer Teil folgt |
 | 49–56 | Farben in Teich, Baumhaus und Spielzimmer, zwei Gruppen | wenn dort etwas gekauft ist oder ein weiterer Teil folgt |
-| 57–64 | Accessoires: gekaufte Teile und was die Katzen tragen, zwei Gruppen | wenn eines gekauft ist |
+| 57–64 | Accessoires: gekaufte Teile und was die Katzen tragen, zwei Gruppen. In der ersten stehen auch die Aufkleber der Urlaubsreise | wenn es davon etwas gibt |
 
 Jeder Teil enthält 8 Prüfbits, ab dem zweiten auch über alles davor. Ältere Codes mit 8, 12, 16, 20, 24, 28, 36, 40, 44, 48 oder 56 Zeichen bleiben gültig.
 

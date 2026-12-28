@@ -2,6 +2,14 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 7.8 (33) – 28. Dezember 2026
+
+- Neue Urlaubsreise in drei Etappen: „Koffer packen“, „Strandtag“ und „Berghütte“. Sie steht im Album, sobald das Schlafzimmer fertig eingerichtet ist
+- Beim Packen ersetzen offene Koffer die Körbe, in einem davon liegt Marli. Am Strand wird aus Sandhaufen gegraben, in der Hütte öffnet sich eine bemalte Truhe
+- Zehn eigene Urlaubsdinge, vom Schwimmring bis zum Wanderschuh
+- Jede Etappe klebt einen Aufkleber auf den Koffer. Er steht danach im Schlafzimmer, Antippen führt ins Album
+- Der Code für den Handywechsel nimmt die Aufkleber mit. Alle bisherigen Codes bleiben gültig
+
 ## 7.7 (32) – 28. Dezember 2026
 
 - Spielzeugkiste auf der Startseite: Federangel, Wollknäuel, Klingelball und Duftkissen, in jedem Raum, von Anfang an und ohne Ziel

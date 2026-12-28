@@ -2,7 +2,7 @@
 
 Ein gemütliches Aufräumspiel fürs Handy, auf Deutsch, ohne Werbung, ohne Käufe und ohne Tracking. Zwei Katzen helfen dabei, mehr oder weniger.
 
-Aktuelle Version: **7.7** (interne Nummer 32), siehe [CHANGELOG](CHANGELOG.md)
+Aktuelle Version: **7.8** (interne Nummer 33), siehe [CHANGELOG](CHANGELOG.md)
 
 ![Der Balkon, einer von zehn Räumen](docs/bilder/balkon.webp)
 
@@ -15,6 +15,7 @@ Im Zimmer liegt ein Haufen Dinge. Drei Körbe zeigen, was sie haben möchten. Ma
 - Ein Kleiderschrank mit acht Accessoires für Marli und Fina
 - Eine Spielzeugkiste zum Spielen zwischendurch, ganz ohne Ziel
 - 102 Dinge und ein Sammelalbum mit 54 Fundstücken und Sonderlevels
+- Eine Urlaubsreise in drei Etappen mit zwei eigenen Orten und zehn Urlaubsdingen
 - 19 Möbel und Flächen in je zwei weiteren Farben, bezahlt mit erspielten Sternen
 - Läuft vollständig ohne Internet
 

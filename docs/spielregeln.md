@@ -125,6 +125,18 @@ Alles zusammen kostet 744 Sterne, das sind mindestens 248 Levels: 636 für Ablag
 - Es gibt keine Sterne, damit Farben und Ablageplätze ausgewogen bleiben.
 - Ein angefangenes Sonderlevel wird getrennt vom normalen Level gespeichert.
 
+### Urlaubsreise
+
+Drei Sonderlevels ohne Fundstücke, die nacheinander aufgehen (`REISE`). Die Reise beginnt, sobald das Schlafzimmer fertig eingerichtet ist (60 Stücke). Eine goldene Variante gibt es nicht, wiederholen geht jederzeit.
+
+| Etappe | Kürzel | Ort | Besonderheit | Aufkleber |
+| --- | --- | --- | --- | --- |
+| Koffer packen | `P` | Schlafzimmer | Offene Koffer statt Körbe. Marli liegt in einem (`kof`) und zieht um, wenn man sie antippt oder dort einpackt, nach dreimal Umziehen geht sie in die Höhle | Pfote |
+| Strandtag | `Y` | Strand | Sandhaufen statt Kartons, Antippen gräbt aus | Postkarte |
+| Berghütte | `A` | Berghütte | Eine bemalte Truhe lässt sich öffnen | Wimpel |
+
+Strand und Berghütte kommen nur hier vor, ebenso die zehn Urlaubsdinge. Der Koffer mit den Aufklebern steht danach auf der Startseite im Schlafzimmer.
+
 ## Alte Levels wiederholen
 
 - `decoVon` errechnet, wie viele Stücke es beim ersten Spielen gab. Daraus folgen Raum und Aufbau von damals. Die Kulisse ist trotzdem fertig eingerichtet.
