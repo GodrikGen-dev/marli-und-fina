@@ -2891,10 +2891,143 @@ h2,
   background: var(--gold);
   font-size: 15px;
 }
+.zg {
+  position: absolute;
+  pointer-events: none;
+}
+#truhe {
+  transform-origin: 50% 80%;
+}
+#truhe.winkt {
+  animation: truhe 5s 2s infinite;
+}
+@keyframes truhe {
+  0%,
+  12%,
+  100% {
+    transform: none;
+  }
+  3% {
+    transform: rotate(-4deg) scale(1.05);
+  }
+  6% {
+    transform: rotate(4deg) scale(1.05);
+  }
+  9% {
+    transform: rotate(-2deg);
+  }
+}
+.faden {
+  position: absolute;
+  inset: 0;
+  width: 360px;
+  height: 540px;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kzs {
+  position: absolute;
+  width: 34px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(40, 20, 10, 0.32);
+  pointer-events: none;
+}
+#napf,
+#noah,
+.fst {
+  transition: opacity 0.4s;
+}
+.spielt #napf,
+.spielt #noah,
+.spielt .fst,
+.spielt h1 {
+  opacity: 0;
+}
+.spielt #hbot {
+  visibility: hidden;
+}
+#home.spielt .go {
+  display: none;
+}
+#kzl {
+  position: absolute;
+  z-index: 5;
+  left: 12px;
+  right: 12px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 11px 9px 9px;
+  border-radius: 24px;
+  background: #fff6e6;
+  color: #4a2c22;
+  text-align: center;
+  box-shadow:
+    0 5px 0 #d9b98a,
+    0 10px 24px rgba(0, 0, 0, 0.4);
+}
+#klt {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  font-size: 17px;
+  line-height: 1.25;
+}
+#klr {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-top: 7px;
+}
+#klr button {
+  min-width: 0;
+  padding: 4px 1px 8px;
+  border-radius: 16px;
+  background: #ffe9c4;
+  color: inherit;
+  font-size: clamp(11px, 3.4vw, 14px);
+  line-height: 1.1;
+  box-shadow: none;
+}
+#klr .an {
+  background: #ffd06b;
+  box-shadow: inset 0 0 0 3px #f0a02e;
+}
+#klr i {
+  display: block;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto;
+}
+#kzf {
+  position: absolute;
+  z-index: 5;
+  right: 14px;
+  bottom: calc(204px + env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 6px 16px;
+  font-size: 16px;
+}
+@media (max-height: 620px) {
+  #klr i {
+    width: 48px;
+    height: 48px;
+  }
+  #kzf {
+    top: 13px;
+    bottom: auto;
+    right: 50%;
+    translate: 50% 0;
+  }
+}
 </style></head><body><div id="app">
 
 <main id="home"><div id="htop"><button id="st" class="sn" aria-label="Sterne, zum Einrichten"></button><button id="gear" aria-label="Optionen"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor"><circle cx="12" cy="12" r="6" stroke-width="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.200 4.200l2.900 2.900M16.900 16.900l2.900 2.900M4.200 19.800l2.900-2.900M16.900 7.100l2.900-2.900" stroke-width="3.400" stroke-linecap="round"/></g></svg></button></div><h1>Marli &amp; Fina<br>räumen auf</h1>
-<div id="hbot"><p id="hi" role="status"></p><div id="sucht" hidden><i class="lb"></i><span>Ich schaue nach Updates …</span></div><div id="merk" hidden><button id="mj">Tipp: Notiert euch euren Spielstand-Code</button><button id="mn" aria-label="Später">Später</button></div><button id="neuh" hidden>Neues Handy? Spielstand-Code eingeben</button><div id="dots"></div><button class="big gold" id="play"></button><div id="hrow"><button id="shop">Einrichten</button><button id="alb">Album</button><button id="lvb">Levels</button></div></div></main>
+<div id="hbot"><p id="hi" role="status"></p><div id="sucht" hidden><i class="lb"></i><span>Ich schaue nach Updates …</span></div><div id="merk" hidden><button id="mj">Tipp: Notiert euch euren Spielstand-Code</button><button id="mn" aria-label="Später">Später</button></div><button id="neuh" hidden>Neues Handy? Spielstand-Code eingeben</button><div id="dots"></div><button class="big gold" id="play"></button><div id="hrow"><button id="shop">Einrichten</button><button id="alb">Album</button><button id="lvb">Levels</button></div></div><button id="kzf" hidden>Fertig gespielt</button><div id="kzl" hidden><p id="klt" role="status"></p><div id="klr"></div></div></main>
 
 <main id="levels" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Levels</h2></div><p id="dt"></p><div id="bar2"><i id="dp"></i></div><div id="lf"></div><p id="lh" hidden></p><div id="lv"></div><button id="mlv">Mehr anzeigen</button></main>
 
@@ -2903,7 +3036,7 @@ h2,
 <details class="fo" id="ftage"><summary>Eure Tage</summary><div><p>Marli und Fina denken gern an eure besonderen Tage.</p><div id="etage"></div><p id="etm" role="status"></p><p class="klein">Die Daten bleiben nur auf diesem Gerät. Nach einem Handywechsel bitte neu eintragen.</p></div></details>
 <details class="fo" id="fcode"><summary>Handy wechseln</summary><div><p>Mit diesem Code geht es auf einem anderen Gerät weiter:</p><b id="code"></b><button id="cp">Code kopieren</button><div id="mv"><input id="in" maxlength="120" autocomplete="off" autocapitalize="characters" placeholder="Code eingeben" aria-label="Spielstand-Code"><button id="ok" class="gold">Laden</button></div><p id="cm" role="status"></p></div></details>
 <details class="fo" id="fres"><summary>Neu anfangen</summary><div><p id="rt"></p><button id="rs1" class="red">Alles löschen …</button><div id="rs2" hidden><button id="rno">Abbrechen</button><button id="ryes" class="red"></button></div></div></details>
-<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.6</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
+<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.7</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
 
 <main id="album" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Sammelalbum</h2><b id="ac"></b></div><div id="ap"></div></main>
 <main id="deko" hidden><div id="dtop"><button id="dback" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Einrichten</h2><b class="sn" id="bal"></b></div><div id="view" tabindex="0" aria-label="Vorschau des Zimmers"><div id="vr"></div></div><div id="drooms"></div><div id="dtabs"></div><div id="cards"></div><button id="buy" class="gold"></button></main>
@@ -4935,6 +5068,7 @@ function look(dir) {
     back: 0,
     top: 0,
   };
+  kzZu(1);
   szene = null;
   geheimAus();
   nextSzene = Date.now() + 8000 + Math.random() * 6000;
@@ -4961,6 +5095,7 @@ function look(dir) {
   backdrop(save.deco);
   fit();
   drawCats();
+  if (nextLevel() > 1) kzTruhe();
   $('dots').innerHTML =
     v.length > 1 ? v.map(k => `<i class="${k === at0 ? 'on' : ''}"></i>`).join('') + `<b>${ROOM[at0]}</b>` : '';
   if (dir) {
@@ -5094,6 +5229,7 @@ function greet(first) {
     'Marli und Fina sind sich einig: Es ist Zeit für Leckerlis.',
     'Wer hat hier so unordentlich gespielt? Zwei Katzen schauen weg.',
     'Karton gefunden. Karton besetzt.',
+    'Fina sitzt neben der Truhe. Ganz zufällig.',
   ];
   if (first && neueSonder().length) {
     $('hi').textContent = 'Im Album wartet ein Sonderlevel auf dich!';
@@ -6553,6 +6689,526 @@ function spielzimmerTipp(x, y) {
   }
   return false;
 }
+
+// ---------- spiel/spielzeug.js ----------
+// Spielzeugkiste auf der Startseite: Truhe antippen, Spielzeug wählen, mit Marli und Fina spielen.
+// Kein Ziel, keine Sterne. Solange gespielt wird, belegt kz den Platz einer Szene, dadurch ruht alles andere.
+// Alle Orte sind Bildpunkte im Feld (360 × 540), y ist der Standpunkt am Boden.
+const KZEUG = {
+    feder: { name: 'Federangel', bild: 2, text: 'Zieh die Federn mit dem Finger.' },
+    wolle: { name: 'Wollknäuel', bild: 3, text: 'Stups das Knäuel an, dann rollt es.' },
+    ball: { name: 'Klingelball', bild: 4, text: 'Tipp auf den Ball, dann hüpft er.' },
+    kissen: { name: 'Duftkissen', bild: 5, text: 'Schieb das Kissen zu einer der beiden.' },
+  },
+  KZX = { marli: 98, fina: 262 },
+  KZWEITE = { marli: 'fina', fina: 'marli' };
+let kz = null;
+const kzBild = i => `background:url(spielzeug.webp) ${i * 20}% 0/600% 100% no-repeat`,
+  kzGroesse = y => Math.max(0.5, 1.45 + (y - 395) * 0.0045),
+  // Boden, so weit vorne wie Leiste und Bildschirm erlauben
+  kzBoden = () => Math.min(395, ($('kzl').offsetTop - 62) / scale),
+  kzTruheY = () => Math.min(400, $('hbot').offsetTop / scale - 38);
+function kzTruhe() {
+  const e = mk('truhe', 'zg'),
+    auf = !!kz,
+    weg = kz && kz.art;
+  e.style.cssText = kzBild(auf ? 1 : 0);
+  if (weg) put(e, 322, 302, 84, 84, 5);
+  else if (auf) put(e, 180, kzBoden() + 8, 108, 108, 45);
+  else put(e, 272, kzTruheY(), 84, 84, 8);
+  e.classList.toggle('winkt', !save.kiste && !auf && !quiet());
+}
+function kzTipp(x, y) {
+  const e = $('truhe');
+  if (!e || kz || Math.abs(x - 272) > 36 || Math.abs(y - kzTruheY()) > 34) return false;
+  if (cuddle) sagt('Psst. Erst wird zu Ende gekuschelt.');
+  else kzAuf();
+  return true;
+}
+function kzSagt(t, ms = 4200) {
+  $('klt').textContent = t;
+  if (kz) kz.textBis = ms ? performance.now() + ms : 0;
+}
+function kzAuf() {
+  if (szene && szene.geheim) return;
+  szeneAus();
+  kz = szene = {
+    wer: ['marli', 'fina'],
+    spruch: '',
+    art: '',
+    tier: {},
+    textBis: 0,
+    dran: 'fina',
+    zeit: performance.now(),
+    spur: [],
+  };
+  save.kiste = 1;
+  store();
+  $('home').classList.add('spielt');
+  $('kzl').hidden = $('kzf').hidden = false;
+  kzWahl();
+  kzSagt('Womit möchtet ihr spielen?', 0);
+  SFX.box();
+  for (const w of kz.wer) {
+    // von dort, wo sie gerade sind, nach vorne
+    const e = petEl(w),
+      d = e && !e.hidden && e.id !== 'hoehle' ? parseFloat(e.style.width) : 0,
+      x = d ? parseFloat(e.style.left) + d / 2 : 40,
+      y = d ? parseFloat(e.style.top) + d * 0.86 : 330;
+    pets[w].job++;
+    pets[w].until = Date.now() + 1e9;
+    kz.tier[w] = { x, y, f: 'sit', um: 0, bis: 0, ziel: null, treffer: 0, fern: 0 };
+  }
+  pets.marli.mode = 'eat';
+  pets.fina.mode = 'sit';
+  drawCats();
+  kzPlaetze();
+  kzTruhe();
+  requestAnimationFrame(kzTakt);
+}
+// aufräumen; ohne = das Zimmer wird ohnehin neu gezeichnet
+function kzZu(ohne) {
+  if (!kz) return;
+  const alt = kz;
+  kz = null;
+  $('home').classList.remove('spielt');
+  $('kzl').hidden = $('kzf').hidden = true;
+  if (ohne) return;
+  if (szene === alt) szeneAus();
+  nextSzene = Date.now() + 12000;
+  spruchSeit = Date.now();
+  SFX.box();
+  kzTruhe();
+  sagt(
+    zufall([
+      'Alles wieder in der Truhe. Fina bewacht den Deckel.',
+      'Genug gespielt. Zeit für ein Nickerchen.',
+      'Marli findet, danach gibt es Leckerlis. Das steht nirgends, gilt aber.',
+    ]),
+  );
+}
+function kzWahl() {
+  $('klr').innerHTML = Object.entries(KZEUG)
+    .map(
+      ([k, o]) =>
+        `<button data-zeug="${k}" aria-pressed="${kz.art === k}" class="${kz.art === k ? 'an' : ''}"><i style="${kzBild(o.bild)}"></i>${o.name}</button>`,
+    )
+    .join('');
+}
+function kzPlaetze() {
+  for (const w of kz.wer) kzGeh(w, KZX[w], kzBoden());
+}
+function kzNimm(art) {
+  if (!kz || kz.art === art) return;
+  document.querySelectorAll('.kzd').forEach(e => e.remove());
+  Object.assign(kz, { art, finger: null, spur: [], jagd: '', wurf: null, rausch: 0, ruht: 0 });
+  const b = kzBoden();
+  kz.ding = { x: 180, y: b + 14, h: 0, vx: 0, vy: 0, dreh: 0 };
+  if (art === 'feder') Object.assign(kz.ding, { x: 180, y: b - 128, zx: 180, zy: b - 128, wackel: 0 });
+  for (const w of kz.wer) Object.assign(kz.tier[w], { bis: 0, treffer: 0, fern: 0, f: 'sit' });
+  kzPlaetze();
+  kzWahl();
+  kzTruhe();
+  kzSagt(KZEUG[art].text, 0);
+  note(660, 0, 0.08, 0.2);
+}
+// ---------- Katzen ----------
+const kzGeh = (w, x, y) => {
+    const t = kz.tier[w];
+    if (quiet()) Object.assign(t, { x, y, ziel: null });
+    else if (Math.hypot(x - t.x, y - t.y) > 8) t.ziel = [x, y];
+  },
+  // Pose für eine Weile halten
+  kzPose = (w, f, ms, um = 0) => Object.assign(kz.tier[w], { f, um, bis: kz.zeit + ms }),
+  kzFrei = w => !kz.tier[w].ziel && kz.tier[w].bis < kz.zeit;
+function kzFroh(w, text) {
+  kzPose(w, 'happy', 1700);
+  const t = kz.tier[w];
+  hearts(t.x, t.y - 90, $('field'));
+  purr();
+  if (save.kl[w].hals === 'gloeckchen') klingel();
+  if (text) kzSagt(text);
+}
+function kzTierTakt(w, dt) {
+  const t = kz.tier[w];
+  if (t.ziel) {
+    const dx = t.ziel[0] - t.x,
+      dy = t.ziel[1] - t.y,
+      d = Math.hypot(dx, dy),
+      weg = 235 * dt;
+    if (d <= weg) {
+      [t.x, t.y] = t.ziel;
+      t.ziel = null;
+      t.f = 'sit';
+      t.um = 0;
+    } else {
+      t.x += (dx / d) * weg;
+      t.y += (dy / d) * weg;
+      t.f = Math.floor(kz.zeit / 105) % 2 ? 'lauf1' : 'lauf2';
+      if (Math.abs(dx) > 4) t.um = dx > 0 ? 1 : 0;
+    }
+  } else if (t.bis < kz.zeit) {
+    const b = kz.art ? kz.ding : null;
+    t.um = 0;
+    t.f = 'sit';
+    if (b) {
+      // hinterherschauen
+      const dx = b.x - t.x;
+      t.f = dx < -34 ? 'left' : dx > 34 ? 'right' : 'up';
+    } else if ((kz.zeit / 1000 + (w === 'fina' ? 1.7 : 0)) % 4 < 0.15) t.f = 'blink';
+  }
+  const e = mk('sz_' + w, 'cat sz');
+  zeige(e, w, t.f, t.x, t.y, kzGroesse(t.y), t.um);
+  e.style.zIndex = Math.round(t.y / 10);
+}
+// mit der Pfote schlagen; Fina sitzt rechts und schlägt nach links, also gespiegelt
+function kzKlaps(w, nach, dann) {
+  const lv = kz,
+    um = kz.tier[w].x > nach ? 1 : 0;
+  kzPose(w, 'klaps1', 200, um);
+  setTimeout(() => {
+    if (kz !== lv) return;
+    kzPose(w, 'klaps2', 260, um);
+    dann();
+  }, 170);
+}
+// ---------- Spielzeuge ----------
+const kzTeil = (id, bild, x, y, w, z, dreh = 0) => {
+    const e = mk(id, 'zg sz kzd');
+    if (!e.dataset.b) {
+      e.dataset.b = 1;
+      e.style.cssText = kzBild(bild);
+    }
+    put(e, x, y, w, w, z);
+    e.style.transform = `rotate(${dreh}deg)`;
+    return e;
+  },
+  kzFaden = (id, inhalt, z) => {
+    let e = $(id);
+    if (!e) {
+      $('field').insertAdjacentHTML('beforeend', `<svg id="${id}" class="faden sz kzd" viewBox="0 0 360 540"></svg>`);
+      e = $(id);
+    }
+    e.style.zIndex = z;
+    e.innerHTML = inhalt;
+  };
+const KZSPIEL = {
+  feder(dt) {
+    const b = kz.ding,
+      boden = kzBoden(),
+      frei = !kz.finger;
+    if (frei && !quiet()) {
+      // ohne Finger schaukeln die Federn sanft weiter
+      b.zx += (180 + Math.sin(kz.zeit / 1500) * 62 - b.zx) * dt * 1.5;
+      b.zy += (boden - 122 + Math.sin(kz.zeit / 830) * 16 - b.zy) * dt * 1.5;
+    } else if (!frei) {
+      b.zx = Math.max(24, Math.min(336, kz.finger[0]));
+      b.zy = Math.max(120, Math.min(boden - 14, kz.finger[1] - 12));
+    }
+    b.vx = (b.vx + (b.zx - b.x) * 130 * dt) * Math.exp(-9 * dt);
+    b.vy = (b.vy + (b.zy - b.y) * 130 * dt) * Math.exp(-9 * dt);
+    b.x += b.vx * dt;
+    b.y += b.vy * dt;
+    const dreh = Math.max(-55, Math.min(55, b.vx * 0.12)),
+      a = (dreh * Math.PI) / 180,
+      ox = b.x + Math.sin(a) * 25,
+      oy = b.y - Math.cos(a) * 25,
+      sx = b.zx + 44,
+      sy = Math.max(34, b.zy - 142);
+    kzFaden(
+      'kz_angel',
+      `<path d="M${sx + 118} ${sy - 42}L${sx} ${sy}" stroke="#8a5a2c" stroke-width="9"/><path d="M${sx + 118} ${sy - 43}L${sx} ${sy - 1}" stroke="#e0a53a" stroke-width="5.500"/><path d="M${sx} ${sy}Q${(sx + ox) / 2 - 12} ${(sy + oy) / 2 + 12} ${ox} ${oy}" stroke="#fff6e6" stroke-width="2.200"/>`,
+      52,
+    );
+    kzTeil('kz_ding', 2, b.x, b.y, 70, 53, -dreh);
+    for (const w of kz.wer) {
+      const t = kz.tier[w];
+      if (!kzFrei(w)) continue;
+      const dx = b.x - t.x,
+        nah = Math.abs(dx) < 92 && Math.abs(dx) > 14 && b.y > t.y - 148;
+      if (nah && kz.zeit > (t.pause || 0)) {
+        t.pause = kz.zeit + 520 + Math.random() * 500;
+        t.fern = 0;
+        kzKlaps(w, b.x, () => {
+          if (Math.abs(b.x - t.x) > 105) return;
+          b.vx += Math.sign(b.x - t.x || 1) * 420;
+          b.vy -= 160;
+          note(880 + Math.random() * 180, 0, 0.035, 0.12);
+          if (++t.treffer % 6 === 0) {
+            const lv = kz;
+            setTimeout(() => {
+              if (kz === lv && kz.art === 'feder')
+                kzFroh(
+                  w,
+                  w === 'marli'
+                    ? zufall(['Der kleine Muck hat die Feder. Fast.', 'Marli lässt die Federn gewinnen. Aus Höflichkeit.'])
+                    : zufall([
+                        'Schnodder: sechs Treffer, null Federn.',
+                        'Fina übt für den großen Vogel. Er weiß noch nichts davon.',
+                      ]),
+                );
+            }, 300);
+          }
+        });
+      } else if (Math.abs(dx) > 118 && kz.finger && !quiet()) {
+        // zu weit weg: nach einem Moment hinterher, aber nicht durch die andere hindurch
+        t.fern += dt;
+        const o = kz.tier[KZWEITE[w]],
+          x = b.x - Math.sign(dx) * 72,
+          links = w === 'marli';
+        if (t.fern > 0.5 && (links ? x < o.x - 104 : x > o.x + 104) && x > 40 && x < 320) {
+          t.fern = 0;
+          kzGeh(w, x, boden);
+        }
+      } else t.fern = 0;
+    }
+  },
+  wolle(dt) {
+    const b = kz.ding,
+      boden = kzBoden(),
+      v = Math.hypot(b.vx, b.vy);
+    b.x += b.vx * dt;
+    b.y += b.vy * dt;
+    b.dreh += b.vx * dt * 2.2;
+    if (b.x < 26 || b.x > 334) {
+      b.vx *= -0.7;
+      b.x = Math.max(26, Math.min(334, b.x));
+      note(240, 0, 0.05, 0.1);
+    }
+    if (b.y < boden - 62 || b.y > boden + 22) {
+      b.vy *= -0.6;
+      b.y = Math.max(boden - 62, Math.min(boden + 22, b.y));
+    }
+    const brems = Math.exp(-1.15 * dt);
+    b.vx *= brems;
+    b.vy *= brems;
+    const l = kz.spur.at(-1);
+    if (v > 12 && (!l || Math.hypot(l[0] - b.x, l[1] - b.y) > 9)) {
+      // der Faden liegt leicht gewellt am Boden
+      const n = (kz.fadenNr = (kz.fadenNr || 0) + 1);
+      kz.spur.push([b.x, b.y + 12 + Math.sin(n * 0.42) * 4]);
+      if (kz.spur.length > 90) kz.spur.shift();
+    }
+    const g0 = 50 * (0.75 + (b.y - boden + 62) * 0.004);
+    if (kz.spur.length > 1)
+      kzFaden(
+        'kz_faden',
+        `<path d="M${[...kz.spur, [b.x, b.y + 12]].map(p => p.map(Math.round).join(' ')).join('L')}" stroke="#f0bb3a" stroke-width="3.500"/>`,
+        9,
+      );
+    kzTeil('kz_ding', 3, b.x, b.y - g0 * 0.2, g0, Math.round(b.y / 10) + 1, b.dreh);
+    const w = kz.jagd;
+    if (!w) return;
+    const t = kz.tier[w],
+      dx = b.x - t.x;
+    if (t.bis > kz.zeit) return;
+    if (Math.abs(dx) > 74 && !quiet()) {
+      kzGeh(w, Math.max(42, Math.min(318, b.x - Math.sign(dx) * 56)), Math.max(boden - 34, Math.min(boden, b.y - 6)));
+    } else if (!t.ziel && (v < 120 || quiet())) {
+      if (kz.stups > 0 && Math.abs(dx) < 110) {
+        kz.stups--;
+        kzKlaps(w, b.x, () => {
+          const r = b.x > 270 ? -1 : b.x < 90 ? 1 : Math.sign(dx) || 1;
+          b.vx = r * (170 + Math.random() * 130);
+          b.vy = (Math.random() - 0.5) * 70;
+          SFX.plop();
+        });
+      } else if (v < 25) {
+        kz.jagd = '';
+        kzFroh(
+          w,
+          w === 'marli'
+            ? zufall([
+                'Marli hat das Knäuel erlegt. Es hat sich kaum gewehrt.',
+                'Der kleine Muck bringt es nicht zurück. So läuft das nicht.',
+              ])
+            : zufall(['Fina hat gewonnen. Das Knäuel ist jetzt länger als vorher.', 'Schnodder strickt. Auf ihre Weise.']),
+        );
+      }
+    }
+  },
+  ball(dt) {
+    const b = kz.ding,
+      boden = kzBoden(),
+      f = kz.wurf;
+    if (f) {
+      f.t += dt / f.dauer;
+      const t = Math.min(1, f.t);
+      b.x = f.von + (f.nach - f.von) * t;
+      b.h = Math.sin(t * Math.PI) * f.hoch;
+      b.dreh += (f.nach - f.von) * dt * 1.8;
+      if (t === 1) {
+        kz.wurf = null;
+        b.h = 0;
+        [2093, 2637].forEach((n, i) => note(n, i * 0.06, 0.03, 0.25));
+        f.dann();
+      }
+    }
+    b.y = boden + 14;
+    mk('kz_schatten', 'kzs sz kzd').style.cssText = `left:${b.x - 17}px;top:${b.y - 2}px;opacity:${1 - b.h / 160};z-index:9`;
+    kzTeil('kz_ding', 4, b.x, b.y - 14 - b.h, 48, 42, b.dreh);
+  },
+  kissen() {
+    const b = kz.ding,
+      boden = kzBoden();
+    if (kz.finger) {
+      b.x = Math.max(36, Math.min(324, kz.finger[0]));
+      b.y = Math.max(boden - 70, Math.min(boden + 24, kz.finger[1] + 8));
+    }
+    const wippt = kz.rausch && !quiet() ? Math.sin(kz.zeit / 170) * 5 : 0;
+    kzTeil('kz_ding', 5, b.x, b.y - 8, 78, 42, -7 + wippt);
+  },
+};
+const kzWirf = (nach, hoch, dauer, dann) => (kz.wurf = { von: kz.ding.x, nach, hoch, dauer, t: 0, dann });
+// Klingelball: ein paar Mal hin und her, dann duckt sich eine weg
+function kzPass(w, noch) {
+  const an = KZWEITE[w],
+    lv = kz,
+    t = kz.tier[an],
+    vor = t.x + (an === 'marli' ? 56 : -56);
+  kzKlaps(w, t.x, () => {
+    if (noch > 0 || quiet()) {
+      kzWirf(vor, 78, 0.62, () => {
+        if (noch > 0) kzPass(an, noch - 1);
+        else kzBallEnde(an);
+      });
+      return;
+    }
+    kzWirf(an === 'marli' ? 22 : 338, 150, 0.8, () => kzWirf(180, 46, 0.7, () => kzWirf(180, 14, 0.3, () => kzBallEnde(w))));
+    setTimeout(() => {
+      if (kz === lv && kz.art === 'ball') kzPose(an, 'duck', 900);
+    }, 260);
+  });
+}
+function kzBallEnde(w) {
+  kz.ruht = 0;
+  kzFroh(
+    w,
+    w === 'marli'
+      ? zufall(['Punkt für Marli. Sie hat selbst gezählt.', 'Der kleine Muck verbeugt sich innerlich.'])
+      : zufall(['Punkt für Fina. Der Ball sieht das auch so.', 'Schnodder gewinnt drei zu Miau.']),
+  );
+}
+// Duftkissen: schnuppern, kurz selig sein
+function kzSchnupper(w) {
+  const lv = kz,
+    t = kz.tier[w],
+    b = kz.ding,
+    dann = (ms, fn) =>
+      setTimeout(() => {
+        if (kz === lv && kz.art === 'kissen') fn();
+      }, ms);
+  kz.rausch = 1;
+  b.x = t.x + 2;
+  b.y = kzBoden() + 20;
+  kzPose(w, 'duck', 1100);
+  kzSagt(`${NAMES[w]} schnuppert …`, 0);
+  noise0();
+  dann(1100, () => {
+    kzPose(w, 'dusel', 3600);
+    purr();
+    kzSagt(
+      w === 'marli'
+        ? zufall(['Marli ist kurz nicht erreichbar.', 'Der kleine Muck sieht gerade sehr viele Leckerlis.'])
+        : zufall(['Schnodder schwebt. Bitte nicht wecken.', 'Fina hat soeben das Kissen geheiratet.']),
+      5200,
+    );
+    hearts(t.x, t.y - 95, $('field'));
+  });
+  dann(2700, () => purr());
+  dann(4700, () => {
+    kzFroh(w);
+    kz.rausch = 0;
+  });
+}
+const noise0 = () => {
+  if (audio()) [0, 0.28, 0.56].forEach(a => noise(a, 0.13, 0.05, 'bandpass', 1500, 0.8));
+};
+// ---------- Takt und Finger ----------
+function kzTakt(jetztMs) {
+  if (!kz) return;
+  if (szene !== kz || !g || !g.home) {
+    kzZu(1);
+    return;
+  }
+  const dt = Math.min(0.045, Math.max(0.001, (jetztMs - (kz.letzter || jetztMs)) / 1000));
+  kz.letzter = jetztMs;
+  kz.zeit += dt * 1000;
+  if (kz.art) KZSPIEL[kz.art](dt);
+  for (const w of kz.wer) kzTierTakt(w, dt);
+  if (kz.textBis && performance.now() > kz.textBis) kzSagt(kz.art ? KZEUG[kz.art].text : 'Womit möchtet ihr spielen?', 0);
+  requestAnimationFrame(kzTakt);
+}
+const kzPunkt = ev => {
+    const r = $('field').getBoundingClientRect();
+    return [(ev.clientX - r.left) / scale, (ev.clientY - r.top) / scale];
+  },
+  kzKatzeBei = (x, y) => kz.wer.find(w => Math.abs(kz.tier[w].x - x) < 46 && y < kz.tier[w].y + 6 && y > kz.tier[w].y - 118);
+$('stage').addEventListener('pointerdown', ev => {
+  if (!kz) return;
+  const p = kzPunkt(ev),
+    b = kz.ding,
+    trifft = b && Math.hypot(b.x - p[0], b.y - 12 - (b.h || 0) - p[1]) < 48;
+  kz.start = [...p, performance.now()];
+  if (kz.art === 'feder') kz.finger = p;
+  else if (kz.art === 'kissen' && trifft && !kz.rausch) kz.finger = p;
+  else if (kz.art === 'wolle' && trifft) kz.greift = 1;
+  else if (kz.art === 'ball' && (trifft || !kzKatzeBei(...p))) {
+    if (kz.ruht || kz.wurf) return;
+    kz.ruht = 1;
+    const w = (kz.dran = KZWEITE[kz.dran]);
+    kzWirf(kz.tier[w].x + (w === 'marli' ? 56 : -56), 62, 0.55, () => kzPass(w, quiet() ? 1 : 3 + Math.floor(Math.random() * 3)));
+  } else {
+    const w = kzKatzeBei(...p);
+    if (w && kzFrei(w)) kzFroh(w);
+  }
+});
+addEventListener('pointermove', ev => {
+  if (kz && kz.finger) kz.finger = kzPunkt(ev);
+});
+const kzLos = ev => {
+  if (!kz) return;
+  const war = kz.finger;
+  kz.finger = null;
+  if (kz.art === 'kissen' && war && !kz.rausch) {
+    const b = kz.ding,
+      p = kz.start,
+      getippt = Math.hypot(b.x - p[0], b.y - p[1]) < 26,
+      nah = kz.wer.slice().sort((x, y) => Math.abs(kz.tier[x].x - b.x) - Math.abs(kz.tier[y].x - b.x))[0];
+    if (getippt) kzSchnupper((kz.dran = KZWEITE[kz.dran]));
+    else if (Math.abs(kz.tier[nah].x - b.x) < 62) kzSchnupper(nah);
+  }
+  if (kz.art === 'wolle' && kz.greift) {
+    kz.greift = 0;
+    const q = kzPunkt(ev),
+      b = kz.ding,
+      ms = Math.max(60, performance.now() - kz.start[2]);
+    let vx = ((q[0] - kz.start[0]) / ms) * 1000,
+      vy = ((q[1] - kz.start[1]) / ms) * 1000;
+    if (Math.hypot(q[0] - kz.start[0], q[1] - kz.start[1]) < 12) {
+      // nur getippt: weg von der Seite, auf der man es berührt hat
+      vx = (b.x > 240 ? -1 : b.x < 120 ? 1 : b.x < q[0] ? -1 : 1) * 330;
+      vy = -30;
+    }
+    const v = Math.hypot(vx, vy) || 1,
+      m = Math.min(quiet() ? 170 : 470, Math.max(150, v)) / v;
+    b.vx = vx * m;
+    b.vy = vy * m * 0.35;
+    kz.spur = [];
+    const alt = $('kz_faden');
+    if (alt) alt.remove();
+    kz.stups = 2 + Math.floor(Math.random() * 2);
+    kz.jagd = kz.dran = KZWEITE[kz.dran];
+    SFX.plop();
+  }
+};
+addEventListener('pointerup', kzLos);
+addEventListener('pointercancel', kzLos);
+$('klr').onclick = ev => {
+  const b = ev.target.closest('[data-zeug]');
+  if (b) kzNimm(b.dataset.zeug);
+};
+$('kzf').onclick = () => kzZu();
 
 // ---------- geheim/gemeinsam.js ----------
 // Geheimnisse: In manchen Räumen passiert auf der Startseite etwas, wenn man die richtige Stelle antippt.
@@ -8108,7 +8764,7 @@ function run(ev, from) {
   }, t + 80);
 }
 function petAt(x, y, r) {
-  if (schmuckTipp(x, y)) return;
+  if (schmuckTipp(x, y) || (g.home && kzTipp(x, y))) return;
   if (szene && szene.schlaf) {
     const q = szene.schlaf.getBoundingClientRect(),
       a = (q.left + q.width / 2 - r.left) / scale,
@@ -8144,7 +8800,7 @@ function petAt(x, y, r) {
 let swipe = null,
   swiped = 0;
 $('stage').addEventListener('pointerdown', ev => {
-  if (g && g.home) swipe = [ev.clientX, ev.clientY];
+  if (g && g.home && !kz) swipe = [ev.clientX, ev.clientY];
 });
 addEventListener('pointerup', ev => {
   if (!swipe) return;
@@ -8159,9 +8815,11 @@ addEventListener('pointerup', ev => {
 addEventListener('pointercancel', () => (swipe = null));
 $('field').addEventListener('click', ev => {
   if (g && g.home) {
-    if (Date.now() - swiped < 350) return;
+    if (kz || Date.now() - swiped < 350) return;
     const r = $('field').getBoundingClientRect();
-    petAt((ev.clientX - r.left) / scale, (ev.clientY - r.top) / scale, r);
+    const x = (ev.clientX - r.left) / scale,
+      y = (ev.clientY - r.top) / scale;
+    petAt(x, y, r);
     return;
   }
   if (!g) return;
@@ -10421,6 +11079,10 @@ window.goBack = () => {
     home();
     return 'ok';
   }
+  if (kz) {
+    kzZu();
+    return 'ok';
+  }
   if ($('game').hidden) return 'exit';
   $('back').click();
   return 'ok';
@@ -10437,6 +11099,10 @@ window.testing = {
     return licht;
   },
   spielSzene,
+  get kz() {
+    return kz;
+  },
+  kzTruheY,
   geheimnis,
   fell,
   klZelle,

@@ -132,6 +132,10 @@ Alles zusammen kostet 744 Sterne, das sind mindestens 248 Levels: 636 für Ablag
 - Wiederholen bringt keine neuen Stücke, kann aber die Sterne verbessern.
 - Ein angefangenes neues Level wird solange in `park` aufgehoben.
 
+## Spielzeugkiste
+
+Auf der Startseite steht ab Level 2 in jedem Raum eine Truhe. Darin liegen vier Spielzeuge zum Ziehen, Anstupsen, Antippen und Schieben. Es gibt weder Sterne noch Aufgaben, und auf Levels, Sterne und Album hat die Truhe keinen Einfluss. Zimmerwechsel, Optionen oder „Fertig gespielt“ räumen alles auf.
+
 ## Geheimnisse
 
 Auf der Startseite lösen fünf Stellen eine kleine Geschichte aus: Kühlschrank (`K`), Kamin (`R`), Fenster im Schlafzimmer (`S`), Frosch am Teich (`T`) und der Knochenmeister (`C`). Sie sind Bausteine `GEHEIM.X`. Das Album zeigt für unentdeckte ein Rätsel, sobald es das nötige Einrichtungsstück gibt. In Levels gibt es keine Geheimnisse.

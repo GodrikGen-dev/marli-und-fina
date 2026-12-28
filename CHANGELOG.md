@@ -2,6 +2,12 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 7.7 (32) – 28. Dezember 2026
+
+- Spielzeugkiste auf der Startseite: Federangel, Wollknäuel, Klingelball und Duftkissen, in jedem Raum, von Anfang an und ohne Ziel
+- Marli und Fina schauen hinterher, schlagen mit der Pfote, rennen dem Knäuel nach und tragen dabei ihre Accessoires
+- Im ruhigen Modus geht es gemächlich zu, dann rennt niemand
+
 ## 7.6 (31) – 27. Dezember 2026
 
 - Neues Sonderlevel „Eichhörnchen-Post“ im Baumhaus: Ein Eichhörnchen wünscht sich ein Ding nach dem anderen und zieht damit seinen Korb am Seil hoch. Zum Dank schickt es Marli und Fina etwas herunter

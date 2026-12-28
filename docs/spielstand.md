@@ -36,6 +36,7 @@ Beim Start gewinnt die Kopie mit dem neueren Zeitstempel `at`.
 | `geh` | entdeckte Geheimnisse der Startseite |
 | `hs` | Highscore: meiste erfüllte Wünsche in einem Durchgang |
 | `kl` | Accessoires: gekaufte Teile und was Marli und Fina tragen |
+| `kiste` | 1, sobald die Spielzeugkiste einmal offen war |
 | `eier` | Eiersuche an Ostern: Jahr und gefundene Eier |
 | `tkarte` | in welchem Jahr die Glückwunschkarte eines Tages zuletzt kam |
 | `at` | Zeitstempel der letzten Speicherung |

@@ -1,7 +1,7 @@
-v 31
+v 32
 min 10
-name 7.6
-note Neu: Im Album wartet ein weiteres Sonderlevel, sobald ihr weit genug seid. Und unter Einrichten gibt es einen Kleiderschrank für Marli und Fina!
+name 7.7
+note Neu: Auf der Startseite steht jetzt eine Truhe. Schaut mal hinein! Marli und Fina freuen sich schon. Dazu, falls noch nicht entdeckt: der Kleiderschrank unter Einrichten und ein weiteres Sonderlevel im Album.
 f f156cf1e21ab0f7a373f225067527325ed78e0ae10dc95b8685de566b86ce74b 209754 bad.webp
 f 8ad985cb7815a2bbfef3c390c47dffbc6d90e8adb6e85743fecc17c7cd5d467c 230992 balkon.webp
 f 1799e03e087a18b9fc873735806aca513bcec87651be902797739b0eee16c230 23292 basket.webp
@@ -18,7 +18,7 @@ f 070ae6a500a60987f78ad4ae04c43116759dca15d8e6a5d58ac7567b1af0a656 15976 fundx.w
 f 4bf5f27bf9e0c695f8832010d807018251cef24a55f985586e01fd7fa653018f 177962 garten.webp
 f d0b30da816b1e8b1ae04becf892c05e15efaf1ff4e3d2ffc5e4323bb7e35224b 75896 girlanden.webp
 f 7f4b6cfe25bd82affb96a0f2ba8b8d5c104c86748743b2c3380010a331d11269 106258 gratin.webp
-f daf404b9400562b34c049cf93944a2a22ed1aa48bb81d3b709c2bebf29b519c2 378650 index.html
+f e085a0a4e213c10c82015ad0e9510f034a5c370e706335a0ed9c74793bc75187 399375 index.html
 f 28e0b5d6f9d1688d9b874c8ddc826490221f0449545b929aadf38897cc85bf41 13780 karton.webp
 f 7b7d39490457eb5eb9bd2ef5466c20ac3d4980f8b0128f0b04910133e887eb49 178116 kleid_blumen.webp
 f 037ba3999adf6612512e54aafb3d804043741985a56467503431521dd9c4da3b 136676 kleid_brille.webp
@@ -76,6 +76,7 @@ f 94e950e898b49ca6be85e572c1ced68a20d14ad79256c3e4894067fedc0ee435 255316 sonder
 f e7e44201881ea1b0c87fa29225bef366df0fb020e9de22ee6e078cd79c6b3ee5 162016 sonder2.webp
 f 9aaa6979020a0da6838449a60beb79f97747cb1f24faefa6fd2f5a832546232c 171006 spieldinge.webp
 f 50664af4218e6b0c2c91d87899ad84f37d0d83de2b0bc17b9cba09f1f228058c 186602 spiele.webp
+f 8ca205beddca60db051554d648ad500a362ead2f7da738b61ba06c6bb9217995 93520 spielzeug.webp
 f ac9f5ab02816481f6d7a24512f2095b95384fd646b753ce0a33d8d55dcd5316c 309008 stube.webp
 f 1df99ef894fb2f484bab642449e45a871e1cbb3433aca6adbe160e53f64f9e6d 170064 teich.webp
 f 7395d37862159c294bd41999b856d511944b4bf0d515ac79fe9623e600c480b3 210622 teichdinge.webp
