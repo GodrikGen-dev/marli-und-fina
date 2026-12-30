@@ -150,4 +150,4 @@ Auf der Startseite steht ab Level 2 in jedem Raum eine Truhe. Darin liegen vier 
 
 ## Geheimnisse
 
-Auf der Startseite lösen fünf Stellen eine kleine Geschichte aus: Kühlschrank (`K`), Kamin (`R`), Fenster im Schlafzimmer (`S`), Frosch am Teich (`T`) und der Knochenmeister (`C`). Sie sind Bausteine `GEHEIM.X`. Das Album zeigt für unentdeckte ein Rätsel, sobald es das nötige Einrichtungsstück gibt. In Levels gibt es keine Geheimnisse.
+Auf der Startseite lösen acht Stellen eine kleine Geschichte aus: Kühlschrank (`K`), Kamin (`R`), Fenster im Schlafzimmer (`S`), Frosch am Teich (`T`), der Knochenmeister (`C`), Bücherregal (`L`), Vogelhaus (`G`) und Zitronenbäumchen (`B`). Mehr als eines pro Raum gibt es nicht. Sie sind Bausteine `GEHEIM.X`. Das Album zeigt für unentdeckte ein Rätsel, sobald es das nötige Einrichtungsstück gibt. In Levels gibt es keine Geheimnisse.

@@ -2764,7 +2764,9 @@ h2,
   opacity: 0;
 }
 #home #field {
-  transition: translate 0.8s;
+  transition:
+    translate 0.8s,
+    scale 0.8s;
 }
 #hoehle {
   transition: translate 0.8s;
@@ -2997,6 +2999,80 @@ h2,
   background: var(--gold);
   font-size: 15px;
 }
+#home.geheim #truhe {
+  visibility: hidden;
+}
+#sz_buch,
+#sz_tor,
+#sz_s1,
+#sz_s2,
+#sz_salat,
+.kueken {
+  position: absolute;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+#sz_buch {
+  transform-origin: 50% 82%;
+}
+#sz_buch.klappt {
+  animation: klappt 0.8s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+@keyframes klappt {
+  from {
+    transform: scale(0.9, 0.12);
+  }
+}
+.kueken {
+  transform-origin: 50% 80%;
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.6, 0.6, 1),
+    opacity 0.15s;
+}
+.kueken.weg {
+  transform: scale(0.4) translateY(30%);
+  opacity: 0;
+}
+.kueken.drin {
+  clip-path: inset(0 0 38% 0);
+}
+.herein {
+  animation: herein 0.9s ease-out;
+}
+@keyframes herein {
+  from {
+    transform: translateX(190px);
+  }
+  40% {
+    transform: translate(110px, -9px);
+  }
+  70% {
+    transform: translate(48px, 0);
+  }
+  85% {
+    transform: translate(20px, -6px);
+  }
+}
+.hinaus {
+  transition: transform 0.6s ease-in;
+  transform: translateX(260px);
+}
+.steht {
+  transform-origin: 50% 80%;
+  animation: klappt 0.5s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+.faellt {
+  animation: faellt 0.7s ease-in;
+}
+@keyframes faellt {
+  from {
+    transform: translateY(-190px) rotate(-30deg);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(-60px) rotate(18deg);
+  }
+}
 .zg {
   position: absolute;
   pointer-events: none;
@@ -3142,7 +3218,7 @@ h2,
 <details class="fo" id="ftage"><summary>Eure Tage</summary><div><p>Marli und Fina denken gern an eure besonderen Tage.</p><div id="etage"></div><p id="etm" role="status"></p><p class="klein">Die Daten bleiben nur auf diesem Gerät. Nach einem Handywechsel bitte neu eintragen.</p></div></details>
 <details class="fo" id="fcode"><summary>Handy wechseln</summary><div><p>Mit diesem Code geht es auf einem anderen Gerät weiter:</p><b id="code"></b><button id="cp">Code kopieren</button><div id="mv"><input id="in" maxlength="120" autocomplete="off" autocapitalize="characters" placeholder="Code eingeben" aria-label="Spielstand-Code"><button id="ok" class="gold">Laden</button></div><p id="cm" role="status"></p></div></details>
 <details class="fo" id="fres"><summary>Neu anfangen</summary><div><p id="rt"></p><button id="rs1" class="red">Alles löschen …</button><div id="rs2" hidden><button id="rno">Abbrechen</button><button id="ryes" class="red"></button></div></div></details>
-<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.9</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
+<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 8.0</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
 
 <main id="album" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Sammelalbum</h2><b id="ac"></b></div><div id="ap"></div></main>
 <main id="deko" hidden><div id="dtop"><button id="dback" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Einrichten</h2><b class="sn" id="bal"></b></div><div id="view" tabindex="0" aria-label="Vorschau des Zimmers"><div id="vr"></div></div><div id="drooms"></div><div id="dtabs"></div><div id="cards"></div><button id="buy" class="gold"></button></main>
@@ -4195,6 +4271,12 @@ function toCode(done, stars, deco) {
 }
 function fromCode(t) {
   t = t.toUpperCase().replace(/[^0-9A-Z]/g, '');
+  if (t.length === 68) {
+    if (![...t].every(c => ABC.includes(c))) return null;
+    const r = fromCode(t.slice(0, 64)),
+      geh = r && readGeheim2(t.slice(0, 64), t.slice(64));
+    return geh ? { ...r, geh: { ...r.geh, ...geh } } : null;
+  }
   if (t.length === 64) {
     if (![...t].every(c => ABC.includes(c))) return null;
     const r = fromCode(t.slice(0, 56)),
@@ -4412,24 +4494,27 @@ function readMem(first, t) {
   }
   return mem;
 }
-// Geheimnisse der Startseite, Reihenfolge im Code; neue nur hinten anfügen
-const GEHEIMR = 'KRSTC',
-  geheimBits = s => [...GEHEIMR].reduce((v, q, i) => v + ((s.geh || {})[q] ? 1 << i : 0), 0);
-// Codeteil für Fundstücke und Andenken aus dem großen Garten, dazu die entdeckten Geheimnisse. Ganz oben steht das Andenken
-// im Baumhaus, damit ist dieser Teil voll: Ein sechstes Geheimnis braucht einen neuen Platz
+// Geheimnisse der Startseite, Reihenfolge im Code. GEHEIM1 teilt sich einen Codeteil mit dem Teich und ist voll,
+// neue nur hinten an GEHEIM2 anfügen (Platz für zwölf)
+const GEHEIM1 = 'KRSTC',
+  GEHEIM2 = 'LGB',
+  GEHEIMR = GEHEIM1 + GEHEIM2,
+  geheimBits = (s, l = GEHEIM1) => [...l].reduce((v, q, i) => v + ((s.geh || {})[q] ? 1 << i : 0), 0);
+// Codeteil für Fundstücke und Andenken aus dem großen Garten, dazu die ersten fünf Geheimnisse. Ganz oben steht das Andenken
+// im Baumhaus, damit ist dieser Teil voll
 const teichCode = (first, s) => {
-  const v = (((s.mem.H || 0) << GEHEIMR.length) + geheimBits(s)) * 21 + s.alb.T * 3 + (s.mem.T || 0);
+  const v = (((s.mem.H || 0) << GEHEIM1.length) + geheimBits(s)) * 21 + s.alb.T * 3 + (s.mem.T || 0);
   return '-' + enc4(v * 256 + check(first.replace(/-/g, ''), v));
 };
 function readTeich(first, t) {
   const a = [...t].reduce((v, c) => v * 32 + ABC.indexOf(c), 0),
     v = a >> 8;
-  return (a & 255) === check(first, v) && v < (3 * 21) << GEHEIMR.length
+  return (a & 255) === check(first, v) && v < (3 * 21) << GEHEIM1.length
     ? [
         Math.floor((v % 21) / 3),
         v % 3,
-        Object.fromEntries([...GEHEIMR].filter((_, i) => (Math.floor(v / 21) >> i) & 1).map(q => [q, 1])),
-        Math.floor(v / 21) >> GEHEIMR.length,
+        Object.fromEntries([...GEHEIM1].filter((_, i) => (Math.floor(v / 21) >> i) & 1).map(q => [q, 1])),
+        Math.floor(v / 21) >> GEHEIM1.length,
       ]
     : null;
 }
@@ -4483,11 +4568,20 @@ function readKleid(first, t, u) {
   }
   return kl;
 }
+// letzter Codeteil: die Geheimnisse der zweiten Runde
+function readGeheim2(first, t) {
+  const a = [...t].reduce((v, c) => v * 32 + ABC.indexOf(c), 0),
+    v = a >> 8;
+  return (a & 255) === check(first, v) && v < 1 << GEHEIM2.length
+    ? Object.fromEntries([...GEHEIM2].filter((_, i) => (v >> i) & 1).map(q => [q, 1]))
+    : null;
+}
 // der ganze Code aus einem Spielstand; spätere Teile gibt es nur, wenn sie gebraucht werden
 function ganzerCode(done, stars, s) {
   const hat = l => l.some(k => (s.own[k] || []).length),
     alb = Object.values(s.alb).some(x => x),
-    kleid = !!((s.kl || {}).own || []).length || reiseZahl(s.mem) > 0,
+    geh2 = geheimBits(s, GEHEIM2),
+    kleid = geh2 > 0 || !!((s.kl || {}).own || []).length || reiseZahl(s.mem) > 0,
     neu = kleid || hat(DRAUSSEN.flat()),
     spiel = neu || !!(s.deco > 90 || s.alb.C || (s.mem || {}).C),
     teich = spiel || geheimBits(s) > 0 || !!(s.alb.T || (s.mem || {}).T || (s.mem || {}).H),
@@ -4505,6 +4599,7 @@ function ganzerCode(done, stars, s) {
   if (spiel) c += spielCode(c, s);
   if (neu) for (const l of DRAUSSEN) c += packe(c, l, s.own, s.look);
   if (kleid) c += kleidCode(c, s.kl || nackt(), s.mem);
+  if (geh2) c += mitPruef(c, geh2);
   return c;
 }
 
@@ -7559,7 +7654,8 @@ let geheimNr = 0;
 function geheimAus() {
   geheimNr++;
   $('home').classList.remove('geheim');
-  $('field').style.translate = '';
+  $('field').style.translate = $('field').style.scale = '';
+  for (const n of ['noah', 'napf']) if ($(n)) $(n).style.visibility = '';
   const h = $('hoehle');
   if (h) h.style.translate = '';
 }
@@ -7621,6 +7717,36 @@ async function geheimWurf(S, e, a, b, w, hoch = 40, n = 18) {
     await S.ms(30);
   }
 }
+// Bild aus einem Bogen mit n mal m Feldern
+const bogen = (datei, n, m, i) =>
+    `background:url(${datei}.webp) ${((i % n) / (n - 1)) * 100}% ${m > 1 ? (Math.floor(i / n) / (m - 1)) * 100 : 0}%/${n * 100}% ${m * 100}% no-repeat`,
+  kleintier = i => bogen('kleintiere', 6, 2, i),
+  buchBild = i => bogen('papierbuch', 4, 1, i);
+// auf niedrigen Bildschirmen rückt eine Szene, die bis y reicht, etwas nach oben
+const szenenHub = y => Math.min(0, $('hbot').offsetTop / scale - 14 - y);
+// Katze läuft von a nach b, beides in Bildpunkten des Zimmers: [x, y, Größe]
+async function geheimLauf(S, who, a, b, tempo = 1) {
+  const n = Math.max(3, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / (13 * tempo)));
+  for (let i = 0; i <= n; i++) {
+    const p = a.map((v, k) => v + ((b[k] - v) * i) / n);
+    zeige(S.el(who), who, i % 6 < 3 ? 'lauf1' : 'lauf2', p[0], p[1] - Math.abs(Math.sin(i * 0.8)) * 5, p[2], b[0] > a[0]);
+    await S.ms(34);
+  }
+}
+// schlafende Katze, die sitzende verschwindet so lange
+function geheimSchlaf(S, who, x, y, w, z = 6) {
+  S.el(who).hidden = true;
+  const e = mk('sz_nap_' + who, 'cat nap sz');
+  fell(e, who, 'nap', who + '_nap.webp');
+  put(e, x, y, w, w, z);
+  hut(e, who, 'nap');
+  return e;
+}
+const geheimWach = (S, who) => {
+  const e = $('sz_nap_' + who);
+  if (e) e.remove();
+  S.el(who).hidden = false;
+};
 const geheimTeil = (id, klasse, stil = '') => {
   const e = mk(id, klasse + ' sz');
   if (stil) e.style.cssText = stil;
@@ -7652,6 +7778,9 @@ const HINWEIS = {
   f_drache: 'Manchmal zieht er wieder in den Kamin.',
   f_sternglas: 'Ein Stern fehlt. Er kommt bestimmt noch am Fenster vorbei.',
   f_fischglas: 'Der Frosch am Ufer springt manchmal zu Besuch ins Wasser.',
+  f_schnee: 'Im Regal steht ein Buch, in dem auch so ein kleines Zimmer wohnt.',
+  f_ei: 'Und im Vogelhaus piepst es neuerdings.',
+  f_glas: 'Damit sieht man sogar, was unter dem Zitronenbäumchen passiert.',
   f_geist: 'Er behauptet, eine Figur im Regal habe ihn angeblinzelt.',
 };
 
@@ -8040,6 +8169,345 @@ GEHEIM.C = {
     S.pose('fina', 'happy', [mitteX(1.3) + 1.65, 0, 1.3]);
     if (g.home) $('hi').textContent = 'Der Knochenmeister guckt wieder, als wäre nichts gewesen.';
     await S.ms(2200);
+  },
+};
+
+// ---------- geheim/L-papierbuch.js ----------
+GEHEIM.L = {
+  name: 'Das Buch, das aufklappt',
+  raetsel: 'Eine Geschichte hier kennt euch beide schon.',
+  bild: () => buchBild(1),
+  ab: 10,
+  wo: [[-4.45, 3.3, -5.4], 46, 84],
+  start: 'Im Regal wackelt ein Buch.',
+  ruhig: 'Ein Buch ist aufgeklappt. Darin steht euer Wohnzimmer, aus Papier.',
+  async szene(S) {
+    const hub = szenenHub(478),
+      M = [72, 352 + hub, 1.15],
+      F = [292, 346 + hub, 1.15],
+      Y = 392 + hub,
+      katze = (w, f, p, um) => zeige(S.el(w), w, f, ...p, um),
+      buch = geheimTeil('sz_buch', 'szd'),
+      seite = i => (buch.style.background = buchBild(i).slice(11)),
+      setz = (x, y, w, z = 8) => put(buch, x, y, w, w, z);
+    $('napf').style.visibility = 'hidden';
+    katze('marli', 'sit', M, true);
+    katze('fina', 'sit', F);
+    buch.style.cssText = buchBild(0);
+    const regal = at([-4.45, 3.3, -5.0]);
+    setz(regal.x, regal.y, 44);
+    for (let i = 0; i < 6; i++) {
+      buch.style.rotate = (i % 2 ? 9 : -9) + 'deg';
+      if (i % 2) note(196, 0, 0.05, 0.12);
+      await S.ms(130);
+    }
+    katze('marli', 'left', M, true);
+    katze('fina', 'left', F);
+    for (let i = 0; i <= 20; i++) {
+      const t = i / 20;
+      buch.style.rotate = (1 - t) * 26 - (t < 1 ? 8 : 0) + 'deg';
+      setz(regal.x + (180 - regal.x) * t, regal.y + (Y - regal.y) * t - Math.sin(t * Math.PI) * 46, 44 + 150 * t);
+      await S.ms(26);
+    }
+    buch.style.rotate = '';
+    bonk();
+    katze('marli', 'up', M, true);
+    katze('fina', 'up', F);
+    sagt('Hoppla. Ein Buch ist aus dem Regal gerutscht.');
+    await S.ms(1700);
+    katze('marli', 'left', M, true);
+    katze('fina', 'left', F);
+    seite(1);
+    setz(180, Y, 250);
+    buch.classList.add('klappt');
+    [523, 659, 784, 988, 1175].forEach((f, i) => note(f, i * 0.09, 0.07, 0.6));
+    await S.ms(1500);
+    sagt('Moment, das ist ja unser Zimmer! Mit uns drin!');
+    await S.ms(2600);
+    // Fina geht nach vorn und stupst
+    const V = [294, 384 + hub, 1.2];
+    buch.style.zIndex = 6;
+    katze('fina', 'sit', V, true);
+    await S.ms(500);
+    sagt('Fina stupst die kleine Fina an.');
+    for (let i = 0; i < 2; i++) {
+      setz(174 + i * 4, Y, 250, 6);
+      katze('fina', 'klaps1', V, true);
+      await S.ms(260);
+      katze('fina', 'klaps2', V, true);
+      seite(2);
+      note(880, 0, 0.05, 0.15);
+      await S.ms(420);
+      seite(1);
+      await S.ms(320);
+    }
+    katze('fina', 'left', V);
+    await S.ms(900);
+    seite(3);
+    [1175, 988].forEach((f, i) => note(f, i * 0.1, 0.06, 0.2));
+    katze('fina', 'dusel', V);
+    sagt('Die kleine Fina stupst zurück.');
+    await S.ms(700);
+    seite(1);
+    await S.ms(1500);
+    katze('fina', 'blink', V);
+    await S.ms(500);
+    // Marli macht dem Buch ein Ende
+    await geheimLauf(S, 'marli', M, [150, 392 + hub, 1.25], 0.7);
+    katze('fina', 'left', V);
+    seite(0);
+    setz(168, 418 + hub, 250, 6);
+    buch.classList.remove('klappt');
+    SFX.plop();
+    geheimSchlaf(S, 'marli', 166, 366 + hub, 205, 8);
+    await S.ms(500);
+    purr();
+    sagt('Marli liegt auf dem Buch. Die Lesestunde ist beendet.');
+    await S.ms(3600);
+    geheimWach(S, 'marli');
+    katze('marli', 'happy', [110, 372 + hub, 1.2], true);
+    for (let i = 0; i <= 18; i++) {
+      const t = i / 18;
+      setz(
+        168 + (regal.x - 168) * t,
+        418 + hub + (regal.y - 418 - hub) * t - Math.sin(t * Math.PI) * 40,
+        250 - 206 * t,
+        t > 0.8 ? 3 : 8,
+      );
+      await S.ms(28);
+    }
+    note(392, 0, 0.08, 0.2);
+    sagt('Das Buch steht wieder im Regal. Nachts blättert es manchmal um.');
+    await S.ms(400);
+    buch.style.opacity = 0;
+    await S.ms(2500);
+  },
+};
+
+// ---------- geheim/G-kueken.js ----------
+// Küken: 0/1 gelb, 2/3 orange, 4/5 hell, jeweils Schnabel zu und auf
+const piep = (h = 0, at = 0) => {
+  note(1568 + h * 130, at, 0.045, 0.08);
+  note(1976 + h * 130, at + 0.07, 0.035, 0.07);
+};
+GEHEIM.G = {
+  name: 'Neue Nachbarn',
+  raetsel: 'Drei kleine Schnäbel sind hier eingezogen.',
+  bild: () => kleintier(1),
+  ab: 37,
+  wo: [[-4.55, 3.2, -4.2], 30, 36],
+  start: 'Im Vogelhaus raschelt es.',
+  ruhig: 'Piep! Aus dem Vogelhaus schauen drei Küken.',
+  async szene(S) {
+    const hub = szenenHub(470),
+      M = [110, 345 + hub, 1.2],
+      F = [222, 345 + hub, 1.2],
+      katze = (w, f, p, um) => zeige(S.el(w), w, f, ...p, um),
+      haus = [
+        [28, 165],
+        [43, 139],
+        [14, 138],
+      ],
+      kueken = [0, 1, 2].map(i => geheimTeil('sz_kueken' + i, 'szd kueken')),
+      setz = (i, x, y, w, z = 5) => put(kueken[i], x, y, w, w, z),
+      schnabel = (i, auf) => (kueken[i].style.background = kleintier(i * 2 + (auf ? 1 : 0)).slice(11)),
+      piepst = async (l, ms = 170) => {
+        for (const i of l) {
+          schnabel(i, 1);
+          piep(i);
+          await S.ms(ms);
+          schnabel(i, 0);
+          await S.ms(ms * 0.6);
+        }
+      },
+      flug = async (i, a, b, wa, wb, z) => {
+        for (let k = 0; k <= 22; k++) {
+          const t = k / 22;
+          schnabel(i, k % 4 < 2);
+          setz(i, a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - Math.sin(t * Math.PI) * 54, wa + (wb - wa) * t, z);
+          await S.ms(28);
+        }
+        schnabel(i, 0);
+        piep(i);
+      };
+    if ($('noah')) $('noah').style.visibility = 'hidden';
+    katze('marli', 'sit', M);
+    katze('fina', 'sit', F);
+    kueken.forEach((e, i) => {
+      schnabel(i, 0);
+      setz(i, ...haus[i], 25);
+      e.classList.add('weg');
+    });
+    kueken[0].classList.add('drin');
+    await S.ms(500);
+    piep(0);
+    katze('marli', 'left', M);
+    katze('fina', 'left', F);
+    await S.ms(500);
+    // näher an das Vogelhaus heran
+    $('field').style.translate = `0 ${112 * scale * -1.8}px`;
+    $('field').style.scale = '2.8';
+    await S.ms(1000);
+    for (const i of [0, 2, 1]) {
+      kueken[i].classList.remove('weg');
+      await S.ms(260);
+      await piepst([i, i]);
+    }
+    sagt('Piep! Im Vogelhaus ist jemand eingezogen.');
+    await S.ms(500);
+    await piepst([1, 0, 2, 0]);
+    await S.ms(1100);
+    $('field').style.translate = $('field').style.scale = '';
+    await S.ms(1000);
+    const NO = [225, 425 + hub],
+      hund = geheimTeil('sz_noah', 'cat nap herein'),
+      hundBild = i => {
+        hund.style.backgroundImage = 'url(noah.webp)';
+        hund.style.backgroundSize = '300% 100%';
+        hund.style.backgroundPosition = i * 50 + '% 0';
+      };
+    hundBild(1);
+    put(hund, NO[0], NO[1], 240, 240, 8);
+    hut(hund, 'noah', 'noah');
+    sagt('Marli und Fina sind mucksmäuschenstill. Noah passt auf.');
+    await S.ms(1500);
+    await piepst([2, 1]);
+    for (const [w, p] of [
+      ['fina', F],
+      ['marli', M],
+    ]) {
+      katze(w, 'blink', p);
+      await S.ms(700);
+    }
+    geheimSchlaf(S, 'marli', 92, 322 + hub, 150);
+    await S.ms(600);
+    geheimSchlaf(S, 'fina', 262, 318 + hub, 150);
+    await S.ms(600);
+    hundBild(0);
+    sagt('Aufpassen macht müde.');
+    await S.ms(1300);
+    const sitz = [
+      [200, 384 + hub],
+      [238, 373 + hub],
+      [276, 380 + hub],
+    ];
+    kueken[0].classList.remove('drin');
+    for (const i of [0, 1, 2]) await flug(i, haus[i], sitz[i], 25, 50, 9);
+    await S.ms(500);
+    sagt('Alle schlafen. Fast alle.');
+    for (let r = 0; r < 2; r++) {
+      await piepst([0, 2, 1], 210);
+      await S.ms(500);
+    }
+    await S.ms(1200);
+    for (const i of [2, 1, 0]) await flug(i, sitz[i], haus[i], 50, 25, 5);
+    kueken.forEach(e => e.classList.add('weg'));
+    geheimWach(S, 'marli');
+    geheimWach(S, 'fina');
+    katze('marli', 'happy', M);
+    katze('fina', 'left', F);
+    hundBild(2);
+    sagt('Zurück ins Vogelhaus. Morgen wird weitergepiepst.');
+    await S.ms(2500);
+    hund.classList.add('hinaus');
+    await S.ms(600);
+  },
+};
+
+// ---------- geheim/B-schneckenrennen.js ----------
+GEHEIM.B = {
+  name: 'Das große Schneckenrennen',
+  raetsel: 'Unter den Zitronen wird gerannt. Man muss nur genau hinsehen.',
+  bild: () => kleintier(6),
+  ab: 44,
+  wo: [[-4.75, 2.9, -3.9], 40, 38],
+  start: 'Unter dem Zitronenbäumchen wird es sportlich.',
+  ruhig: 'Zwei Schnecken laufen um die Wette. Es kann noch dauern.',
+  async szene(S) {
+    const hub = szenenHub(474),
+      M = [122, 318 + hub, 1.1],
+      F = [226, 320 + hub, 1.1],
+      katze = (w, f, p, um) => zeige(S.el(w), w, f, ...p, um),
+      bild = (id, i, x, y, w, z) => {
+        const e = geheimTeil(id, 'szd', kleintier(i));
+        put(e, x, y, w, w, z);
+        return e;
+      };
+    $('napf').style.visibility = 'hidden';
+    katze('marli', 'sit', M);
+    katze('fina', 'sit', F);
+    const tor = bild('sz_tor', 11, 292, 372 + hub, 165, 5);
+    tor.classList.add('steht');
+    note(392, 0, 0.09, 0.2);
+    note(523, 0.12, 0.09, 0.3);
+    await S.ms(600);
+    // [Bild, Breite, Höhe über dem Boden, Ebene]: Nummer 1 läuft vorn, Nummer 2 dahinter
+    const L = [
+        [bild('sz_s1', 6, -60, 426 + hub, 92, 9), 92, 426 + hub, 9],
+        [bild('sz_s2', 7, -60, 386 + hub, 86, 8), 86, 386 + hub, 8],
+      ],
+      ort = [-50, -58];
+    let n = 0;
+    const kriech = async (ziel, tempo, beimSchritt) => {
+      for (let i = 0; i < 700 && ort.some((x, k) => x < ziel[k]); i++) {
+        n++;
+        L.forEach(([e, w, y, z], k) => {
+          if (ort[k] < ziel[k]) ort[k] += tempo * (1 + 0.75 * Math.sin(n / 13 + k * 3.1));
+          const d = Math.sin(n / 4 + k * 2) * 0.045;
+          put(e, ort[k], y, w, w, z);
+          e.style.transform = `scale(${1 + d},${1 - d})`;
+        });
+        if (beimSchritt) beimSchritt(i);
+        await S.ms(40);
+      }
+    };
+    katze('marli', 'left', M);
+    katze('fina', 'left', F);
+    await kriech([56, 48], 3.2);
+    sagt('Auf die Plätze, fertig …');
+    [523, 523, 1047].forEach((f, i) => setTimeout(() => $('sz_s1') && note(f, 0, 0.09, i > 1 ? 0.6 : 0.2), i * 600));
+    await S.ms(1500);
+    sagt('… gaaanz langsam los!');
+    await kriech([66, 60], 0.45);
+    // Marli hält nicht lange durch
+    katze('marli', 'blink', M);
+    await kriech([72, 68], 0.45);
+    geheimSchlaf(S, 'marli', 88, 318 + hub, 150);
+    sagt('Fina fiebert mit. Marli ist nach zwei Zentimetern eingeschlafen.');
+    await kriech([176, 192], 0.95, i => {
+      if (i % 9 === 0) katze('fina', i % 18 ? 'bettel2' : 'bettel1', F);
+      if (i % 54 === 0) meow(1.15);
+    });
+    const blatt = bild('sz_salat', 8, 258, 428 + hub, 120, 7);
+    blatt.classList.add('faellt');
+    katze('fina', 'left', F);
+    await S.ms(700);
+    sagt('Kurz vor dem Ziel: ein Salatblatt!');
+    // beide drehen sich zum Blatt
+    L.forEach(([e], k) => {
+      e.style.transition = 'transform .5s, translate .6s';
+      e.style.transform = `rotate(${k ? 14 : -5}deg)`;
+      e.style.translate = k ? '6px 8px' : '4px 4px';
+    });
+    await S.ms(1100);
+    for (let i = 0; i < 9; i++) {
+      L.forEach(([e], k) => (e.style.transform = `rotate(${(k ? 14 : -5) + (i % 2 ? 4 : 0)}deg)`));
+      if (i % 2 && audio()) noise(0, 0.05, 0.05, 'bandpass', 2400, 1.5);
+      if (i === 3 || i === 6) blatt.style.background = kleintier(i === 3 ? 9 : 10).slice(11);
+      await S.ms(330);
+    }
+    katze('fina', 'happy', F);
+    SFX.done();
+    sagt('Beide haben gewonnen. Es gibt Salat für alle.');
+    await S.ms(2600);
+    geheimWach(S, 'marli');
+    katze('marli', 'blink', M);
+    await S.ms(500);
+    katze('marli', 'sit', M);
+    sagt('Marli wacht auf und fragt, wann es endlich losgeht.');
+    await S.ms(2800);
+    document.querySelectorAll('#sz_tor,#sz_s1,#sz_s2,#sz_salat').forEach(e => (e.style.opacity = 0));
+    await S.ms(500);
   },
 };
 

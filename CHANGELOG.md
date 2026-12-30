@@ -2,6 +2,12 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 8.0 (35) – 30. Dezember 2026
+
+- Drei neue Geheimnisse auf der Startseite: das Buch, das aufklappt (Bücherregal), neue Nachbarn (Vogelhaus) und das große Schneckenrennen (Zitronenbäumchen). Damit sind es acht
+- Das Album zeigt auch für sie erst ein Rätsel. Drei weitere Fundstücke geben einen Hinweis, sobald ihre Albumseite voll ist
+- Der Code für den Handywechsel bekommt dafür bei Bedarf eine Vierergruppe mehr. Alle bisherigen Codes bleiben gültig
+
 ## 7.9 (34) – 30. Dezember 2026
 
 - Das Spiel hat jetzt eigene Musik. Sie läuft als nahtlose Schleife auf der Startseite und in den Levels
