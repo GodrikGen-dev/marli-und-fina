@@ -2,6 +2,13 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 7.9 (34) – 30. Dezember 2026
+
+- Das Spiel hat jetzt eigene Musik. Sie läuft als nahtlose Schleife auf der Startseite und in den Levels
+- Im Level beginnt sie mit der Melodie. Nach einem Drittel kommt das Klavier dazu, nach zwei Dritteln das Schlagzeug. Schneller wird sie nie
+- Lautstärkeregler in den Optionen. Der Tonknopf im Level schaltet auch die Musik stumm
+- Bei Gewinnmelodien und Geheimnissen wird die Musik kurz leiser, beim Froschkonzert schweigt sie
+
 ## 7.8 (33) – 28. Dezember 2026
 
 - Neue Urlaubsreise in drei Etappen: „Koffer packen“, „Strandtag“ und „Berghütte“. Sie steht im Album, sobald das Schlafzimmer fertig eingerichtet ist

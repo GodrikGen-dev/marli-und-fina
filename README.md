@@ -2,7 +2,7 @@
 
 Ein gemütliches Aufräumspiel fürs Handy, auf Deutsch, ohne Werbung, ohne Käufe und ohne Tracking. Zwei Katzen helfen dabei, mehr oder weniger.
 
-Aktuelle Version: **7.8** (interne Nummer 33), siehe [CHANGELOG](CHANGELOG.md)
+Aktuelle Version: **7.9** (interne Nummer 34), siehe [CHANGELOG](CHANGELOG.md)
 
 ![Der Balkon, einer von zehn Räumen](docs/bilder/balkon.webp)
 
@@ -16,6 +16,7 @@ Im Zimmer liegt ein Haufen Dinge. Drei Körbe zeigen, was sie haben möchten. Ma
 - Eine Spielzeugkiste zum Spielen zwischendurch, ganz ohne Ziel
 - 102 Dinge und ein Sammelalbum mit 54 Fundstücken und Sonderlevels
 - Eine Urlaubsreise in drei Etappen mit zwei eigenen Orten und zehn Urlaubsdingen
+- Eigene Musik, die im Level mitwächst, mit Lautstärkeregler
 - 19 Möbel und Flächen in je zwei weiteren Farben, bezahlt mit erspielten Sternen
 - Läuft vollständig ohne Internet
 
@@ -32,6 +33,7 @@ Eine Installation, ein Server oder ein Bauschritt ist nicht nötig. Der Spielsta
 | --- | --- |
 | `spiel/index.html` | das komplette Spiel: Oberfläche, Regeln, Klänge und Schrift in einer Datei |
 | `spiel/paket_*.html` | Bilder der Räume, gebündelt je Raum und Farbstück |
+| `spiel/paket_musik_*.html` | die Musik, je Ebene eine Datei |
 | `spiel/*.webp` | Katzen, Dinge und Fundstücke |
 | `spiel/update.txt`, `spiel/update.sig` | signierte Dateiliste für die Updates der Android-App |
 | `docs/` | technische Dokumentation |

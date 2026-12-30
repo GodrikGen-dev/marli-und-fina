@@ -29,6 +29,7 @@ Beim Start gewinnt die Kopie mit dem neueren Zeitstempel `at`.
 | `alb`, `fn` | Fundstücke je Raum (`X`: geheimes Extra, 0 oder 1) und Level des Funds |
 | `seen`, `big`, `albneu` | schon gezeigte Hinweise |
 | `sound`, `voice`, `vib`, `calm`, `light`, `pause` | Einstellungen |
+| `mus`, `musalt` | Lautstärke der Musik von 0 bis 10 und die vor dem Stummschalten |
 | `merk` | Level, bei dem zuletzt an den Code erinnert oder er kopiert wurde |
 | `tage` | eigene Tage als Monat und Tag, `g` Geburtstag, `h` Hochzeitstag. Nur auf dem Gerät, nie im Code |
 | `vor` | Levels ohne neues Stück, die vor dem großen Garten gespielt wurden |

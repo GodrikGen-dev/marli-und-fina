@@ -1,7 +1,7 @@
-v 33
+v 34
 min 10
-name 7.8
-note Neu: Marli und Fina verreisen! Im Album wartet eine kleine Urlaubsreise, sobald ihr weit genug seid. Und auf der Startseite steht eine Truhe zum Spielen, falls ihr sie noch nicht entdeckt habt.
+name 7.9
+note Neu: Das Spiel hat jetzt eigene Musik! Wie laut sie ist oder ob sie aus sein soll, stellst du in den Optionen ein.
 f 23e5b5ac25d96c0a0d0e6d39fe5b100f746330abf4bdab3915a76a19f5ae040a 17110 aufA0.webp
 f f156cf1e21ab0f7a373f225067527325ed78e0ae10dc95b8685de566b86ce74b 209754 bad.webp
 f 8ad985cb7815a2bbfef3c390c47dffbc6d90e8adb6e85743fecc17c7cd5d467c 230992 balkon.webp
@@ -19,7 +19,7 @@ f 070ae6a500a60987f78ad4ae04c43116759dca15d8e6a5d58ac7567b1af0a656 15976 fundx.w
 f 4bf5f27bf9e0c695f8832010d807018251cef24a55f985586e01fd7fa653018f 177962 garten.webp
 f d0b30da816b1e8b1ae04becf892c05e15efaf1ff4e3d2ffc5e4323bb7e35224b 75896 girlanden.webp
 f 7f4b6cfe25bd82affb96a0f2ba8b8d5c104c86748743b2c3380010a331d11269 106258 gratin.webp
-f ea1d9e251e0306264788c1af8e071d8dcb2387be3f75a8a10f5b7a078c70b3d5 413507 index.html
+f b94da4057006b0992ceb4a475681a78b6c55e3b8ba4f8fe9be545c86564eded3 418510 index.html
 f 28e0b5d6f9d1688d9b874c8ddc826490221f0449545b929aadf38897cc85bf41 13780 karton.webp
 f 7b7d39490457eb5eb9bd2ef5466c20ac3d4980f8b0128f0b04910133e887eb49 178116 kleid_blumen.webp
 f 037ba3999adf6612512e54aafb3d804043741985a56467503431521dd9c4da3b 136676 kleid_brille.webp
@@ -73,6 +73,9 @@ f a61ab7574e7b53c5974979b7c6700535fa826724a8ff695ea69bc125c143a51d 661489 paket_
 f cfcd1205862985c2fc367b5393e8c752c31c95073b78a68b7d8490674075f9bb 1565467 paket_T.html
 f b6fd0f32b9405ca6195c04ddf5b03e70a9029bb440ea20e9813760991c73eb30 253467 paket_T_o.html
 f 3bcc02d75666c5e326bd3fa433b58419474c0f5122485137513ce8b2716c7de2 716939 paket_T_r.html
+f cd7b95fac89f26886641ce9fc9ea1dcf71c894dc0e42ae4d0ab7b6972019e77c 1843194 paket_musik_klavier.html
+f 8f725d1b8bf0a8ef401cfd61fa93d58bdd097b68426b08fffe8588e251df5cdf 1843194 paket_musik_melodie.html
+f 8a8497b34eebe1731a92b5d0a50d901ea118f70e5b101774bbb7415467906238 1152101 paket_musik_schlag.html
 f dfbb50044184cc84438a17e8871a6af5b6aaa5ccd39e4676a3ca0bc75a04f15e 247912 schlaf.webp
 f 94e950e898b49ca6be85e572c1ced68a20d14ad79256c3e4894067fedc0ee435 255316 sonder.webp
 f e7e44201881ea1b0c87fa29225bef366df0fb020e9de22ee6e078cd79c6b3ee5 162016 sonder2.webp

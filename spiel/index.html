@@ -930,6 +930,17 @@ h2,
 .sw[aria-checked='true'] i::after {
   left: 26px;
 }
+.mus {
+  border-radius: 16px;
+}
+.mus input {
+  flex: none;
+  width: 46%;
+  max-width: 220px;
+  height: 40px;
+  accent-color: #f5a030;
+  touch-action: pan-y;
+}
 .fo {
   margin-top: 9px;
   border-radius: 16px;
@@ -3131,7 +3142,7 @@ h2,
 <details class="fo" id="ftage"><summary>Eure Tage</summary><div><p>Marli und Fina denken gern an eure besonderen Tage.</p><div id="etage"></div><p id="etm" role="status"></p><p class="klein">Die Daten bleiben nur auf diesem Gerät. Nach einem Handywechsel bitte neu eintragen.</p></div></details>
 <details class="fo" id="fcode"><summary>Handy wechseln</summary><div><p>Mit diesem Code geht es auf einem anderen Gerät weiter:</p><b id="code"></b><button id="cp">Code kopieren</button><div id="mv"><input id="in" maxlength="120" autocomplete="off" autocapitalize="characters" placeholder="Code eingeben" aria-label="Spielstand-Code"><button id="ok" class="gold">Laden</button></div><p id="cm" role="status"></p></div></details>
 <details class="fo" id="fres"><summary>Neu anfangen</summary><div><p id="rt"></p><button id="rs1" class="red">Alles löschen …</button><div id="rs2" hidden><button id="rno">Abbrechen</button><button id="ryes" class="red"></button></div></div></details>
-<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.8</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
+<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 7.9</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
 
 <main id="album" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Sammelalbum</h2><b id="ac"></b></div><div id="ap"></div></main>
 <main id="deko" hidden><div id="dtop"><button id="dback" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Einrichten</h2><b class="sn" id="bal"></b></div><div id="view" tabindex="0" aria-label="Vorschau des Zimmers"><div id="vr"></div></div><div id="drooms"></div><div id="dtabs"></div><div id="cards"></div><button id="buy" class="gold"></button></main>
@@ -4776,6 +4787,8 @@ const $ = i => document.getElementById(i),
 let save = {
     stars: {},
     sound: true,
+    mus: 5, // Lautstärke der Musik, 0 bis 10
+    musalt: 5, // Lautstärke vor dem Stummschalten
     cur: null,
     deco: 0,
     seen: [],
@@ -5135,7 +5148,10 @@ const SFX = {
       note(392, 0.1);
     }
   },
-  win: () => [392, 523, 659, 784, 1047, 1319].forEach((f, i) => note(f, i * 0.11, 0.16, 1)),
+  win: () => {
+    musikLeiser(2600);
+    [392, 523, 659, 784, 1047, 1319].forEach((f, i) => note(f, i * 0.11, 0.16, 1));
+  },
   plop: () => {
     note(220, 0.3, 0.17, 0.25);
     if (audio()) noise(0.32, 0.09, 0.14, 'lowpass', 600);
@@ -5175,6 +5191,123 @@ const wuff = () => {
 const zisch = (...a) => {
   if (audio()) noise(...a);
 };
+
+// ---------- spiel/musik.js ----------
+// Musik: drei gleich lange Ebenen laufen immer gleichzeitig, eingeblendet wird nur, was gerade passt.
+// Auf der Startseite spielt der ganze Song. Im Level beginnt die Melodie allein, dann kommen Klavier und Schlagzeug dazu.
+// Einzelheiten und Vorgaben für neue Stücke stehen in docs/musik.md.
+const LIED = { lang: 256 / 3, rand: 0.5, schlagAb: 64 }, // Sekunden: Schleife, Vorlauf in der Datei, Beginn der letzten acht Takte
+  EBENEN = ['melodie', 'klavier', 'schlag', 'schlagLevel'],
+  LAUT = v => 0.9 * (v / 10) ** 2;
+let musikNr = 0, // läuft oder lädt gerade
+  musikZug = null, // Lautstärke je Ebene
+  musikHaupt = null,
+  musikSoll = '',
+  musikDuck = 0;
+// Anteil der Dinge, die schon aufgeräumt sind
+function fortschritt() {
+  const d = g.items.filter(i => !isFund(i.t));
+  return d.length ? d.filter(i => i.at === 'gone').length / d.length : 0;
+}
+// welche Ebenen jetzt klingen sollen, dazu die Gesamtlautstärke
+function musikMischung() {
+  if (g && !g.home && !$('game').hidden) {
+    const art = (g.sp && SONDERLEVEL[g.sp].musik) || '';
+    if (art === 'aus') return [0, 0, 0, 0, 0.8];
+    const p = art === 'leise' ? 0 : fortschritt();
+    return [1, p >= 1 / 3 ? 1 : 0, 0, p >= 2 / 3 ? 1 : 0, art === 'leise' ? 0.5 : 0.8];
+  }
+  return [1, 1, 1, 0, $('home').classList.contains('geheim') ? 0.4 : 1];
+}
+function musikMisch() {
+  if (!musikZug) return;
+  const m = musikMischung(),
+    laut = LAUT(save.mus) * m[4] * (Date.now() < musikDuck ? 0.35 : 1),
+    soll = m.slice(0, 4).join() + '|' + laut;
+  if (soll === musikSoll) return;
+  musikSoll = soll;
+  musikZug.forEach((z, i) => z.gain.setTargetAtTime(m[i], ac.currentTime, 1.1));
+  musikHaupt.gain.setTargetAtTime(laut, ac.currentTime, 0.25);
+}
+// kurz leiser, damit eine Gewinnmelodie Platz hat
+function musikLeiser(ms) {
+  musikDuck = Date.now() + ms;
+  musikMisch();
+}
+async function musikDatei(name) {
+  const b = await ladePaket('musik_' + name);
+  if (!b || !b.mp3) throw new Error(name);
+  const roh = atob(b.mp3),
+    u = new Uint8Array(roh.length);
+  for (let i = 0; i < roh.length; i++) u[i] = roh.charCodeAt(i);
+  delete PAKET['musik_' + name];
+  try {
+    // 30 kHz genügen für ein Handy und sparen ein Drittel Speicher
+    return await new OfflineAudioContext(2, 1, 30000).decodeAudioData(u.buffer.slice(0));
+  } catch (e) {
+    return ac.decodeAudioData(u.buffer);
+  }
+}
+async function musikAn() {
+  if (!save.mus || !audio('mus') || musikNr) return;
+  musikNr = 1;
+  try {
+    const puffer = [];
+    for (const n of EBENEN.slice(0, 3)) puffer.push(await musikDatei(n));
+    puffer.push(puffer[2]);
+    musikHaupt = ac.createGain();
+    musikHaupt.gain.value = 0;
+    musikHaupt.connect(ac.destination);
+    const t = ac.currentTime + 0.1;
+    musikZug = puffer.map((p, i) => {
+      const s = ac.createBufferSource(),
+        z = ac.createGain(),
+        ab = LIED.rand + (i === 3 ? LIED.schlagAb : 0);
+      s.buffer = p;
+      s.loop = true;
+      s.loopStart = ab;
+      s.loopEnd = LIED.rand + LIED.lang;
+      z.gain.value = musikMischung()[i];
+      s.connect(z).connect(musikHaupt);
+      s.start(t, ab);
+      return z;
+    });
+    musikSoll = '';
+    musikMisch();
+  } catch (e) {
+    musikNr = 0; // beim nächsten Antippen noch einmal versuchen
+  }
+}
+setInterval(musikMisch, 500);
+// Browser erlauben Ton erst nach dem ersten Antippen
+for (const n of ['pointerup', 'click', 'keydown'])
+  addEventListener(
+    n,
+    () => {
+      if (save.mus && (!musikNr || (ac && ac.state !== 'running'))) musikAn();
+    },
+    true,
+  );
+document.addEventListener('visibilitychange', () => {
+  if (!ac) return;
+  if (document.hidden) ac.suspend();
+  else if (musikZug && save.mus) ac.resume();
+});
+const musikSatz = () => (save.mus ? 'Lautstärke' : 'Aus');
+function musikRegler() {
+  const e = document.createElement('label');
+  e.className = 'sw mus';
+  e.innerHTML = `<span>Musik<small>${musikSatz()}</small></span><input type="range" min="0" max="10" step="1" value="${save.mus}" aria-label="Lautstärke der Musik">`;
+  e.querySelector('input').oninput = ev => {
+    save.mus = +ev.target.value;
+    e.querySelector('small').textContent = musikSatz();
+    store();
+    sound();
+    musikAn();
+    musikMisch();
+  };
+  $('sws').prepend(e);
+}
 
 // ---------- spiel/startseite.js ----------
 const say = (t, ms = 2600) => {
@@ -5616,6 +5749,7 @@ function options() {
     ([k, t, d]) =>
       `<button class="sw" role="switch" aria-checked="${!!save[k]}" data-k="${k}"><span>${t}<small>${d}</small></span><i></i></button>`,
   ).join('');
+  musikRegler();
   eureTage();
   mycode();
   resetUi(0);
@@ -5750,17 +5884,23 @@ $('ok').onclick = () => {
   $('cm').textContent = `Geladen. Weiter mit Level ${r.done + 1}.`;
 };
 const sound = () => {
-  const any = save.sound || save.voice;
+  const any = save.sound || save.voice || save.mus;
   $('snd').innerHTML =
     `<svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="${any ? 'M16 8q4 4 0 8M19 5q7 7 0 14' : 'M16 9l6 6M22 9l-6 6'}" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg>`;
   $('snd').setAttribute('aria-pressed', any);
 };
 $('snd').onclick = () => {
-  const on = !(save.sound || save.voice);
+  const on = !(save.sound || save.voice || save.mus);
   save.sound = save.voice = on;
+  if (!on && save.mus) save.musalt = save.mus;
+  save.mus = on ? save.musalt || 5 : 0;
   sound();
   store();
-  if (on) SFX.in();
+  musikMisch();
+  if (on) {
+    SFX.in();
+    musikAn();
+  }
 };
 
 // ---------- spiel/level.js ----------
@@ -9849,6 +9989,7 @@ SONDERLEVEL.S = {
   ],
   keineSzenen: true,
   stilleKatzen: true,
+  musik: 'leise',
   aufbau: () => dunkel(),
   nachKatzen: () => augen(),
   zeigerRunter(x, y) {
@@ -10133,6 +10274,7 @@ function froschHuepf(k, leise) {
   store();
 }
 SONDERLEVEL.T = {
+  musik: 'aus',
   name: 'Froschkonzert',
   raum: 'den Teich',
   koerbe: [10, 14], // normal, golden
@@ -10426,6 +10568,7 @@ const pling = k => {
   note(f * 1.5, 0.08, 0.09, 0.22);
 };
 SONDERLEVEL.C = {
+  musik: 'leise',
   name: 'Highscore',
   raum: 'das Spielzimmer',
   koerbe: [11, 14], // normal, golden
@@ -11587,6 +11730,13 @@ window.testing = {
   EAT,
   SWAT,
   note,
+  musik: () => ({
+    an: !!musikZug,
+    zustand: ac && ac.state,
+    soll: musikMischung(),
+    ist: musikZug && [...musikZug, musikHaupt].map(z => z.gain.value),
+    p: g && g.items ? fortschritt() : 0,
+  }),
 };
 sound();
 applySet();
