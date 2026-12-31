@@ -474,6 +474,7 @@ h2,
   border: 3px solid var(--cream);
 }
 #ac {
+  flex: none;
   margin-left: auto;
   margin-right: 6px;
   color: var(--sun);
@@ -761,6 +762,11 @@ h2,
 }
 .ptop h2 {
   font-size: 23px;
+}
+@media (max-width: 350px) {
+  .ptop h2 {
+    font-size: 20px;
+  }
 }
 .page p {
   color: #cdd6ef;
@@ -2724,7 +2730,7 @@ h2,
     animation: none !important;
   }
 }
-@media (max-width: 359px) {
+@media (max-width: 379px) {
   .etag {
     grid-template-columns: auto 1fr;
   }
@@ -2989,6 +2995,8 @@ h2,
 #ap .geh b {
   display: block;
   font-size: 16px;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 #ap .geh button {
   flex: none;
@@ -2998,6 +3006,19 @@ h2,
   border-radius: 12px;
   background: var(--gold);
   font-size: 15px;
+}
+@media (max-width: 350px) {
+  #ap .geh i {
+    width: 42px;
+    height: 42px;
+  }
+  #ap .geh b {
+    font-size: 15px;
+  }
+  #ap .geh button {
+    padding: 9px 8px;
+    font-size: 14px;
+  }
 }
 #home.geheim #truhe {
   visibility: hidden;
@@ -3214,11 +3235,11 @@ h2,
 <main id="levels" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Levels</h2></div><p id="dt"></p><div id="bar2"><i id="dp"></i></div><div id="lf"></div><p id="lh" hidden></p><div id="lv"></div><button id="mlv">Mehr anzeigen</button></main>
 
 <main id="opts" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Optionen</h2></div><div id="sws"></div>
-<details class="fo"><summary>So geht’s</summary><div><ul><li>Tippe auf Dinge, die ein Korb haben möchte. Die Punkte zeigen, wie viele noch fehlen.</li><li>Dunklere Dinge liegen unter anderen. Räum erst das Obere weg.</li><li>Was kein Korb braucht, kommt auf die Ablage. Antippen legt es zurück ins Zimmer.</li><li>Schlafende Katzen weckst du durch Antippen. Kisten und Schubladen mit Pfote lassen sich öffnen.</li><li>Drei Sterne gibt es, wenn du nichts zurücklegst. Mit Sternen richtest du das Zuhause ein.</li><li>Manchmal liegt ganz unten ein glitzerndes Fundstück. Es kommt ins Sammelalbum. Was du übersiehst, taucht später wieder auf, auch wenn du alte Levels noch einmal spielst.</li><li>Ab drei Fundstücken eines Raums kann im Album ein Sonderlevel warten. Zur Belohnung gibt es ein Andenken fürs Zimmer.</li><li>„Tipp“ und „Mischen“ kosten nichts.</li><li>Nach 30 und 60 Minuten schlagen die Katzen eine Pause vor. Das lässt sich oben abschalten.</li></ul></div></details>
+<details class="fo"><summary>So geht’s</summary><div><ul><li>Tippe auf Dinge, die ein Korb haben möchte. Die Punkte zeigen, wie viele noch fehlen.</li><li>Dunklere Dinge liegen unter anderen. Räum erst das Obere weg.</li><li>Was kein Korb braucht, kommt auf die Ablage. Antippen legt es zurück ins Zimmer.</li><li>Schlafende Katzen weckst du durch Antippen. Kisten und Schubladen mit Pfote lassen sich öffnen.</li><li>Drei Sterne gibt es, wenn du nichts zurücklegst. Mit Sternen richtest du das Zuhause ein.</li><li>Manchmal liegt ganz unten ein glitzerndes Fundstück. Es kommt ins Sammelalbum. Was du übersiehst, taucht später wieder auf, auch wenn du alte Levels noch einmal spielst.</li><li>Ab drei Fundstücken eines Raums kann im Album ein Sonderlevel warten. Zur Belohnung gibt es ein Andenken fürs Zimmer.</li><li>„Tipp“ und „Mischen“ kosten nichts.</li><li>Nach jeder halben Stunde schlagen die Katzen eine Pause vor. Das lässt sich oben abschalten.</li></ul></div></details>
 <details class="fo" id="ftage"><summary>Eure Tage</summary><div><p>Marli und Fina denken gern an eure besonderen Tage.</p><div id="etage"></div><p id="etm" role="status"></p><p class="klein">Die Daten bleiben nur auf diesem Gerät. Nach einem Handywechsel bitte neu eintragen.</p></div></details>
 <details class="fo" id="fcode"><summary>Handy wechseln</summary><div><p>Mit diesem Code geht es auf einem anderen Gerät weiter:</p><b id="code"></b><button id="cp">Code kopieren</button><div id="mv"><input id="in" maxlength="120" autocomplete="off" autocapitalize="characters" placeholder="Code eingeben" aria-label="Spielstand-Code"><button id="ok" class="gold">Laden</button></div><p id="cm" role="status"></p></div></details>
 <details class="fo" id="fres"><summary>Neu anfangen</summary><div><p id="rt"></p><button id="rs1" class="red">Alles löschen …</button><div id="rs2" hidden><button id="rno">Abbrechen</button><button id="ryes" class="red"></button></div></div></details>
-<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 8.0</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
+<details class="fo"><summary>Über das Spiel</summary><div id="duoBox"><div id="duo"><img id="hM" src="marli_portrait.webp" alt="Marli"><img id="hF" src="fina_portrait.webp" alt="Fina"></div><p>Mit Marli und Fina in den Hauptrollen. Ohne Werbung und ohne Käufe. Version 8.0.1</p><div id="upbox" hidden><button id="upc">Nach Updates suchen</button><p id="ups" role="status"></p><i class="lb" id="upb" hidden></i></div></div></details></main>
 
 <main id="album" class="page" hidden><div class="ptop"><button data-home aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Sammelalbum</h2><b id="ac"></b></div><div id="ap"></div></main>
 <main id="deko" hidden><div id="dtop"><button id="dback" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Einrichten</h2><b class="sn" id="bal"></b></div><div id="view" tabindex="0" aria-label="Vorschau des Zimmers"><div id="vr"></div></div><div id="drooms"></div><div id="dtabs"></div><div id="cards"></div><button id="buy" class="gold"></button></main>
@@ -4247,7 +4268,7 @@ const TEILE = {
   },
   teileAm = ort => Object.keys(TEILE).filter(t => TEILE[t].ort === ort),
   nackt = () => ({ own: [], marli: { hals: '', kopf: '' }, fina: { hals: '', kopf: '' } }),
-  klPreis = kl => ((kl || {}).own || []).reduce((a, t) => a + TEILE[t].cost, 0);
+  klPreis = kl => ((kl || {}).own || []).reduce((a, t) => a + (TEILE[t] ? TEILE[t].cost : 0), 0);
 const spentDeco = own => Object.keys(DECO).reduce((a, k) => a + (own[k] || []).length * DECO[k].cost, 0);
 const spent = (own, have = 0, gift = 0) => spentDeco(own) + slotCost(have, gift);
 
@@ -5001,6 +5022,7 @@ const PAKET = {},
     return m && (m[1] || { lade: 'K', tor: 'G' }[m[2]] || m[3]) + (m[4] ? '_' + m[4] : '');
   };
 function ladePaket(p) {
+  // kam ein Paket nicht an, darf der nächste Versuch neu laden
   return (PAKET[p] =
     PAKET[p] ||
     new Promise(fertig => {
@@ -5019,7 +5041,13 @@ function ladePaket(p) {
               if (ev.source === f.contentWindow && ev.data && ev.data.paket === p) zu(ev.data.b);
             };
           addEventListener('message', hoer);
-          t = setTimeout(() => zu(null), location.protocol === 'file:' ? 8000 : 2500);
+          t = setTimeout(
+            () => {
+              delete PAKET[p];
+              zu(null);
+            },
+            location.protocol === 'file:' ? 8000 : 2500,
+          );
           f.src = datei;
           document.body.append(f);
         };
@@ -5034,8 +5062,9 @@ function ladePaket(p) {
     }));
 }
 const URLS = {};
-function setBild(img, n) {
+function setBild(img, n, nochmal = 1) {
   const p = paketVon(n);
+  img.soll = n;
   if (!p) {
     img.src = n;
     return;
@@ -5045,6 +5074,10 @@ function setBild(img, n) {
     return;
   }
   ladePaket(p).then(b => {
+    if (!b && nochmal) {
+      if (img.soll === n) setBild(img, n, 0);
+      return;
+    }
     if (!URLS[n] && b && b[n]) {
       const roh = atob(b[n]),
         u = new Uint8Array(roh.length);
@@ -5052,7 +5085,7 @@ function setBild(img, n) {
       URLS[n] = URL.createObjectURL(new Blob([u], { type: 'image/webp' }));
       delete b[n];
     }
-    img.src = URLS[n] || n;
+    if (img.soll === n) img.src = URLS[n] || n; // inzwischen kann dort schon ein anderes Bild hingehören
   });
 }
 const sonderBild = i =>
@@ -5265,7 +5298,7 @@ const bonk = () => {
   kratz = () => {
     if (ac && audio()) noise(0, 0.09, 0.06, 'bandpass', 3200, 2);
   };
-// Noah: gefundene Sachen liegen schon an seinem Platz bereit
+// Noah sagt Hallo
 const wuff = () => {
   if (!audio('voice')) return;
   [0, 0.26].forEach(x => {
@@ -5829,7 +5862,7 @@ const SW2 = [
   ['sound', 'Geräusche', 'Körbe, Kisten und Gewinnmelodie'],
   ['voice', 'Katzenlaute', 'Schnurren, Miauen und Knuspern'],
   ...(navigator.vibrate ? [['vib', 'Vibration', 'Beim Antippen und Streicheln']] : []),
-  ['pause', 'Pausen-Tipp', 'Nach 30 und 60 Minuten ein kleiner Hinweis am Levelende'],
+  ['pause', 'Pausen-Tipp', 'Nach jeder halben Stunde ein kleiner Hinweis am Levelende'],
   ['calm', 'Ruhiger Modus', 'Weniger Bewegung, kein Konfetti, Fina schubst nichts herunter'],
   ['light', 'Verdecktes heller', 'Dinge unter anderen besser erkennen'],
 ];
@@ -5925,11 +5958,23 @@ $('cp').onclick = () => {
     no = () => ($('cm').textContent = 'Bitte den Code abschreiben.');
   save.merk = nextLevel();
   store();
-  try {
-    navigator.clipboard.writeText(t).then(() => ($('cm').textContent = 'Kopiert.'), no);
-  } catch (e) {
-    no();
-  }
+  // zweiter Weg über eine markierte Stelle, falls die Zwischenablage nicht direkt erreichbar ist
+  const alt = () => {
+    const e = document.createElement('textarea');
+    e.value = t;
+    e.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+    document.body.append(e);
+    e.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (f) {}
+    e.remove();
+    ok ? ($('cm').textContent = 'Kopiert.') : no();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(t).then(() => ($('cm').textContent = 'Kopiert.'), alt);
+  else alt();
 };
 $('ok').onclick = () => {
   if (probeTag($('in').value)) {
@@ -6290,8 +6335,7 @@ function drawCats() {
   const h = { ...HOME[haelften(g.side)[0]] };
   let hf = HOME[haelften(g.side).at(-1)].fina(g.deco);
   const nap = napper();
-  const big = g.home ? 1.38 : 1,
-    cx = mitteX();
+  const big = g.home ? 1.38 : 1;
   if (g.home) {
     h.eat = [mitteX(1) - 1.55, 0, 1.0];
     h.bowl = [mitteX(2) - 0.75, 0, 2.0];
@@ -6716,8 +6760,7 @@ const mitteX = (z = 0) => {
 };
 const platz = wer => {
   const who = g.home && (baustein() || {}).tausch ? (wer === 'marli' ? 'fina' : 'marli') : wer;
-  const q = HOME[haelften(g.side).at(who === 'marli' ? 0 : -1)],
-    c = mitteX();
+  const q = HOME[haelften(g.side).at(who === 'marli' ? 0 : -1)];
   return who === 'marli'
     ? g.home
       ? [mitteX(1) - 1.55, 0, 1.0]
@@ -7675,6 +7718,9 @@ async function geheimnis(q) {
     return;
   }
   szeneAus();
+  // steht gerade der Tipp mit dem Code da, macht er Platz, sonst wäre die Geschichte nicht zu lesen
+  $('merk').hidden = true;
+  $('hi').hidden = false;
   const neu = !save.geh[q];
   save.geh[q] = 1;
   if (neu) save.albneu = 1;
@@ -12133,6 +12179,10 @@ window.goBack = () => {
     kzZu();
     return 'ok';
   }
+  if (szene && szene.geheim) {
+    home();
+    return 'ok';
+  }
   if ($('game').hidden) return 'exit';
   $('back').click();
   return 'ok';
@@ -12211,11 +12261,21 @@ applySet();
 home();
 setTimeout(() => ['marli', 'fina'].forEach(w => (new Image().src = w + '_neu.webp')), 2500);
 teileLaden();
-// erst wenn auch Bilder ankommen, gilt der Start als gelungen
+// Erst wenn auch Bilder ankommen, gilt der Start als gelungen. Bleibt die Meldung zweimal aus, sperrt die App diese Version.
+// Wer gleich wieder geht, bevor das erste Bild da ist, hat keinen Fehlstart erlebt
 if (APPL) {
   store();
-  ladePaket(at0 || 'L').then(b => {
-    if (b) APPL.ready();
+  const p = at0 || 'L';
+  let offenBis = 4000;
+  const gelungen = () => {
+    if (offenBis) APPL.ready();
+    offenBis = 0;
+  };
+  ladePaket(p)
+    .then(b => b || ladePaket(p))
+    .then(b => b && gelungen());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && performance.now() < offenBis) gelungen();
   });
 }
 

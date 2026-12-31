@@ -42,9 +42,9 @@ note Neu: ...                 ein Satz für die Nachfrage in der App
 f <sha256> <größe> <datei>    eine Zeile je Datei
 ```
 
-Erlaubt sind nur Dateinamen aus Buchstaben, Ziffern und Unterstrich mit der Endung `.html` oder `.webp`, höchstens 4 MiB je Datei und 60 MiB insgesamt.
+Erlaubt sind nur Dateinamen aus Buchstaben, Ziffern und Unterstrich mit der Endung `.html` oder `.webp`, höchstens 4 MiB je Datei und 60 MiB insgesamt (ab App 7.4: 200 MiB). `packen.py` prüft das schon beim Signieren.
 
-GitHub begrenzt, wie viele Abrufe in kurzer Zeit erlaubt sind. Bricht ein Update deswegen ab, beginnt es beim nächsten Mal von vorn. Darum sind die Raumbilder gebündelt: Die Zahl der Dateien soll klein bleiben, zurzeit sind es 69.
+GitHub begrenzt, wie viele Abrufe in kurzer Zeit erlaubt sind. Bricht ein Update deswegen ab, beginnt es beim nächsten Mal von vorn. Darum sind die Raumbilder gebündelt: Die Zahl der Dateien soll klein bleiben, zurzeit sind es 89, dazu die Liste und ihre Signatur.
 
 ## Schutz
 
@@ -53,7 +53,7 @@ GitHub begrenzt, wie viele Abrufe in kurzer Zeit erlaubt sind. Bricht ein Update
 | Jemand ändert Dateien auf GitHub oder unterwegs | Signatur der Liste, Prüfsumme jeder Datei, HTTPS |
 | Alte Version wird untergeschoben | Es zählt nur eine höhere Nummer |
 | Abbruch beim Laden | Die Version wird erst nach der letzten geprüften Datei sichtbar |
-| Fehlerhaftes Update | Der Start gilt erst als gelungen, wenn auch das erste Raumbild angekommen ist. Fehlt diese Meldung zweimal hintereinander, wird die Version gesperrt und die mitgelieferte gestartet |
+| Fehlerhaftes Update | Der Start gilt erst als gelungen, wenn auch das erste Raumbild angekommen ist. Fehlt diese Meldung zweimal hintereinander, wird die Version gesperrt und die mitgelieferte gestartet. Wer das Spiel in den ersten Sekunden wieder verlässt, löst keinen Fehlstart aus |
 | Dateiname zeigt aus dem Ordner heraus | strenges Namensmuster |
 | Spiel lädt fremde Inhalte nach | Netzzugriff der WebView ist gesperrt, fremde Adressen werden nicht geöffnet |
 

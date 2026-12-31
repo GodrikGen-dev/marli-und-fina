@@ -6,4 +6,4 @@
 
 Die Schrift bleibt unter ihrer eigenen Lizenz und fällt nicht unter die Einschränkungen in [LICENSE](../LICENSE).
 
-Zum Herstellen der Bilder wird außerdem [three.js](https://threejs.org) verwendet. Im ausgelieferten Spiel ist es nicht enthalten. Alle Modelle, Bilder, Klänge und Texte sind eigens für dieses Spiel entstanden.
+Zum Herstellen der Bilder werden außerdem [three.js](https://threejs.org) und [cannon.js](https://github.com/schteppe/cannon.js) verwendet. Im ausgelieferten Spiel sind sie nicht enthalten. Alle Modelle, Bilder, Klänge, Texte und die Musik sind eigens für dieses Spiel entstanden.

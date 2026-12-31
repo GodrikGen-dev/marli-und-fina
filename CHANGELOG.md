@@ -2,6 +2,19 @@
 
 Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende Nummer des Updates.
 
+## 8.0.1 (36) – 31. Dezember 2026
+
+Eine gründliche Durchsicht von Spiel, App und Dokumentation. An Levels, Spielständen und Codes ändert sich nichts.
+
+- Kommt ein Raumbild oder ein Stück der Musik beim ersten Mal nicht an, versucht es das Spiel noch einmal. Bisher blieb es bis zum nächsten Start weg
+- Wer die App gleich nach dem Öffnen wieder schließt, löst keinen Fehlstart mehr aus. Zwei davon hintereinander hätten die App auf ihre mitgelieferte Version zurückgesetzt
+- „Code kopieren“ hat einen zweiten Weg, falls das Handy den direkten Zugriff auf die Zwischenablage nicht erlaubt
+- Die Texte eines Geheimnisses sind auch dann zu lesen, wenn gerade der Tipp mit dem Code auf der Startseite steht
+- Die Zurück-Taste beendet auf der Startseite zuerst ein laufendes Geheimnis und erst dann das Spiel
+- Auf schmalen Handys überdecken sich im Album und bei „Eure Tage“ keine Texte und Knöpfe mehr
+- Der Hinweis zum Pausen-Tipp nennt alle Zeiten
+- Dokumentation ergänzt: Musik, Geheimnisse, alle Bilder und Farbkürzel, aktuelle Dateizahl
+
 ## 8.0 (35) – 30. Dezember 2026
 
 - Drei neue Geheimnisse auf der Startseite: das Buch, das aufklappt (Bücherregal), neue Nachbarn (Vogelhaus) und das große Schneckenrennen (Zitronenbäumchen). Damit sind es acht
@@ -43,6 +56,10 @@ Alle veröffentlichten Versionen, neueste zuerst. In Klammern steht die laufende
 - Alles bleibt an: beim Rennen, Schlafen und in der Höhle. Wer das Glöckchen trägt, klingelt leise beim Streicheln
 - Der Code für den Handywechsel nimmt die Accessoires mit. Alle bisherigen Codes bleiben gültig
 - Optionen: Beim Zurücksetzen werden jetzt auch Geheimnisse, Highscore und Accessoires geleert
+
+## App-Datei 7.4 – 27. Dezember 2026
+
+- Kein Update der Spielinhalte, daher ohne laufende Nummer. Die App-Datei bringt den Stand von 7.3 mit und verträgt größere Updates
 
 ## 7.3 (29) – 27. Dezember 2026
 

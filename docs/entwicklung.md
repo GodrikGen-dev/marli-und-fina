@@ -9,9 +9,11 @@ Dieses Dokument beschreibt, wie am Spiel gearbeitet wird. Die genannten Quelldat
 | `quelle/regeln/` | Spielregeln, ohne Browser lauffähig |
 | `quelle/spiel/` | Oberfläche, Texte, Klänge |
 | `quelle/sonder/` | je Sonderlevel ein eigener Baustein |
+| `quelle/geheim/` | je Geheimnis der Startseite ein Baustein |
 | `quelle/tage/` | je besonderem Tag ein Baustein |
 | `quelle/stil/` | Aussehen |
-| `werkzeug/bauen.py` | fügt alles samt Schrift und Bildern zu einer Fassung zusammen |
+| `bilder/`, `klang/` | fertige Bilder, Schrift und Musik |
+| `werkzeug/bauen.py` | fügt alles samt Schrift, Bildern und Musik zu einer Fassung zusammen |
 | `werkzeug/pruefen.py` | baut und startet alle Tests |
 | `werkzeug/packen.py` | schreibt und signiert die Dateiliste |
 | `grafik/` | Modelle und Render-Skript für die Bilder |
@@ -35,7 +37,10 @@ Gebraucht werden Python 3 mit Playwright, Pillow, NumPy und OpenCV, dazu Node.js
 | Codes | Tausende zufällige Spielstände werden geschrieben und wieder gelesen, alte Codes bleiben gültig |
 | Oberfläche | Ganze Levels in allen Räumen werden durchgespielt, Skriptfehler und fehlende Bilder brechen den Test |
 | Alte Spielstände | Ein mit der Vorversion begonnenes Level lässt sich zu Ende spielen |
+| Ausfälle | Bildpaket kommt nicht an, App wird sofort wieder geschlossen, unbekannte Daten im Spielstand |
 | Updater | Fälschung, beschädigte Datei, Abbruch, zu alte App, offline, Fehlstart und Rückfall |
+
+Die Browser-Tests laufen immer an einem gewöhnlichen Tag, auch wenn gerade ein Festtag ist. Nur die Tests für besondere Tage stellen die Uhr selbst.
 
 Für Tests stellt die Seite `window.testing` bereit, unter anderem mit dem aktuellen Spielobjekt `g` und der Funktion `hint`.
 
@@ -69,6 +74,10 @@ Für Tests stellt die Seite `window.testing` bereit, unter anderem mit dem aktue
 3. In `quelle/spiel/` ergänzen: `ROOM`, `PIECE`, Begrüßung und die Texte auf der Startseite.
 4. Fundstücke in `FUND` und `FT`, bei Bedarf einen weiteren Teil im Spielstand-Code.
 5. Prüfen, dass jeder Raum später auch Fundstücke bekommt. Ihre Taktung darf nicht mit der Raumfolge zusammenfallen.
+
+### Ein Geheimnis
+
+Ein Baustein in `GEHEIM` nennt die Stelle, das Rätsel fürs Album und die Geschichte. Höchstens eines pro Raum und nur auf der Startseite. Das Kürzel kommt hinten an `GEHEIM2`, damit alte Codes gültig bleiben.
 
 ### Ein besonderer Tag
 

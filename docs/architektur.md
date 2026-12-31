@@ -56,9 +56,11 @@ Beim Bauen werden die Quelldateien in fester Reihenfolge zu einer Seite zusammen
 - Auf der Startseite kommt etwa alle 17 bis 33 Sekunden eine, im Level alle 1 bis 2 Minuten.
 - Im ruhigen Modus gibt es keine.
 
-**Bausteine.** Jedes Sonderlevel steht in `SONDERLEVEL`, das übrige Spiel fragt nur über `haken(name)` und `merkmal(name)` nach. Besondere Tage stehen in `TAGE`. `tagHeute()` nennt den heutigen, `schmuck()` stellt die passenden Sachen auf, `tagKarte()` zeigt einmal im Jahr die Glückwunschkarte.
+**Bausteine.** Jedes Sonderlevel steht in `SONDERLEVEL`, das übrige Spiel fragt nur über `haken(name)` und `merkmal(name)` nach. Geheimnisse der Startseite stehen in `GEHEIM`, `geheimnis(q)` spielt sie ab. Besondere Tage stehen in `TAGE`. `tagHeute()` nennt den heutigen, `schmuck()` stellt die passenden Sachen auf, `tagKarte()` zeigt einmal im Jahr die Glückwunschkarte.
 
-**Klänge.** Alle Geräusche werden mit der Web Audio API berechnet. Es gibt keine Tondateien.
+**Klänge.** Alle Geräusche werden mit der Web Audio API berechnet, dafür gibt es keine Tondateien.
+
+**Musik.** Drei gleich lange Ebenen (`melodie`, `klavier`, `schlag`) laufen als nahtlose Schleife gleichzeitig. `musikMischung()` legt fest, welche gerade zu hören sind: auf der Startseite alle, im Level nach und nach mehr, je weiter aufgeräumt ist. Die Dateien stecken wie die Raumbilder in Paketen (`paket_musik_*.html`).
 
 ## Koordinaten
 

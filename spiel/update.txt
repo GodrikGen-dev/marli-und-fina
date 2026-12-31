@@ -1,7 +1,7 @@
-v 35
+v 36
 min 10
-name 8.0
-note Neu: In manchen Räumen gibt es wieder etwas zu entdecken. Das Album weiß, wo es sich zu suchen lohnt.
+name 8.0.1
+note Kleine Verbesserungen, damit alles rund läuft.
 f 23e5b5ac25d96c0a0d0e6d39fe5b100f746330abf4bdab3915a76a19f5ae040a 17110 aufA0.webp
 f f156cf1e21ab0f7a373f225067527325ed78e0ae10dc95b8685de566b86ce74b 209754 bad.webp
 f 8ad985cb7815a2bbfef3c390c47dffbc6d90e8adb6e85743fecc17c7cd5d467c 230992 balkon.webp
@@ -19,7 +19,7 @@ f 070ae6a500a60987f78ad4ae04c43116759dca15d8e6a5d58ac7567b1af0a656 15976 fundx.w
 f 4bf5f27bf9e0c695f8832010d807018251cef24a55f985586e01fd7fa653018f 177962 garten.webp
 f d0b30da816b1e8b1ae04becf892c05e15efaf1ff4e3d2ffc5e4323bb7e35224b 75896 girlanden.webp
 f 7f4b6cfe25bd82affb96a0f2ba8b8d5c104c86748743b2c3380010a331d11269 106258 gratin.webp
-f 47e8108fe6ac09f29731a4621ae8e66ef405a241454075c76d28ad8526d7df91 433816 index.html
+f d878b30c578bbe703fa932424d0d0e6b183bf604ca8f91e21dc469a9118b88a5 435584 index.html
 f 28e0b5d6f9d1688d9b874c8ddc826490221f0449545b929aadf38897cc85bf41 13780 karton.webp
 f 7b7d39490457eb5eb9bd2ef5466c20ac3d4980f8b0128f0b04910133e887eb49 178116 kleid_blumen.webp
 f 037ba3999adf6612512e54aafb3d804043741985a56467503431521dd9c4da3b 136676 kleid_brille.webp
